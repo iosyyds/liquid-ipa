@@ -3,527 +3,455 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Liquid IPA · 苹果 IPA 资源下载站</title>
-<meta name="description" content="液态玻璃风格的苹果 IPA 应用、插件与安装包下载站，提供签名安装教程与安全认证资源。">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<title>IPA 资源库</title>
+<meta name="description" content="iPhone 与 iPad 的 IPA 安装包下载，原版直连。">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7156604582462189"
+     crossorigin="anonymous"></script>
 <style>
-/* ============ 设计变量 ============ */
 :root{
-  --bg:#eaf1ff;
-  --bg2:#f6f0ff;
-  --text:#16203a;
-  --sub:#5b6785;
-  --glass:rgba(255,255,255,.58);
-  --glass-strong:rgba(255,255,255,.78);
-  --glass-border:rgba(255,255,255,.8);
-  --glass-inner:rgba(255,255,255,.9);
-  --shadow:0 8px 28px rgba(40,60,130,.13);
-  --shadow-lg:0 18px 50px rgba(40,60,130,.2);
-  --primary:#0a84ff;
-  --primary2:#5e5ce6;
-  --primary3:#30d0e0;
-  --green:#34c759;
-  --pink:#ff375f;
-  --chip:rgba(255,255,255,.5);
-  --nav:rgba(255,255,255,.5);
-  --blob-op:.85;
+  --bg:#f5f5f7;
+  --card:#ffffff;
+  --text:#1d1d1f;
+  --sub:#86868b;
+  --line:#e6e6eb;
+  --blue:#007aff;
+  --blue-press:#0062cc;
+  --chip:#f0f0f3;
 }
-[data-theme="dark"]{
-  --bg:#070b18;
-  --bg2:#0d1230;
-  --text:#eef2ff;
-  --sub:#9aa6c8;
-  --glass:rgba(255,255,255,.09);
-  --glass-strong:rgba(255,255,255,.15);
-  --glass-border:rgba(255,255,255,.16);
-  --glass-inner:rgba(255,255,255,.1);
-  --shadow:0 10px 34px rgba(0,0,0,.46);
-  --shadow-lg:0 20px 56px rgba(0,0,0,.58);
-  --chip:rgba(255,255,255,.09);
-  --nav:rgba(9,14,28,.86);
-  --blob-op:.55;
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#000000;
+    --card:#1c1c1e;
+    --text:#f5f5f7;
+    --sub:#8e8e93;
+    --line:#2c2c2e;
+    --blue:#0a84ff;
+    --blue-press:#0060df;
+    --chip:#2c2c2e;
+  }
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%}
 body{
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","SF Pro SC","SF Pro Text","Helvetica Neue","Microsoft YaHei",sans-serif;
-  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
   background:var(--bg);
-  min-height:100vh;
-  overflow-x:hidden;
-  line-height:1.6;
-  transition:background .5s ease,color .4s ease;
+  color:var(--text);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
 }
-::selection{background:rgba(10,132,255,.25)}
+img{display:block}
 a{color:inherit;text-decoration:none}
-button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
-img{display:block;max-width:100%}
-input{font-family:inherit}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
-/* ============ 静态光晕背景（零 GPU 开销，替代原动态模糊） ============ */
-.blob-bg{
-  position:fixed;inset:0;z-index:-2;
-  background:
-    radial-gradient(42vw 42vw at 6% -4%, rgba(64,165,255,.62), rgba(64,165,255,0) 62%),
-    radial-gradient(38vw 38vw at 96% 4%, rgba(176,107,255,.5), rgba(176,107,255,0) 62%),
-    radial-gradient(36vw 36vw at 14% 92%, rgba(52,224,200,.4), rgba(52,224,200,0) 62%),
-    radial-gradient(30vw 30vw at 88% 88%, rgba(255,111,145,.3), rgba(255,111,145,0) 62%),
-    linear-gradient(135deg,var(--bg),var(--bg2));
-  transition:background .5s;
+.wrap{
+  max-width:560px;
+  margin:0 auto;
+  padding:28px 18px calc(32px + env(safe-area-inset-bottom));
 }
-[data-theme="dark"] .blob-bg{
-  background:
-    radial-gradient(42vw 42vw at 6% -4%, rgba(30,110,220,.5), rgba(30,110,220,0) 62%),
-    radial-gradient(38vw 38vw at 96% 4%, rgba(110,60,200,.42), rgba(110,60,200,0) 62%),
-    radial-gradient(36vw 36vw at 14% 92%, rgba(20,150,150,.3), rgba(20,150,150,0) 62%),
-    radial-gradient(30vw 30vw at 88% 88%, rgba(180,50,80,.25), rgba(180,50,80,0) 62%),
-    linear-gradient(135deg,var(--bg),var(--bg2));
+
+/* ===== 页头 ===== */
+.head{padding:8px 4px 20px}
+.head h1{font-size:30px;font-weight:700;letter-spacing:-.8px}
+.head p{font-size:14px;color:var(--sub);margin-top:6px}
+
+/* ===== 搜索 ===== */
+.search{
+  display:flex;align-items:center;gap:10px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:0 14px;
+  height:46px;
+  margin-bottom:20px;
 }
-/* 噪点已移除（全屏 mix-blend-mode 是主要卡顿源之一） */
-
-/* ============ 通用玻璃（静态实现，无 backdrop-filter） ============ */
-.glass{
-  background:var(--glass);
-  border:1px solid var(--glass-border);
-  box-shadow:var(--shadow),inset 0 1px 0 var(--glass-inner);
-  position:relative;
+.search svg{width:17px;height:17px;color:var(--sub);flex:none}
+.search input{
+  flex:1;min-width:0;border:none;background:none;outline:none;
+  font-size:16px;color:var(--text);
 }
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.search input::placeholder{color:var(--sub)}
 
-/* ============ 顶部导航 ============ */
-.nav{position:sticky;top:0;z-index:100;background:var(--nav);border-bottom:1px solid var(--glass-border);transition:background .4s;box-shadow:0 1px 20px rgba(40,60,130,.06)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1200px;margin:0 auto;padding:0 24px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:.2px}
-.logo-mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#0a84ff,#5e5ce6);box-shadow:0 6px 18px rgba(10,132,255,.45),inset 0 1px 0 rgba(255,255,255,.5)}
-.logo-mark svg{width:20px;height:20px}
-.nav-links{display:flex;gap:6px;align-items:center}
-.nav-links a{padding:8px 14px;border-radius:999px;font-size:14px;color:var(--sub);font-weight:500;transition:.25s}
-.nav-links a:hover{color:var(--text);background:var(--chip)}
-.nav-actions{display:flex;gap:10px;align-items:center}
-.icon-btn{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--chip);border:1px solid var(--glass-border);transition:.25s}
-.icon-btn:hover{transform:translateY(-2px)}
-.icon-btn svg{width:18px;height:18px}
-.nav-toggle{display:none}
-
-/* ============ Hero ============ */
-.hero{padding:84px 0 56px;text-align:center;position:relative}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;font-size:13px;font-weight:500;color:var(--primary);margin-bottom:24px}
-.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(52,199,89,.18);animation:pulse 2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(52,199,89,0)}}
-.hero h1{font-size:clamp(34px,6vw,60px);font-weight:800;letter-spacing:-1.5px;line-height:1.12;margin-bottom:20px}
-.hero h1 .grad{background:linear-gradient(120deg,#0a84ff,#5e5ce6 45%,#ff375f);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{font-size:clamp(15px,2vw,18px);color:var(--sub);max-width:620px;margin:0 auto 36px}
-
-/* 搜索框 */
-.search-box{max-width:600px;margin:0 auto;position:relative;border-radius:20px;display:flex;align-items:center;gap:12px;padding:6px 8px 6px 20px;background:var(--glass-strong);border:1px solid var(--glass-border);box-shadow:var(--shadow-lg),inset 0 1px 0 var(--glass-inner)}
-.search-box svg{width:20px;height:20px;color:var(--sub);flex-shrink:0}
-.search-box input{flex:1;border:none;background:transparent;outline:none;font-size:15px;padding:14px 0;color:var(--text)}
-.search-box input::placeholder{color:var(--sub)}
-.search-btn{padding:13px 26px;border-radius:15px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(135deg,#0a84ff,#5e5ce6);box-shadow:0 8px 22px rgba(10,132,255,.4),inset 0 1px 0 rgba(255,255,255,.4);transition:.25s}
-.search-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(10,132,255,.5)}
-
-/* 统计 */
-.stats{display:flex;justify-content:center;gap:14px;margin-top:44px;flex-wrap:wrap}
-.stat{padding:20px 30px;border-radius:20px;min-width:130px}
-.stat .num{font-size:28px;font-weight:800;letter-spacing:-.5px}
-.stat .lbl{font-size:13px;color:var(--sub);margin-top:2px}
-
-/* ============ 分类筛选 ============ */
-.section{padding:30px 0}
-.section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:22px;gap:16px;flex-wrap:wrap}
-.section-head h2{font-size:26px;font-weight:800;letter-spacing:-.5px}
-.section-head .count{font-size:14px;color:var(--sub)}
-.pills{position:sticky;top:64px;z-index:50;display:flex;gap:10px;overflow-x:auto;padding:12px 0;margin-bottom:8px;scrollbar-width:none}
-.pills::-webkit-scrollbar{display:none}
-.pill{padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;background:var(--chip);border:1px solid var(--glass-border);color:var(--sub);transition:.25s}
-.pill.active{color:#fff;background:linear-gradient(135deg,#0a84ff,#5e5ce6);border-color:transparent;box-shadow:0 8px 20px rgba(10,132,255,.4)}
-.pill:not(.active):hover{color:var(--text);transform:translateY(-2px)}
-
-/* ============ 应用卡片网格 ============ */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
-.grid.single{grid-template-columns:360px;justify-content:center}
-.card{border-radius:24px;padding:22px;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;cursor:pointer;display:flex;flex-direction:column}
-.card::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.35),transparent 45%);pointer-events:none}
-.card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
-.card-top{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
-.app-icon{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;font-size:28px;flex-shrink:0;box-shadow:0 8px 20px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.45);position:relative;overflow:hidden}
-.app-icon::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.4),transparent 50%);pointer-events:none}
-.app-icon.has-img::after{display:none}
-.app-icon img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;border-radius:inherit}
-.app-icon span{position:relative;z-index:1}
-.app-meta{flex:1;min-width:0}
-.app-name{font-size:16px;font-weight:700;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.verify{width:16px;height:16px;flex-shrink:0;color:var(--green)}
-.app-ver{font-size:12.5px;color:var(--sub);margin-top:3px}
-.app-desc{font-size:13.5px;color:var(--sub);margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:40px}
-.card-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.tag{font-size:11.5px;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--sub);font-weight:500;border:1px solid var(--glass-border)}
-.tag.cat-tag{color:var(--primary);background:rgba(10,132,255,.12)}
-.card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto;gap:10px}
-.dl-info{font-size:12px;color:var(--sub)}
-.dl-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:13px;font-size:13.5px;font-weight:600;color:#fff;background:linear-gradient(135deg,#0a84ff,#30a0e0);box-shadow:0 6px 16px rgba(10,132,255,.38),inset 0 1px 0 rgba(255,255,255,.4);transition:.25s}
-.dl-btn:hover{transform:scale(1.05)}
-.dl-btn svg{width:15px;height:15px}
-.empty{grid-column:1/-1;text-align:center;padding:70px 20px;border-radius:24px;color:var(--sub)}
-.empty .big{font-size:46px;margin-bottom:12px}
-
-/* ============ 教程步骤 ============ */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.step{border-radius:22px;padding:26px 22px;position:relative;transition:.3s}
-.step:hover{transform:translateY(-6px)}
-.step-num{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:17px;margin-bottom:16px;background:linear-gradient(135deg,#0a84ff,#5e5ce6);box-shadow:0 6px 16px rgba(94,92,230,.4),inset 0 1px 0 rgba(255,255,255,.4)}
-.step h3{font-size:16px;font-weight:700;margin-bottom:8px}
-.step p{font-size:13.5px;color:var(--sub)}
-
-/* ============ FAQ ============ */
-.faq-list{display:flex;flex-direction:column;gap:12px}
-.faq{border-radius:18px;overflow:hidden}
-.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:19px 22px;font-size:15px;font-weight:600;text-align:left}
-.faq-q .chev{width:18px;height:18px;flex-shrink:0;transition:transform .3s;color:var(--sub)}
-.faq.open .chev{transform:rotate(180deg)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
-.faq-a p{padding:0 22px 20px;font-size:14px;color:var(--sub)}
-
-/* ============ 页脚 ============ */
-.footer{margin-top:60px;padding:48px 0 36px;border-top:1px solid var(--glass-border);background:var(--glass)}
-.footer-inner{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
-.footer-brand{max-width:320px}
-.footer-brand p{font-size:13px;color:var(--sub);margin-top:12px}
-.footer-cols{display:flex;gap:48px;flex-wrap:wrap}
-.footer-col h4{font-size:14px;font-weight:700;margin-bottom:12px}
-.footer-col a{display:block;font-size:13px;color:var(--sub);padding:4px 0;transition:.2s}
-.footer-col a:hover{color:var(--primary)}
-.copyright{text-align:center;font-size:12.5px;color:var(--sub);margin-top:36px;padding-top:24px;border-top:1px solid var(--glass-border)}
-.disclaimer{font-size:12px;color:var(--sub);text-align:center;margin-top:10px;max-width:720px;margin-left:auto;margin-right:auto}
-
-/* ============ 模态框 ============ */
-.modal-mask{position:fixed;inset:0;z-index:200;background:rgba(12,18,38,.52);display:none;align-items:center;justify-content:center;padding:24px;opacity:0;transition:opacity .3s}
-.modal-mask.show{display:flex;opacity:1}
-.modal{width:100%;max-width:520px;border-radius:28px;padding:28px;max-height:88vh;overflow-y:auto;transform:scale(.92) translateY(20px);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
-.modal-mask.show .modal{transform:scale(1) translateY(0)}
-.modal-close{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--chip);border:1px solid var(--glass-border);z-index:2}
-.modal-close svg{width:16px;height:16px}
-.modal-head{display:flex;gap:16px;align-items:center;margin-bottom:20px;padding-right:40px}
-.modal-head .app-icon{width:68px;height:68px;font-size:32px;border-radius:18px}
-.modal-head .app-name{font-size:19px}
-.modal-info{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
-.info-cell{padding:13px 15px;border-radius:14px;background:var(--chip);border:1px solid var(--glass-border)}
-.info-cell .k{font-size:11.5px;color:var(--sub)}
-.info-cell .v{font-size:14px;font-weight:600;margin-top:2px}
-.modal-desc{font-size:14px;color:var(--sub);margin-bottom:20px}
-.modal h4{font-size:14px;font-weight:700;margin-bottom:10px}
-.install-note{font-size:13px;color:var(--sub);padding:14px 16px;border-radius:14px;background:rgba(10,132,255,.08);border:1px solid rgba(10,132,255,.18);margin-bottom:22px}
-.modal .dl-btn{width:100%;justify-content:center;padding:15px;border-radius:16px;font-size:15px}
-
-/* ============ Toast ============ */
-.toast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%) translateY(80px);z-index:300;padding:13px 24px;border-radius:16px;font-size:14px;font-weight:500;opacity:0;transition:.4s cubic-bezier(.2,.9,.3,1.2);pointer-events:none;max-width:90vw;text-align:center}
-.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
-
-/* 入场动画 */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
-
-/* ============ 响应式 ============ */
-@media (max-width:860px){
-  .nav-links{display:none}
-  .nav-toggle{display:grid}
-  .hero{padding:56px 0 40px}
-  .pills{top:64px}
-  .stat{padding:16px 22px;min-width:100px}
-  .stat .num{font-size:23px}
+/* ===== 应用列表 ===== */
+.list{display:flex;flex-direction:column;gap:10px}
+.row{
+  display:flex;align-items:center;gap:14px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:14px;
+  transition:transform .12s ease;
 }
-@media (max-width:520px){
-  .wrap,.nav-inner{padding-left:16px;padding-right:16px}
-  .search-box{padding-left:16px}
-  .search-btn{padding:12px 18px}
-  .grid{grid-template-columns:1fr;gap:14px}
-  .modal-info{grid-template-columns:1fr}
+.row:active{transform:scale(.985)}
+.row .icon{
+  width:56px;height:56px;flex:none;border-radius:13px;overflow:hidden;
+  background:var(--chip);
+}
+.row .icon img{width:100%;height:100%;object-fit:cover}
+.row .info{flex:1;min-width:0}
+.row .name{
+  display:flex;align-items:center;gap:5px;
+  font-size:16px;font-weight:600;letter-spacing:-.2px;
+}
+.row .name span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .name .ok{width:15px;height:15px;flex:none;color:var(--blue)}
+.row .meta{
+  font-size:13px;color:var(--sub);margin-top:3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.row .get{
+  flex:none;min-width:64px;height:34px;
+  padding:0 16px;border-radius:999px;
+  background:var(--blue);color:#fff;
+  font-size:15px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;
+}
+.row .get:active{background:var(--blue-press)}
+
+.empty{
+  text-align:center;color:var(--sub);font-size:14px;
+  padding:44px 0;
+}
+
+/* ===== 内容块 ===== */
+.block{margin-top:34px}
+.block h2{
+  font-size:17px;font-weight:700;letter-spacing:-.3px;
+  padding:0 4px 12px;
+}
+.steps{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:16px;overflow:hidden;
+}
+.step{
+  display:flex;gap:14px;padding:16px;
+  border-bottom:1px solid var(--line);
+}
+.step:last-child{border-bottom:none}
+.step .n{
+  width:24px;height:24px;flex:none;border-radius:50%;
+  background:var(--chip);color:var(--sub);
+  font-size:13px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;
+}
+.step .t{flex:1;min-width:0}
+.step .t b{display:block;font-size:15px;font-weight:600}
+.step .t i{
+  display:block;font-style:normal;font-size:13px;color:var(--sub);
+  margin-top:3px;line-height:1.45;
+}
+
+details{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:16px;margin-bottom:10px;overflow:hidden;
+}
+details summary{
+  list-style:none;padding:15px 16px;
+  font-size:15px;font-weight:600;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  cursor:pointer;
+}
+details summary::-webkit-details-marker{display:none}
+details summary .chev{
+  width:15px;height:15px;flex:none;color:var(--sub);
+  transition:transform .2s;
+}
+details[open] summary .chev{transform:rotate(180deg)}
+details .body{
+  padding:0 16px 16px;font-size:14px;color:var(--sub);line-height:1.55;
+}
+
+/* ===== 广告位 ===== */
+.ad{margin:16px 0;display:none}
+.ad.on{display:block}
+.ad .ad-label{
+  font-size:11px;color:var(--sub);
+  letter-spacing:.4px;text-transform:uppercase;
+  margin-bottom:6px;padding-left:2px;
+}
+.ad ins{display:block;width:100%;min-height:0}
+
+/* ===== 页脚 ===== */
+.foot{
+  margin-top:36px;padding-top:20px;
+  border-top:1px solid var(--line);
+  font-size:12px;color:var(--sub);line-height:1.6;
+}
+.foot p{margin-bottom:6px}
+
+/* ===== 详情面板 ===== */
+.mask{
+  position:fixed;inset:0;z-index:100;
+  background:rgba(0,0,0,.4);
+  display:none;align-items:flex-end;justify-content:center;
+}
+.mask.on{display:flex}
+.sheet{
+  width:100%;max-width:560px;
+  background:var(--card);
+  border-radius:20px 20px 0 0;
+  padding:10px 20px calc(20px + env(safe-area-inset-bottom));
+  max-height:88vh;overflow-y:auto;
+  transform:translateY(100%);
+  transition:transform .28s cubic-bezier(.2,.8,.2,1);
+}
+.mask.on .sheet{transform:translateY(0)}
+.grabber{
+  width:36px;height:4px;border-radius:2px;
+  background:var(--line);margin:0 auto 18px;
+}
+.sheet-head{display:flex;gap:14px;align-items:center;margin-bottom:20px}
+.sheet-head .icon{
+  width:64px;height:64px;flex:none;border-radius:15px;overflow:hidden;background:var(--chip);
+}
+.sheet-head .icon img{width:100%;height:100%;object-fit:cover}
+.sheet-head .name{font-size:19px;font-weight:700;letter-spacing:-.3px}
+.sheet-head .meta{font-size:13px;color:var(--sub);margin-top:4px}
+
+.grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  margin-bottom:20px;
+}
+.cell{background:var(--card);padding:13px 15px}
+.cell.wide{grid-column:1/-1}
+.cell .k{font-size:12px;color:var(--sub)}
+.cell .v{font-size:14px;font-weight:600;margin-top:3px;word-break:break-word}
+
+.sheet h3{font-size:14px;font-weight:700;margin-bottom:8px}
+.desc{font-size:14px;color:var(--sub);line-height:1.6;margin-bottom:18px}
+
+.note{
+  font-size:13px;color:var(--sub);line-height:1.55;
+  background:var(--chip);border-radius:12px;padding:13px 15px;
+  margin-bottom:20px;
+}
+.dl{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;height:50px;border-radius:14px;
+  background:var(--blue);color:#fff;
+  font-size:16px;font-weight:600;
+}
+.dl:active{background:var(--blue-press)}
+.dl svg{width:18px;height:18px}
+
+@media (max-width:380px){
+  .head h1{font-size:26px}
+  .wrap{padding-left:14px;padding-right:14px}
+  .row .icon{width:50px;height:50px}
 }
 </style>
 </head>
 <body>
 
-<!-- 背景 -->
-<div class="blob-bg"></div>
+<div class="wrap">
 
-<!-- ============ 导航 ============ -->
-<nav class="nav">
-  <div class="nav-inner">
-    <a class="logo" href="#top">
-      <span class="logo-mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5"/><path d="M12 22V12"/></svg>
-      </span>
-      <span>Liquid IPA</span>
-    </a>
-    <div class="nav-links">
-      <a href="#top"><span>首页</span></a>
-      <a href="#library"><span>资源库</span></a>
-      <a href="#guide"><span>安装教程</span></a>
-      <a href="#faq"><span>常见问题</span></a>
-    </div>
-    <div class="nav-actions">
-      <button class="icon-btn" id="themeBtn" aria-label="切换主题">
-        <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
-      </button>
-      <button class="icon-btn nav-toggle" id="navToggle" aria-label="菜单">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-    </div>
-  </div>
-</nav>
+  <header class="head">
+    <h1>IPA 资源库</h1>
+    <p>iPhone / iPad 安装包，原版直连下载</p>
+  </header>
 
-<!-- ============ Hero ============ -->
-<header class="hero wrap" id="top">
-  <div class="badge glass reveal"><span class="dot"></span><span>官方原版 · 已校验包名与版本号</span></div>
-  <h1 class="reveal">清透如液态玻璃的<br><span class="grad">苹果 IPA 资源库</span></h1>
-  <p class="reveal">精选苹果 IPA 原始安装包，直达官方版本，支持巨魔商店与证书签名安装，免费高速下载。</p>
-  <div class="search-box glass reveal">
+  <div class="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-    <input type="text" id="searchInput" placeholder="搜索应用，如：抖音…">
-    <button class="search-btn" id="searchBtn"><span>搜索</span></button>
+    <input type="text" id="q" placeholder="搜索应用">
   </div>
-  <div class="stats">
-    <div class="stat glass reveal"><div class="num">1</div><div class="lbl">收录资源</div></div>
-    <div class="stat glass reveal"><div class="num">41.4</div><div class="lbl">当前版本</div></div>
-    <div class="stat glass reveal"><div class="num">676<small style="font-size:15px">MB</small></div><div class="lbl">文件体积</div></div>
-    <div class="stat glass reveal"><div class="num">15.0<small style="font-size:15px">+</small></div><div class="lbl">最低系统</div></div>
-  </div>
-</header>
 
-<!-- ============ 资源库 ============ -->
-<section class="section wrap" id="library">
-  <div class="section-head reveal">
-    <h2>资源库</h2>
-    <span class="count" id="resultCount">共 0 个资源</span>
-  </div>
-  <div class="pills reveal" id="pills">
-    <button class="pill active" data-cat="all">全部</button>
-    <button class="pill" data-cat="app">IPA 应用</button>
-  </div>
-  <div class="grid" id="grid"></div>
-</section>
+  <div class="ad" data-ad="top"></div>
 
-<!-- ============ 安装教程 ============ -->
-<section class="section wrap" id="guide">
-  <div class="section-head reveal"><h2>四步完成安装</h2><span class="count">无需越狱 · 支持 iOS 15 - 18</span></div>
-  <div class="steps">
-    <div class="step glass reveal"><div class="step-num">1</div><h3>下载 IPA 文件</h3><p>在资源库选择需要的应用或插件，点击下载获取原始 .ipa 文件。</p></div>
-    <div class="step glass reveal"><div class="step-num">2</div><h3>选择安装方式</h3><p>巨魔设备可直接用 TrollStore 安装；其他设备使用 AltStore 或 Sideloadly 签名。</p></div>
-    <div class="step glass reveal"><div class="step-num">3</div><h3>信任描述文件</h3><p>证书签名安装后，前往「设置 - 通用 - VPN与设备管理」信任对应证书。</p></div>
-    <div class="step glass reveal"><div class="step-num">4</div><h3>开始使用</h3><p>返回桌面打开应用即可，免费账号签名有效期 7 天，到期重新签名。</p></div>
-  </div>
-</section>
+  <div class="list" id="list"></div>
 
-<!-- ============ FAQ ============ -->
-<section class="section wrap" id="faq">
-  <div class="section-head reveal"><h2>常见问题</h2></div>
-  <div class="faq-list">
-    <div class="faq glass reveal">
-      <button class="faq-q">安装后提示「不受信任的开发者」怎么办？<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
-      <div class="faq-a"><p>打开「设置 → 通用 → VPN与设备管理」，找到对应开发者描述文件，点击信任后返回桌面即可正常打开。</p></div>
-    </div>
-    <div class="faq glass reveal">
-      <button class="faq-q">免费签名为什么会闪退？<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
-      <div class="faq-a"><p>使用普通 Apple ID 签名的应用有效期为 7 天，到期后需重新连接电脑签名。使用企业证书或巨魔商店安装则不受此限制。</p></div>
-    </div>
-    <div class="faq glass reveal">
-      <button class="faq-q">巨魔 TrollStore 支持哪些系统？<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
-      <div class="faq-a"><p>TrollStore 利用系统漏洞实现永久签名，支持 iOS 15.0 - 16.6.1 及部分 17.0 版本，安装后证书永久有效、不会掉签。</p></div>
-    </div>
-    <div class="faq glass reveal">
-      <button class="faq-q">下载的 IPA 安全吗？<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
-      <div class="faq-a"><p>站内带绿色对勾的资源均经过哈希校验与安全扫描，不含恶意代码。建议仅下载认证资源，安装前可自行使用在线沙箱检测。</p></div>
-    </div>
-  </div>
-</section>
+  <div class="ad" data-ad="list"></div>
 
-<!-- ============ 页脚 ============ -->
-<footer class="footer">
-  <div class="wrap footer-inner">
-    <div class="footer-brand">
-      <a class="logo" href="#top">
-        <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5"/><path d="M12 22V12"/></svg></span>
-        <span>Liquid IPA</span>
-      </a>
-      <p>液态玻璃风格的苹果 IPA 资源下载站，让侧载安装更简单、更安全。</p>
-    </div>
-    <div class="footer-cols">
-      <div class="footer-col"><h4>资源</h4><a href="#library">IPA 应用</a><a href="#library">增强插件</a><a href="#library">安装包</a></div>
-      <div class="footer-col"><h4>帮助</h4><a href="#guide">安装教程</a><a href="#faq">常见问题</a></div>
-      <div class="footer-col"><h4>关注</h4><a href="https://github.com/iosyyds" target="_blank" rel="noopener">GitHub</a></div>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="copyright">© 2026 Liquid IPA · 基于 GitHub Pages 托管运行</div>
-    <p class="disclaimer">免责声明：本站仅提供技术交流与资源导航，所有资源版权归原开发者所有；请在下载后 24 小时内删除，勿用于商业用途。</p>
-  </div>
-</footer>
-
-<!-- ============ 详情模态框 ============ -->
-<div class="modal-mask" id="modalMask">
-  <div class="modal glass" style="position:relative">
-    <button class="modal-close" id="modalClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-    <div class="modal-head">
-      <div class="app-icon" id="mIcon"><span>📦</span></div>
-      <div class="app-meta">
-        <div class="app-name" id="mName"></div>
-        <div class="app-ver" id="mVer"></div>
+  <section class="block">
+    <h2>怎么安装</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <div class="t"><b>下载 IPA</b><i>点「获取」下载安装包文件到手机或电脑</i></div>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <div class="t"><b>签名安装</b><i>用 TrollStore 直装，或用 Sideloadly 连接电脑签名</i></div>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <div class="t"><b>信任证书</b><i>设置 → 通用 → VPN与设备管理，信任对应描述文件</i></div>
       </div>
     </div>
-    <div class="modal-info">
-      <div class="info-cell"><div class="k">文件大小</div><div class="v" id="mSize"></div></div>
-      <div class="info-cell"><div class="k">更新日期</div><div class="v" id="mDate"></div></div>
-      <div class="info-cell"><div class="k">兼容系统</div><div class="v" id="mIos"></div></div>
-      <div class="info-cell"><div class="k">版本构建</div><div class="v" id="mDl"></div></div>
+  </section>
+
+  <section class="block">
+    <h2>常见问题</h2>
+
+    <details>
+      <summary>提示「不受信任的开发者」怎么办<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="body">去「设置 → 通用 → VPN与设备管理」找到对应开发者证书，点击信任后回桌面就能正常打开。</div>
+    </details>
+
+    <details>
+      <summary>为什么过几天会闪退<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="body">用普通 Apple ID 签名的应用有效期只有 7 天，到期要重新签名。用 TrollStore 或企业证书安装则不会掉签。</div>
+    </details>
+
+    <details>
+      <summary>装完桌面没有图标<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="body">先确认签名过程没有报错，再检查是不是被「设置 → 主屏幕 → 添加到 App 资源库」自动收进了资源库。</div>
+    </details>
+  </section>
+
+  <div class="ad" data-ad="bottom"></div>
+
+  <footer class="foot">
+    <p>本站仅整理下载地址，资源版权归原开发者所有。</p>
+    <p>请于下载后 24 小时内删除，勿用于商业用途。</p>
+    <p>本站通过 Google AdSense 展示广告，Google 及第三方会使用 Cookie 依据你的访问记录投放广告。你可在浏览器中关闭 Cookie 或访问 Google 广告设置进行管理。</p>
+  </footer>
+
+</div>
+
+<div class="mask" id="mask">
+  <div class="sheet">
+    <div class="grabber"></div>
+    <div class="sheet-head">
+      <div class="icon"><img id="sIcon" src="assets/douyin-icon.png" alt=""></div>
+      <div>
+        <div class="name" id="sName"></div>
+        <div class="meta" id="sMeta"></div>
+      </div>
     </div>
-    <h4>应用介绍</h4>
-    <p class="modal-desc" id="mDesc"></p>
-    <div class="install-note" id="mNote"></div>
-    <a class="dl-btn" id="mDownload" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
-      <span>立即下载 IPA</span>
+    <div class="grid">
+      <div class="cell"><div class="k">文件大小</div><div class="v" id="sSize"></div></div>
+      <div class="cell"><div class="k">更新时间</div><div class="v" id="sDate"></div></div>
+      <div class="cell"><div class="k">系统要求</div><div class="v" id="sIos"></div></div>
+      <div class="cell"><div class="k">适用设备</div><div class="v">iPhone / iPad</div></div>
+      <div class="cell wide"><div class="k">包名</div><div class="v" id="sBundle"></div></div>
+    </div>
+    <h3>应用介绍</h3>
+    <div class="desc" id="sDesc"></div>
+    <div class="note" id="sNote"></div>
+    <div class="ad" data-ad="sheet"></div>
+    <a class="dl" id="sDl" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+      下载 IPA
     </a>
   </div>
 </div>
 
-<div class="toast glass" id="toast"></div>
-
 <script>
-/* ================= 资源数据 ================= */
-const CAT_NAME={app:'IPA 应用',plugin:'增强插件',package:'安装包',tool:'签名工具'};
 const APPS=[
   {
     id:1,
     name:'抖音',
-    cat:'app',
     iconImg:'assets/douyin-icon.png',
-    color:['#161823','#2d323e'],
     ver:'41.4.0',
     build:'414023',
+    bundle:'com.ss.iphone.ugc.Aweme',
     size:'676 MB',
     date:'2026-12-04',
     ios:'iOS 15.0+',
     verified:true,
     desc:'字节跳动旗下抖音官方 iOS 客户端完整安装包，支持短视频浏览、直播互动、商城购物与视频创作，iPhone 与 iPad 通用。',
-    note:'版本 41.4.0（Build 414023），Bundle ID com.ss.iphone.ugc.Aweme，最低要求 iOS 15.0。此包为官方原版，未做任何修改。',
+    note:'版本 41.4.0（Build 414023）。此包为官方原版，未做任何修改，安装前请确认系统为 iOS 15.0 及以上。',
     downloadUrl:'https://pan.puaaa.cn/d/iOS%E8%B5%84%E6%BA%90(%E4%B8%8D%E5%AE%9A%E6%97%B6%E6%9B%B4%E6%96%B0)/iPA%E8%B5%84%E6%BA%90%E7%AB%99%E4%B8%8B%E8%BD%BD%EF%BC%88%E6%9C%80%E6%96%B0%EF%BC%89/%E6%8A%96%E9%9F%B3_41.4.0.ipa'
   }
 ];
 
-/* ================= 状态与渲染 ================= */
-let currentCat='all', keyword='';
-const grid=document.getElementById('grid');
-const verifySvg='<svg class="verify" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.4-4-4 1.7-1.7 2.3 2.3 4.7-4.7 1.7 1.7-6.4 6.4z"/></svg>';
+const listEl=document.getElementById('list');
+const qEl=document.getElementById('q');
+const maskEl=document.getElementById('mask');
+const okSvg='<svg class="ok" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.4-4-4 1.7-1.7 2.3 2.3 4.7-4.7 1.7 1.7-6.4 6.4z"/></svg>';
+
+let keyword='';
 
 function render(){
-  const list=APPS.filter(a=>(currentCat==='all'||a.cat===currentCat)&&(a.name.toLowerCase().includes(keyword)||a.desc.toLowerCase().includes(keyword)));
-  document.getElementById('resultCount').textContent='共 '+list.length+' 个资源';
-  grid.classList.toggle('single',list.length===1);
+  const list=APPS.filter(a=>
+    !keyword ||
+    a.name.toLowerCase().includes(keyword) ||
+    a.desc.toLowerCase().includes(keyword)
+  );
+
   if(!list.length){
-    grid.innerHTML='<div class="empty glass"><div class="big">🔍</div><p>没有找到匹配的资源，换个关键词试试</p></div>';return;
+    listEl.innerHTML='<div class="empty">没有找到这个应用</div>';
+    return;
   }
-  grid.innerHTML=list.map(a=>`
-    <div class="card glass" data-id="${a.id}">
-      <div class="card-top">
-        <div class="app-icon${a.iconImg?' has-img':''}" style="background:linear-gradient(135deg,${a.color[0]},${a.color[1]})">${a.iconImg?`<img src="${a.iconImg}" alt="${a.name}">`:`<span>${a.icon}</span>`}</div>
-        <div class="app-meta">
-          <div class="app-name">${a.name}${a.verified?verifySvg:''}</div>
-          <div class="app-ver">v${a.ver} · ${CAT_NAME[a.cat]}</div>
-        </div>
+
+  listEl.innerHTML=list.map(a=>`
+    <div class="row" data-id="${a.id}">
+      <div class="icon"><img src="${a.iconImg}" alt="${a.name}"></div>
+      <div class="info">
+        <div class="name"><span>${a.name}</span>${a.verified?okSvg:''}</div>
+        <div class="meta">v${a.ver} · ${a.size} · ${a.ios}</div>
       </div>
-      <p class="app-desc">${a.desc}</p>
-      <div class="card-tags"><span class="tag cat-tag">${CAT_NAME[a.cat]}</span><span class="tag">${a.ios}</span></div>
-      <div class="card-bottom">
-        <span class="dl-info">${a.size} · ${a.date}</span>
-        <a class="dl-btn" href="${a.downloadUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg><span>下载</span></a>
-      </div>
-    </div>`).join('');
-  grid.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>openModal(+c.dataset.id)));
-}
+      <a class="get" href="${a.downloadUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">获取</a>
+    </div>
+  `).join('');
 
-/* ================= 分类与搜索 ================= */
-document.getElementById('pills').addEventListener('click',e=>{
-  const p=e.target.closest('.pill');if(!p)return;
-  document.querySelectorAll('.pill').forEach(x=>x.classList.remove('active'));
-  p.classList.add('active');currentCat=p.dataset.cat;render();
-});
-const searchInput=document.getElementById('searchInput');
-function doSearch(){keyword=searchInput.value.trim().toLowerCase();render();}
-searchInput.addEventListener('input',doSearch);
-document.getElementById('searchBtn').addEventListener('click',doSearch);
-
-/* ================= 模态框 ================= */
-const mask=document.getElementById('modalMask');
-let currentApp=null;
-function openModal(id){
-  const a=APPS.find(x=>x.id===id);if(!a)return;currentApp=a;
-  const mIcon=document.getElementById('mIcon');
-  mIcon.innerHTML=a.iconImg?'<img src="'+a.iconImg+'" alt="'+a.name+'">':'<span>'+a.icon+'</span>';
-  mIcon.classList.toggle('has-img',!!a.iconImg);
-  mIcon.style.background='linear-gradient(135deg,'+a.color[0]+','+a.color[1]+')';
-  document.getElementById('mName').textContent=a.name+(a.verified?' ✓':'');
-  document.getElementById('mVer').textContent='v'+a.ver+' · '+CAT_NAME[a.cat];
-  document.getElementById('mSize').textContent=a.size;
-  document.getElementById('mDate').textContent=a.date;
-  document.getElementById('mIos').textContent=a.ios;
-  document.getElementById('mDl').textContent=a.build+' 版';
-  document.getElementById('mDesc').textContent=a.desc;
-  document.getElementById('mNote').textContent='💡 '+a.note;
-  const dl=document.getElementById('mDownload');
-  dl.href=a.downloadUrl;
-  mask.classList.add('show');document.body.style.overflow='hidden';
-}
-function closeModal(){mask.classList.remove('show');document.body.style.overflow='';}
-document.getElementById('modalClose').addEventListener('click',closeModal);
-mask.addEventListener('click',e=>{if(e.target===mask)closeModal();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
-
-/* ================= Toast ================= */
-let toastTimer;
-function showToast(msg){
-  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
-  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
-}
-
-/* ================= 主题切换 ================= */
-const themeBtn=document.getElementById('themeBtn');
-const moonSvg='<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>';
-const sunSvg='<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>';
-function applyTheme(t){
-  document.documentElement.dataset.theme=t;
-  themeBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(t==='dark'?sunSvg:moonSvg)+'</svg>';
-  localStorage.setItem('ipa_theme',t);
-}
-themeBtn.addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
-applyTheme(localStorage.getItem('ipa_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
-
-/* ================= FAQ 折叠 ================= */
-document.querySelectorAll('.faq').forEach(f=>{
-  f.querySelector('.faq-q').addEventListener('click',()=>{
-    const open=f.classList.contains('open');
-    document.querySelectorAll('.faq').forEach(x=>{x.classList.remove('open');x.querySelector('.faq-a').style.maxHeight=null;});
-    if(!open){f.classList.add('open');const a=f.querySelector('.faq-a');a.style.maxHeight=a.scrollHeight+'px';}
+  listEl.querySelectorAll('.row').forEach(r=>{
+    r.addEventListener('click',()=>openSheet(+r.dataset.id));
   });
-});
-
-/* ================= 入场动画 & 数字滚动 ================= */
-const revealEls=document.querySelectorAll('.reveal');
-if('IntersectionObserver' in window){
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
-  revealEls.forEach(el=>io.observe(el));
-  // 兜底：3 秒后强制显示所有元素，避免内容永久隐藏
-  setTimeout(()=>revealEls.forEach(el=>el.classList.add('in')),3000);
-}else{
-  revealEls.forEach(el=>el.classList.add('in'));
 }
 
-const counterIO=new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting)return;
-  const el=e.target,target=+el.dataset.count;let cur=0;
-  const step=Math.max(1,Math.ceil(target/50));
-  const timer=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(timer);}el.textContent=cur;},24);
-  counterIO.unobserve(el);
-}),{threshold:.6});
-document.querySelectorAll('[data-count]').forEach(el=>counterIO.observe(el));
+function openSheet(id){
+  const a=APPS.find(x=>x.id===id);
+  if(!a) return;
+  document.getElementById('sIcon').src=a.iconImg;
+  document.getElementById('sIcon').alt=a.name;
+  document.getElementById('sName').textContent=a.name;
+  document.getElementById('sMeta').textContent='v'+a.ver+' · '+a.build;
+  document.getElementById('sSize').textContent=a.size;
+  document.getElementById('sDate').textContent=a.date;
+  document.getElementById('sIos').textContent=a.ios;
+  document.getElementById('sBundle').textContent=a.bundle;
+  document.getElementById('sDesc').textContent=a.desc;
+  document.getElementById('sNote').textContent=a.note;
+  document.getElementById('sDl').href=a.downloadUrl;
+  maskEl.classList.add('on');
+  document.body.style.overflow='hidden';
+}
+
+function closeSheet(){
+  maskEl.classList.remove('on');
+  document.body.style.overflow='';
+}
+
+maskEl.addEventListener('click',e=>{ if(e.target===maskEl) closeSheet(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
+
+qEl.addEventListener('input',()=>{
+  keyword=qEl.value.trim().toLowerCase();
+  render();
+});
+
+/* ================= Google AdSense 广告位 ================= */
+const AD_CLIENT='ca-pub-7156604582462189';
+
+/* 在 AdSense 后台「广告 → 按广告单元」创建广告单元后，
+   把每个单元的数字 ID 填到对应位置即可上线。
+   全部留空时广告位自动隐藏，页面保持干净，不会出现空白块。 */
+const AD_SLOTS={
+  top:'',     // 顶部横幅（搜索框下方）
+  list:'',    // 列表下方信息流
+  bottom:'',  // 页脚上方
+  sheet:''    // 详情面板内
+};
+
+function mountAd(el){
+  const key=el.dataset.ad;
+  const slot=AD_SLOTS[key];
+  if(!slot) return;
+  el.innerHTML='<div class="ad-label">广告</div>'
+    +'<ins class="adsbygoogle" style="display:block"'
+    +' data-ad-client="'+AD_CLIENT+'"'
+    +' data-ad-slot="'+slot+'"'
+    +' data-ad-format="auto"'
+    +' data-full-width-responsive="true"></ins>';
+  el.classList.add('on');
+  try{ (window.adsbygoogle=window.adsbygoogle||[]).push({}); }catch(e){}
+}
+
+document.querySelectorAll('.ad[data-ad]').forEach(mountAd);
 
 render();
 </script>
