@@ -1051,10 +1051,15 @@ function showPaid(){
     +'<div class="pay-card pay-done">'
     +  '<div class="pay-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6l4.4 4.4L19 7.4"/></svg></div>'
     +  '<div class="pay-done-t">支付成功</div>'
-    +  '<div class="pay-done-s">已解锁 '+a.name+'，可以下载了</div>'
-    +  '<a class="pay-dl" href="'+a.downloadUrl+'" target="_blank" rel="noopener">'+DL_SVG+'下载 IPA</a>'
-    +  '<button class="pay-close2" onclick="closePay()">完成</button>'
+    +  '<div class="pay-done-s">已解锁 '+a.name+'，正在开始下载…</div>'
+    +  '<a class="pay-dl" href="'+a.downloadUrl+'" target="_blank" rel="noopener">'+DL_SVG+'立即下载 IPA</a>'
+    +  '<button class="pay-close2" onclick="closePay()">稍后下载</button>'
     +'</div>';
+  /* 支付成功后自动跳转下载；浏览器若拦截，页面上仍有「立即下载 IPA」按钮 */
+  setTimeout(()=>{
+    if(!a || !a.downloadUrl) return;
+    try{ location.href=a.downloadUrl; }catch(e){}
+  },1200);
 }
 
 /* 下载按钮点击分流：未付费走购买面板 */
