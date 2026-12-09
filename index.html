@@ -193,7 +193,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   color:#0a72e8;background:rgba(10,124,255,.1);
   padding:4px 6px;border-radius:5px;
 }
-.n-tx{flex:1;min-width:0;font-size:12.8px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.n-tx{flex:1;min-width:0;font-size:12.8px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-user-select:text;user-select:text}
 .n-tx b{font-weight:600}
 .n-tx span{color:var(--sub)}
 .n-copy{
@@ -1246,30 +1246,48 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
 
 qEl.addEventListener('input',()=>{
   keyword=qEl.value.trim().toLowerCase();
-  /* 公告：点击复制微信号 */
+  render();
+});
+
+/* 公告：点击复制微信号（同步兜底，避免 iOS 手势上下文失效） */
 (function(){
   const btn=document.getElementById('nCopy');
   if(!btn) return;
-  btn.addEventListener('click',async function(){
-    const id='nbioss';
-    let ok=false;
-    try{ await navigator.clipboard.writeText(id); ok=true; }
-    catch(e){
+  const ID='nbioss';
+
+  function syncCopy(){
+    try{
       const t=document.createElement('textarea');
-      t.value=id; t.style.position='fixed'; t.style.opacity='0';
-      document.body.appendChild(t); t.select();
-      try{ ok=document.execCommand('copy'); }catch(_){}
+      t.value=ID;
+      t.setAttribute('readonly','');
+      t.style.cssText='position:fixed;top:-120px;left:0;width:1px;height:1px;opacity:.01;';
+      document.body.appendChild(t);
+      t.focus();
+      t.select();
+      try{ t.setSelectionRange(0, ID.length); }catch(e){}
+      let ok=false;
+      try{ ok=document.execCommand('copy'); }catch(e){}
       document.body.removeChild(t);
-    }
-    const old=btn.textContent;
-    btn.textContent=ok?'已复制':'nbioss';
+      return ok;
+    }catch(e){ return false; }
+  }
+
+  function feedback(msg){
+    btn.textContent=msg;
     btn.classList.add('done');
-    setTimeout(function(){ btn.textContent=old; btn.classList.remove('done'); },1500);
+    setTimeout(function(){ btn.textContent='复制'; btn.classList.remove('done'); },1600);
+  }
+
+  btn.addEventListener('click',function(){
+    if(syncCopy()){ feedback('已复制'); return; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ID).then(function(){ feedback('已复制'); })
+        .catch(function(){ feedback('长按复制'); });
+    }else{
+      feedback('长按复制');
+    }
   });
 })();
-
-render();
-});
 
 /* 广告：直接使用 AdSense 官方单元代码，静态插入在列表下方 */
 
