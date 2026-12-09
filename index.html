@@ -480,19 +480,37 @@ details .body{
 .ad.on{display:block}
 .adbox{margin:18px 0 2px}
 .promo{
-  display:flex;align-items:center;gap:13px;padding:14px 15px;
-  border-radius:16px;border:1px solid var(--line);
-  background:var(--glass);box-shadow:var(--shadow);
-  transition:transform .18s ease,box-shadow .25s ease;
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;gap:13px;padding:15px 15px;
+  border-radius:18px;border:none;color:#fff;
+  background:linear-gradient(118deg,#0a7cff 0%,#4f5ce0 55%,#7a4ad4 100%);
+  box-shadow:0 20px 42px -24px rgba(10,80,220,.7), inset 0 1px 0 rgba(255,255,255,.22);
+  transition:transform .18s ease,box-shadow .28s ease;
 }
+.promo::before{
+  content:"";position:absolute;top:-60%;left:-40%;width:60%;height:220%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);
+  transform:rotate(9deg);pointer-events:none;
+  animation:pSheen 5.6s ease-in-out infinite;
+}
+@keyframes pSheen{0%,68%{left:-70%}92%,100%{left:135%}}
+@media (prefers-reduced-motion: reduce){ .promo::before{animation:none} }
 .promo:active{transform:scale(.985)}
-@media (hover:hover){ .promo:hover{box-shadow:0 16px 34px -22px rgba(20,36,74,.28)} }
-.promo-ic{width:42px;height:42px;flex:none;display:flex;align-items:center;justify-content:center}
-.promo-ic svg{width:40px;height:40px}
+@media (hover:hover){ .promo:hover{box-shadow:0 26px 50px -26px rgba(10,80,220,.85), inset 0 1px 0 rgba(255,255,255,.28)} }
+.promo-ic{
+  width:42px;height:42px;flex:none;display:flex;align-items:center;justify-content:center;
+  border-radius:13px;background:rgba(255,255,255,.16);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);
+}
+.promo-ic svg{width:23px;height:23px}
 .promo-tx{flex:1;min-width:0}
-.promo-t{font-size:14.5px;font-weight:600;letter-spacing:-.2px}
-.promo-s{font-size:12px;color:var(--sub);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.promo-arrow{width:15px;height:15px;flex:none;color:var(--sub);opacity:.5}
+.promo-t{font-size:15px;font-weight:650;letter-spacing:-.2px;color:#fff}
+.promo-s{font-size:12px;color:rgba(255,255,255,.78);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.promo-cta{
+  flex:none;font-size:12px;font-weight:600;color:#0a5ed6;
+  background:#fff;padding:7px 13px;border-radius:10px;
+  box-shadow:0 8px 16px -10px rgba(0,0,40,.6);
+}
 .ad-tag{font-size:10px;letter-spacing:.8px;color:var(--sub);opacity:.55;margin:0 0 6px 8px}
 .ad .ad-label{
   font-size:11px;color:var(--sub);
@@ -683,22 +701,16 @@ details .body{
     <div class="ad-tag">广告</div>
     <a class="promo" href="https://qqqi.top" target="_blank" rel="noopener">
       <div class="promo-ic" aria-hidden="true">
-        <svg viewBox="0 0 32 32" fill="none">
-          <defs>
-            <linearGradient id="pg" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#0a7cff"/><stop offset="1" stop-color="#6a4dd6"/>
-            </linearGradient>
-          </defs>
-          <rect x="1.2" y="1.2" width="29.6" height="29.6" rx="9.4" fill="url(#pg)" opacity=".1"/>
-          <rect x="1.2" y="1.2" width="29.6" height="29.6" rx="9.4" stroke="url(#pg)" stroke-width="1.3"/>
-          <path d="M10.2 16.6l3.6 3.6 8-8" stroke="url(#pg)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.3" stroke="#fff" stroke-width="1.5" opacity=".5"/>
+          <path d="M8.5 12.3l2.5 2.5 4.6-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
       <div class="promo-tx">
         <div class="promo-t">满权限个人证书</div>
         <div class="promo-s">个人证书 · 满权限签名</div>
       </div>
-      <svg class="promo-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      <span class="promo-cta">前往</span>
     </a>
   </div>
 
