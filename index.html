@@ -292,6 +292,40 @@ details .body{
 .sheet h3{font-size:14px;font-weight:700;margin-bottom:8px}
 .desc{font-size:14px;color:var(--sub);line-height:1.6;margin-bottom:18px}
 
+/* ===== 更新内容 ===== */
+.up-h{
+  display:flex;align-items:center;gap:7px;
+  font-size:14px;font-weight:700;margin:2px 0 10px;
+}
+.up-h svg{width:16px;height:16px;color:var(--blue)}
+.up-list{list-style:none;margin:0 0 12px}
+.up-list li{
+  display:flex;gap:8px;align-items:flex-start;
+  padding:4px 0;font-size:13.5px;line-height:1.6;
+}
+.up-list li svg{width:11px;height:11px;flex:none;margin-top:6px;color:var(--blue);opacity:.55}
+.up-list.tight li{padding:3px 0;font-size:13px;color:var(--sub)}
+.up-sub{
+  font-size:12.5px;color:var(--sub);
+  margin:16px 0 8px;padding-left:2px;letter-spacing:.2px;
+}
+.tip{
+  display:flex;gap:9px;align-items:flex-start;
+  padding:10px 12px;border-radius:12px;
+  font-size:13px;line-height:1.55;margin-bottom:8px;
+  background:rgba(46,194,126,.09);
+  border:1px solid rgba(46,194,126,.24);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+}
+.tip svg{width:15px;height:15px;flex:none;margin-top:2px;color:#2ec27e}
+@media (prefers-color-scheme: dark){
+  .tip{
+    background:rgba(46,194,126,.13);
+    border-color:rgba(46,194,126,.3);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  }
+}
+
 .note{
   font-size:13px;color:var(--sub);line-height:1.55;
   background:var(--glass-soft);
@@ -404,8 +438,7 @@ details .body{
       <div class="cell"><div class="k">适用设备</div><div class="v">iPhone / iPad</div></div>
       <div class="cell wide"><div class="k">包名</div><div class="v" id="sBundle"></div></div>
     </div>
-    <h3>应用介绍</h3>
-    <div class="desc" id="sDesc"></div>
+    <div id="sUpd"></div>
     <div class="note" id="sNote"></div>
     <div class="ad" data-ad="sheet"></div>
     <a class="dl" id="sDl" target="_blank" rel="noopener">
@@ -428,7 +461,29 @@ const APPS=[
     date:'2026-12-04',
     ios:'iOS 15.0+',
     verified:true,
-    desc:'字节跳动旗下抖音官方 iOS 客户端完整安装包，支持短视频浏览、直播互动、商城购物与视频创作，iPhone 与 iPad 通用。',
+    keywords:'插件 DYkiller DY778 DYYY 录屏 防撤回 续火花 广告 语音 液态玻璃 更新',
+    updates:{
+      highlights:[
+        '更新修复自动连播失效（DY778 / DY 支持）',
+        '直播间虚拟送礼物，双指长按打开插件'
+      ],
+      notices:[
+        '全屏功能请使用 DYkiller 插件，其他插件有 bug',
+        'IPA 包注入多个插件，如果不需要请在安装时移除，或使用「三指长按禁用」'
+      ],
+      plugins:[
+        'DY 0.0.6 三指双击',
+        'DYKiller 0.7.4 液态玻璃',
+        'DYYY 2.3.0、录屏轨迹、120hz',
+        'DY778 1.1-4',
+        'xuu 抖音助手蓝字 2.3-3',
+        '请别暂停音乐 支持看抖音同时播放音乐',
+        'Yuki 防撤回 0.1-2',
+        '自动消息续火花 1.2-7',
+        'Netskao 跳小程序广告插件',
+        '评论语音替换 1.4'
+      ]
+    },
     note:'版本 41.4.0（Build 414023）。此包为官方原版，未做任何修改，安装前请确认系统为 iOS 15.0 及以上。',
     downloadUrl:'https://pan.puaaa.cn/d/iOS%E8%B5%84%E6%BA%90(%E4%B8%8D%E5%AE%9A%E6%97%B6%E6%9B%B4%E6%96%B0)/iPA%E8%B5%84%E6%BA%90%E7%AB%99%E4%B8%8B%E8%BD%BD%EF%BC%88%E6%9C%80%E6%96%B0%EF%BC%89/%E6%8A%96%E9%9F%B3_41.4.0.ipa'
   }
@@ -442,11 +497,11 @@ const okSvg='<svg class="ok" viewBox="0 0 24 24" fill="currentColor"><path d="M1
 let keyword='';
 
 function render(){
-  const list=APPS.filter(a=>
-    !keyword ||
-    a.name.toLowerCase().includes(keyword) ||
-    a.desc.toLowerCase().includes(keyword)
-  );
+  const list=APPS.filter(a=>{
+    if(!keyword) return true;
+    const hay=(a.name+' '+(a.desc||'')+' '+(a.keywords||'')).toLowerCase();
+    return hay.includes(keyword);
+  });
 
   if(!list.length){
     listEl.innerHTML='<div class="empty">没有找到这个应用</div>';
@@ -469,6 +524,33 @@ function render(){
   });
 }
 
+/* 全站图标统一用 SVG，不使用任何表情符号 */
+const ICON={
+  dot:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.1" fill="currentColor"/></svg>',
+  spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6 13.9 8.1 19.4 10 13.9 11.9 12 17.4 10.1 11.9 4.6 10 10.1 8.1Z"/><path d="M18.7 15.3 19.5 17.5 21.7 18.3 19.5 19.1 18.7 21.3 17.9 19.1 15.7 18.3 17.9 17.5Z"/></svg>',
+  alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 7.6v5"/><circle cx="12" cy="16.4" r="1.1" fill="currentColor" stroke="none"/></svg>'
+};
+
+function renderUpdates(a){
+  const box=document.getElementById('sUpd');
+  const u=a.updates;
+  if(!u){ box.innerHTML=''; return; }
+
+  let h='<div class="up-h">'+ICON.spark+'<span>更新内容</span></div>';
+
+  if(u.highlights&&u.highlights.length){
+    h+='<ul class="up-list">'+u.highlights.map(t=>'<li>'+ICON.dot+'<span>'+t+'</span></li>').join('')+'</ul>';
+  }
+  if(u.notices&&u.notices.length){
+    h+=u.notices.map(t=>'<div class="tip">'+ICON.alert+'<span>'+t+'</span></div>').join('');
+  }
+  if(u.plugins&&u.plugins.length){
+    h+='<div class="up-sub">包内已注入 '+u.plugins.length+' 个插件</div>';
+    h+='<ul class="up-list tight">'+u.plugins.map(t=>'<li>'+ICON.dot+'<span>'+t+'</span></li>').join('')+'</ul>';
+  }
+  box.innerHTML=h;
+}
+
 function openSheet(id){
   const a=APPS.find(x=>x.id===id);
   if(!a) return;
@@ -480,7 +562,7 @@ function openSheet(id){
   document.getElementById('sDate').textContent=a.date;
   document.getElementById('sIos').textContent=a.ios;
   document.getElementById('sBundle').textContent=a.bundle;
-  document.getElementById('sDesc').textContent=a.desc;
+  renderUpdates(a);
   document.getElementById('sNote').textContent=a.note;
   document.getElementById('sDl').href=a.downloadUrl;
   mountAd(document.querySelector('.mask .ad[data-ad="sheet"]'));
