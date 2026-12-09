@@ -218,6 +218,52 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 }
 .row .get:active{background:linear-gradient(180deg,#2f8cf0 0%,#0060cf 100%)}
 
+/* ===== 微信内提示：跳转浏览器打开 ===== */
+.wx{
+  position:fixed;inset:0;z-index:300;display:none;
+  align-items:flex-start;justify-content:center;
+  padding:74px 20px 24px;
+  background:rgba(8,12,22,.45);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.wx.on{display:flex}
+.wx-card{
+  width:100%;max-width:400px;text-align:center;
+  background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:blur(28px) saturate(180%);
+  backdrop-filter:blur(28px) saturate(180%);
+  border:1px solid var(--glass-line);
+  border-radius:20px;padding:22px 20px 18px;
+  box-shadow:0 24px 60px -24px rgba(10,20,50,.5), inset 0 1px 0 #fff;
+  animation:rise .42s cubic-bezier(.22,.8,.25,1) both;
+}
+@media (prefers-color-scheme: dark){
+  .wx-card{
+    background:rgba(28,31,39,.94);
+    box-shadow:0 24px 60px -24px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.14);
+  }
+}
+.wx-ico{
+  width:46px;height:46px;margin:0 auto 13px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(10,124,255,.12);color:var(--blue);
+}
+.wx-ico svg{width:22px;height:22px;animation:wxpoint 1.7s ease-in-out infinite}
+@keyframes wxpoint{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-3px)}}
+.wx h3{font-size:16px;font-weight:700;margin-bottom:7px}
+.wx p{font-size:13.5px;color:var(--sub);line-height:1.62}
+.wx p b{color:var(--text);font-weight:600}
+.wx .dots{display:inline-flex;align-items:center;vertical-align:-3px;color:var(--text);margin:0 1px}
+.wx .dots svg{width:15px;height:15px}
+.wx-ok{
+  margin-top:16px;width:100%;height:44px;border-radius:13px;
+  border:none;-webkit-appearance:none;appearance:none;
+  background:linear-gradient(180deg,#3f9dff 0%,#0a72e8 100%);color:#fff;
+  font-size:15px;font-weight:600;
+  box-shadow:0 10px 24px -10px rgba(10,124,255,.7), inset 0 1px 0 rgba(255,255,255,.45);
+}
+@media (prefers-reduced-motion: reduce){.wx-ico svg{animation:none}}
+
 .empty{
   text-align:center;color:var(--sub);font-size:14px;
   padding:44px 0;
@@ -512,6 +558,17 @@ details .body{
   </div>
 </div>
 
+<div class="wx" id="wx" role="dialog" aria-modal="true" aria-label="请在浏览器中打开">
+  <div class="wx-card">
+    <div class="wx-ico">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 16 8"/><path d="M9 8h7v7"/></svg>
+    </div>
+    <h3>请在浏览器中打开</h3>
+    <p>微信内无法直接下载 IPA 安装包。点击右上角 <i class="dots"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18.5" cy="12" r="1.9"/></svg></i> 选择「在浏览器中打开」，即可正常下载。</p>
+    <button class="wx-ok" id="wxOk" type="button">继续浏览</button>
+  </div>
+</div>
+
 <script>
 const APPS=[
   {
@@ -614,6 +671,24 @@ function renderUpdates(a){
   }
   box.innerHTML=h;
 }
+
+/* ===== 微信内提示跳转浏览器 ===== */
+const isWeChat=/MicroMessenger/i.test(navigator.userAgent);
+const wxEl=document.getElementById('wx');
+const wxOkBtn=document.getElementById('wxOk');
+
+function showWxTip(){ if(isWeChat && wxEl) wxEl.classList.add('on'); }
+
+if(wxOkBtn) wxOkBtn.addEventListener('click',()=>wxEl.classList.remove('on'));
+if(wxEl) wxEl.addEventListener('click',e=>{ if(e.target===wxEl) wxEl.classList.remove('on'); });
+if(isWeChat) setTimeout(showWxTip,700);
+
+/* 微信内点下载：拦下来，提示去浏览器 */
+document.getElementById('sDl').addEventListener('click',e=>{
+  if(!isWeChat) return;
+  e.preventDefault();
+  showWxTip();
+});
 
 function openSheet(id){
   const a=APPS.find(x=>x.id===id);
