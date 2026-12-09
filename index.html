@@ -222,6 +222,92 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 }
 .row .get:active{background:linear-gradient(180deg,#2f8cf0 0%,#0060cf 100%)}
 
+/* ===== 付费购买（演示） ===== */
+.pay{
+  position:fixed;inset:0;z-index:320;display:none;
+  align-items:center;justify-content:center;padding:22px;
+  background:rgba(8,12,22,.5);
+  -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
+}
+.pay.on{display:flex}
+.pay-card{
+  width:100%;max-width:352px;
+  background:rgba(255,255,255,.93);
+  -webkit-backdrop-filter:blur(30px) saturate(185%);
+  backdrop-filter:blur(30px) saturate(185%);
+  border:1px solid var(--glass-line);
+  border-radius:22px;padding:20px;
+  box-shadow:0 30px 70px -30px rgba(10,20,50,.55), inset 0 1px 0 #fff;
+  animation:rise .4s cubic-bezier(.22,.8,.25,1) both;
+}
+@media (prefers-color-scheme: dark){
+  .pay-card{background:rgba(28,31,39,.93);box-shadow:0 30px 70px -30px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.14)}
+}
+.pay-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.pay-ic{width:46px;height:46px;border-radius:12px;flex:none;object-fit:cover;box-shadow:inset 0 0 0 1px var(--glass-line)}
+.pay-info{flex:1;min-width:0}
+.pay-name{font-size:15px;font-weight:600;letter-spacing:-.2px}
+.pay-sub{font-size:12px;color:var(--sub);margin-top:2px}
+.pay-x{
+  width:30px;height:30px;flex:none;border-radius:50%;border:none;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--glass-soft);color:var(--sub);cursor:pointer;
+}
+.pay-x svg{width:14px;height:14px}
+.pay-amt{
+  text-align:center;font-size:30px;font-weight:700;letter-spacing:-1px;
+  margin-bottom:14px;color:var(--text);
+}
+.pay-amt i{font-style:normal;font-size:17px;font-weight:600;margin-right:2px}
+.pay-qrbox{
+  width:214px;height:214px;margin:0 auto;
+  background:#fff;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px -12px rgba(10,20,50,.35);
+  border:1px solid rgba(0,0,0,.06);
+}
+.pay-qrbox svg{width:184px;height:184px}
+.pay-tip{text-align:center;font-size:13px;color:var(--sub);margin-top:14px}
+.pay-timer{text-align:center;font-size:12px;color:var(--sub);margin-top:6px;font-variant-numeric:tabular-nums}
+.pay-demo{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  margin:14px auto 0;padding:7px 12px;width:fit-content;
+  font-size:11.5px;color:var(--sub);
+  border:1px dashed var(--glass-line);border-radius:9px;
+}
+.pay-demo svg{width:12px;height:12px;flex:none}
+.pay-mock{
+  width:100%;height:46px;margin-top:14px;border-radius:14px;
+  border:1px solid var(--glass-line);
+  background:var(--glass-soft);color:var(--text);
+  font-size:14px;font-weight:600;cursor:pointer;
+}
+.pay-done{text-align:center}
+.pay-check{
+  width:64px;height:64px;margin:6px auto 16px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(46,194,126,.13);color:#2ec27e;
+  animation:pop .42s cubic-bezier(.2,1.2,.4,1) both;
+}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.pay-check svg{width:30px;height:30px}
+.pay-done-t{font-size:18px;font-weight:700;letter-spacing:-.3px}
+.pay-done-s{font-size:13px;color:var(--sub);margin-top:6px;margin-bottom:18px}
+.pay-dl{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;height:50px;border-radius:15px;color:#fff;
+  background:linear-gradient(180deg,#3f9dff 0%,#0a72e8 100%);
+  font-size:16px;font-weight:600;
+  box-shadow:0 10px 26px -8px rgba(10,124,255,.66), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.pay-dl svg{width:18px;height:18px}
+.pay-close2{
+  width:100%;height:44px;margin-top:10px;border:none;border-radius:13px;
+  background:transparent;color:var(--sub);font-size:14px;cursor:pointer;
+}
+.row .get.price{background:linear-gradient(180deg,#ffb648 0%,#f08a1d 100%);box-shadow:0 6px 16px -6px rgba(240,138,29,.6), inset 0 1px 0 rgba(255,255,255,.45)}
+.row .get.price::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent)}
+
 /* ===== 微信内提示：跳转浏览器打开 ===== */
 .wx{
   position:fixed;inset:0;z-index:300;display:none;
@@ -523,7 +609,9 @@ details .body{
   </div>
 </div>
 
-<div class="wx" id="wx" role="dialog" aria-modal="true" aria-label="请在浏览器中打开">
+<div class="pay" id="pay"></div>
+
+<div class="wx" id="wx" role="dialog" aria-modal="true" aria-label="请在浏览器中打开"> aria-modal="true" aria-label="请在浏览器中打开">
   <div class="wx-card">
     <div class="wx-ico">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16 16 8"/><path d="M9 8h7v7"/></svg>
@@ -611,6 +699,7 @@ const APPS=[
     date:'2026-12-07',
     ios:'iOS 16.0+',
     device:'iPhone',
+    price:3,
     verified:false,
     keywords:'微信 实验室 WCLab 液态玻璃 未读 气泡 朋友圈',
     updates:{
@@ -705,7 +794,7 @@ function render(){
         <div class="name"><span>${a.name}</span>${a.verified?okSvg:''}</div>
         <div class="meta">v${a.ver} · ${a.size} · ${a.ios}</div>
       </div>
-      <button class="get" type="button" aria-label="查看 ${a.name} 详情">获取</button>
+      <button class="get${a.price?' price':''}" type="button" aria-label="查看 ${a.name} 详情">${a.price?'¥'+a.price:'获取'}</button>
     </div>
   `).join('');
 
@@ -742,6 +831,116 @@ function renderUpdates(a){
   box.innerHTML=h;
 }
 
+
+/* ================= 付费购买（演示版） ================= */
+let currentApp=null;
+const PURCHASED=new Set();
+const payEl=document.getElementById('pay');
+
+const DL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>';
+const LOCK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.6" width="15" height="10.4" rx="2.6"/><path d="M8 10.6V7.2a4 4 0 0 1 8 0v3.4"/></svg>';
+
+function updateDl(a){
+  const dl=document.getElementById('sDl');
+  const need=!!(a.price && !PURCHASED.has(a.id));
+  dl.dataset.mode=need?'buy':'dl';
+  if(need){
+    dl.href='#';
+    dl.innerHTML=LOCK_SVG+'¥'+a.price+' 购买';
+  }else{
+    dl.href=a.downloadUrl;
+    dl.innerHTML=DL_SVG+'下载 IPA';
+  }
+}
+
+/* 占位二维码：纯几何绘制，扫不出内容，仅用于演示版式 */
+function fakeQr(seed){
+  const N=25;
+  let rects='', st=seed*7919+13;
+  const rnd=()=>{ st=(st*9301+49297)%233280; return st/233280; };
+  for(let y=0;y<N;y++){
+    for(let x=0;x<N;x++){
+      const inFinder=(x<7&&y<7)||(x>=N-7&&y<7)||(x<7&&y>=N-7);
+      if(inFinder) continue;
+      if(rnd()>0.5) rects+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>';
+    }
+  }
+  const finder=(ox,oy)=>'<rect x="'+ox+'" y="'+oy+'" width="7" height="7"/><rect x="'+(ox+1)+'" y="'+(oy+1)+'" width="5" height="5" fill="#fff"/><rect x="'+(ox+2)+'" y="'+(oy+2)+'" width="3" height="3"/>';
+  return '<svg viewBox="0 0 25 25" shape-rendering="crispEdges" aria-hidden="true">'
+    + '<rect width="25" height="25" fill="#fff"/>'
+    + '<g fill="#111">'+rects+finder(0,0)+finder(18,0)+finder(0,18)+'</g></svg>';
+}
+
+let payTimer=null, payLeft=900;
+
+function startTimer(){
+  clearInterval(payTimer);
+  payLeft=900;
+  const tick=()=>{
+    const el=document.getElementById('payTimer');
+    if(!el){ clearInterval(payTimer); return; }
+    if(payLeft<=0){ el.textContent='二维码已过期，请重新发起'; clearInterval(payTimer); return; }
+    const m=String(Math.floor(payLeft/60)).padStart(2,'0');
+    const s2=String(payLeft%60).padStart(2,'0');
+    el.textContent='剩余 '+m+':'+s2;
+    payLeft--;
+  };
+  tick();
+  payTimer=setInterval(tick,1000);
+}
+
+function openPay(a){
+  if(!a || !a.price) return;
+  currentApp=a;
+  payEl.innerHTML=''
+    +'<div class="pay-card">'
+    +  '<div class="pay-top">'
+    +    '<img class="pay-ic" src="'+a.iconImg+'" alt="">'
+    +    '<div class="pay-info"><div class="pay-name">'+a.name+'</div><div class="pay-sub">一次付费，永久下载</div></div>'
+    +    '<button class="pay-x" aria-label="关闭" onclick="closePay()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6l-12 12"/></svg></button>'
+    +  '</div>'
+    +  '<div class="pay-amt"><i>¥</i>'+a.price+'</div>'
+    +  '<div class="pay-qrbox">'+fakeQr(a.id*11+7)+'</div>'
+    +  '<div class="pay-tip">打开支付宝「扫一扫」完成付款</div>'
+    +  '<div class="pay-timer" id="payTimer"></div>'
+    +  '<div class="pay-demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 7.6v5"/><circle cx="12" cy="16.4" r="1.1" fill="currentColor" stroke="none"/></svg>演示模式 · 二维码为占位图案，不会真实扣款</div>'
+    +  '<button class="pay-mock" onclick="mockPaid()">模拟支付成功</button>'
+    +'</div>';
+  payEl.classList.add('on');
+  startTimer();
+}
+
+function closePay(){
+  clearInterval(payTimer);
+  payEl.classList.remove('on');
+  setTimeout(()=>{ payEl.innerHTML=''; },220);
+}
+
+function mockPaid(){
+  clearInterval(payTimer);
+  PURCHASED.add(currentApp.id);
+  updateDl(currentApp);
+  payEl.innerHTML=''
+    +'<div class="pay-card pay-done">'
+    +  '<div class="pay-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6l4.4 4.4L19 7.4"/></svg></div>'
+    +  '<div class="pay-done-t">支付成功</div>'
+    +  '<div class="pay-done-s">已解锁 '+currentApp.name+'</div>'
+    +  '<a class="pay-dl" href="'+currentApp.downloadUrl+'" target="_blank" rel="noopener">'+DL_SVG+'下载 IPA</a>'
+    +  '<button class="pay-close2" onclick="closePay()">完成</button>'
+    +'</div>';
+}
+
+/* 下载按钮点击分流：未付费走购买面板 */
+document.getElementById('sDl').addEventListener('click',e=>{
+  if(isWeChat) return;
+  const dl=e.currentTarget;
+  if(dl.dataset.mode==='buy'){
+    e.preventDefault();
+    openPay(currentApp);
+  }
+});
+payEl.addEventListener('click',e=>{ if(e.target===payEl) closePay(); });
+
 /* ===== 微信内提示跳转浏览器 ===== */
 const isWeChat=/MicroMessenger/i.test(navigator.userAgent);
 const wxEl=document.getElementById('wx');
@@ -773,7 +972,8 @@ function openSheet(id){
   document.getElementById('sBundle').textContent=a.bundle;
   document.getElementById('sDevice').textContent=a.device||'iPhone / iPad';
   renderUpdates(a);
-  document.getElementById('sDl').href=a.downloadUrl;
+  currentApp=a;
+  updateDl(a);
   mountAd(document.querySelector('.mask .ad[data-ad="sheet"]'));
   maskEl.classList.add('on');
   document.body.style.overflow='hidden';
