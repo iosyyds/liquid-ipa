@@ -633,7 +633,24 @@ details .body{
          data-ad-slot="1698913876"
          data-ad-format="auto"
          data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    <script>
+      (function(){
+        var opt={};
+        /* ?adtest=1 让 Google 返回测试广告，用来验证链路是否通（不产生收入） */
+        if(/[?&]adtest=1/.test(location.search)) opt.google_adtest='on';
+        (adsbygoogle=window.adsbygoogle||[]).push(opt);
+        var box=document.querySelector('.adbox');
+        var ins=box&&box.querySelector('ins.adsbygoogle');
+        if(!ins) return;
+        var apply=function(){
+          var st=ins.getAttribute('data-ad-status');
+          if(st==='filled'){ box.style.display=''; }
+          else if(st==='unfilled'){ box.style.display='none'; }
+        };
+        try{ new MutationObserver(apply).observe(ins,{attributes:true,attributeFilter:['data-ad-status']}); }catch(e){}
+        setTimeout(apply,1500); setTimeout(apply,4000);
+      })();
+    </script>
   </div>
 
   <footer class="foot">
