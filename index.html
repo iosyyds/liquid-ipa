@@ -487,46 +487,6 @@ details .body{
 
   <div class="ad" data-ad="list"></div>
 
-  <section class="block">
-    <h2>怎么安装</h2>
-    <div class="steps">
-      <div class="step">
-        <div class="n">1</div>
-        <div class="t"><b>下载 IPA</b><i>点「获取」下载安装包文件到手机或电脑</i></div>
-      </div>
-      <div class="step">
-        <div class="n">2</div>
-        <div class="t"><b>签名安装</b><i>用 TrollStore 直装，或用 Sideloadly 连接电脑签名</i></div>
-      </div>
-      <div class="step">
-        <div class="n">3</div>
-        <div class="t"><b>信任证书</b><i>设置 → 通用 → VPN与设备管理，信任对应描述文件</i></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="ad" data-ad="steps"></div>
-
-  <section class="block">
-    <h2>常见问题</h2>
-    <details>
-      <summary>提示「不受信任的开发者」怎么办<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <div class="body">去「设置 → 通用 → VPN与设备管理」找到对应开发者证书，点击信任后回桌面就能正常打开。</div>
-    </details>
-
-    <details>
-      <summary>为什么过几天会闪退<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <div class="body">用普通 Apple ID 签名的应用有效期只有 7 天，到期要重新签名。用 TrollStore 或企业证书安装则不会掉签。</div>
-    </details>
-
-    <details>
-      <summary>装完桌面没有图标<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <div class="body">先确认签名过程没有报错，再检查是不是被「设置 → 主屏幕 → 添加到 App 资源库」自动收进了资源库。</div>
-    </details>
-  </section>
-
-  <div class="ad" data-ad="faq"></div>
-
   <div class="ad" data-ad="bottom"></div>
 
   <footer class="foot">
@@ -840,8 +800,6 @@ const AD_PREVIEW=/[?&]adpreview=1/.test(location.search);
 const AD_SLOTS={
   top:'7941690929',     // 横向单元广告 → 搜索框下方
   list:'6411588039',    // 侧面信息流 → 应用列表下方
-  steps:'1385835876',   // 文章广告 → 安装步骤之后
-  faq:'6597201855',     // 横向多重广告 → 常见问题之后
   sheet:'1698913876',   // 正方形单元广告 → 详情面板内
   bottom:'8130414416'   // 展示广告 → 页脚上方
 };
