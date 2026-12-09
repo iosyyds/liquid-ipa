@@ -140,12 +140,15 @@ input{font-family:inherit}
 
 /* ============ 应用卡片网格 ============ */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.grid.single{grid-template-columns:360px;justify-content:center}
 .card{border-radius:24px;padding:22px;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;cursor:pointer;display:flex;flex-direction:column}
 .card::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.35),transparent 45%);pointer-events:none}
 .card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
 .card-top{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
 .app-icon{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;font-size:28px;flex-shrink:0;box-shadow:0 8px 20px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.45);position:relative;overflow:hidden}
-.app-icon::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.4),transparent 50%)}
+.app-icon::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.4),transparent 50%);pointer-events:none}
+.app-icon.has-img::after{display:none}
+.app-icon img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;border-radius:inherit}
 .app-icon span{position:relative;z-index:1}
 .app-meta{flex:1;min-width:0}
 .app-name{font-size:16px;font-weight:700;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -270,19 +273,19 @@ input{font-family:inherit}
 
 <!-- ============ Hero ============ -->
 <header class="hero wrap" id="top">
-  <div class="badge glass reveal"><span class="dot"></span><span>资源实时更新 · 全部经过安全认证</span></div>
+  <div class="badge glass reveal"><span class="dot"></span><span>官方原版 · 已校验包名与版本号</span></div>
   <h1 class="reveal">清透如液态玻璃的<br><span class="grad">苹果 IPA 资源库</span></h1>
-  <p class="reveal">汇聚 IPA 应用、增强插件与完整安装包，支持巨魔商店与证书签名安装，免费高速下载，一步到位。</p>
+  <p class="reveal">精选苹果 IPA 原始安装包，直达官方版本，支持巨魔商店与证书签名安装，免费高速下载。</p>
   <div class="search-box glass reveal">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-    <input type="text" id="searchInput" placeholder="搜索应用、插件或安装包，如：抖音、微信…">
+    <input type="text" id="searchInput" placeholder="搜索应用，如：抖音…">
     <button class="search-btn" id="searchBtn"><span>搜索</span></button>
   </div>
   <div class="stats">
-    <div class="stat glass reveal"><div class="num" data-count="286">0</div><div class="lbl">收录资源</div></div>
-    <div class="stat glass reveal"><div class="num" data-count="58">0</div><div class="lbl">增强插件</div></div>
-    <div class="stat glass reveal"><div class="num" data-count="126">0</div><div class="lbl">万次下载</div></div>
-    <div class="stat glass reveal"><div class="num" data-count="99">0</div><div class="lbl">安全评分</div></div>
+    <div class="stat glass reveal"><div class="num">1</div><div class="lbl">收录资源</div></div>
+    <div class="stat glass reveal"><div class="num">41.4</div><div class="lbl">当前版本</div></div>
+    <div class="stat glass reveal"><div class="num">676<small style="font-size:15px">MB</small></div><div class="lbl">文件体积</div></div>
+    <div class="stat glass reveal"><div class="num">15.0<small style="font-size:15px">+</small></div><div class="lbl">最低系统</div></div>
   </div>
 </header>
 
@@ -295,9 +298,6 @@ input{font-family:inherit}
   <div class="pills reveal" id="pills">
     <button class="pill active" data-cat="all">全部</button>
     <button class="pill" data-cat="app">IPA 应用</button>
-    <button class="pill" data-cat="plugin">增强插件</button>
-    <button class="pill" data-cat="package">安装包</button>
-    <button class="pill" data-cat="tool">签名工具</button>
   </div>
   <div class="grid" id="grid"></div>
 </section>
@@ -373,36 +373,40 @@ input{font-family:inherit}
       <div class="info-cell"><div class="k">文件大小</div><div class="v" id="mSize"></div></div>
       <div class="info-cell"><div class="k">更新日期</div><div class="v" id="mDate"></div></div>
       <div class="info-cell"><div class="k">兼容系统</div><div class="v" id="mIos"></div></div>
-      <div class="info-cell"><div class="k">累计下载</div><div class="v" id="mDl"></div></div>
+      <div class="info-cell"><div class="k">版本构建</div><div class="v" id="mDl"></div></div>
     </div>
     <h4>应用介绍</h4>
     <p class="modal-desc" id="mDesc"></p>
     <div class="install-note" id="mNote"></div>
-    <button class="dl-btn" id="mDownload">
+    <a class="dl-btn" id="mDownload" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
       <span>立即下载 IPA</span>
-    </button>
+    </a>
   </div>
 </div>
 
 <div class="toast glass" id="toast"></div>
 
 <script>
-/* ================= 数据（演示数据，可替换为真实资源） ================= */
+/* ================= 资源数据 ================= */
 const CAT_NAME={app:'IPA 应用',plugin:'增强插件',package:'安装包',tool:'签名工具'};
 const APPS=[
-  {id:1,name:'抖音增强版',cat:'plugin',icon:'🎵',color:['#111','#3a3a3a'],ver:'3.2.0',size:'186 MB',date:'2026-12-05',ios:'iOS 15.0+',dl:'12.6w',verified:true,desc:'集成去水印、无广告、视频下载与地区解锁功能，界面纯净，支持最新抖音版本。',note:'插件需配合原版抖音使用，巨魔设备安装后自动生效。'},
-  {id:2,name:'微信分身版',cat:'app',icon:'💬',color:['#19c23f','#0aa02f'],ver:'8.0.52',size:'242 MB',date:'2026-12-02',ios:'iOS 15.0+',dl:'23.1w',verified:true,desc:'独立 BundleID 的微信客户端，可与原版同时登录两个账号，消息通知独立推送。',note:'建议使用巨魔或企业证书安装，免费签名可能影响通知推送。'},
-  {id:3,name:'小红书纯净版',cat:'plugin',icon:'📕',color:['#ff2442','#d81030'],ver:'8.4.1',size:'168 MB',date:'2026-11-28',ios:'iOS 15.0+',dl:'8.4w',verified:true,desc:'去除开屏广告与信息流推广，支持笔记图片批量保存、无水印视频下载。',note:'安装前请先卸载原版，避免覆盖导致数据丢失。'},
-  {id:4,name:'TrollStore 巨魔商店',cat:'tool',icon:'🧌',color:['#5e5ce6','#0a84ff'],ver:'2.1.2',size:'18 MB',date:'2026-12-06',ios:'iOS 15-16.6.1',dl:'46.8w',verified:true,desc:'利用系统漏洞实现永久签名的安装器，安装的 IPA 永不过期、不掉签。',note:'请先确认系统版本在支持列表内，通过 Safari 在线安装。'},
-  {id:5,name:'原神辅助插件',cat:'plugin',icon:'⚔️',color:['#3b5ff7','#7b3ff2'],ver:'4.8.0',size:'92 MB',date:'2026-11-30',ios:'iOS 15.0+',dl:'5.2w',verified:false,desc:'提供帧率显示、画质解锁与地图资源悬浮窗，不修改游戏数据，安全不封号。',note:'仅提供显示增强功能，任何修改数值的插件都有封号风险。'},
-  {id:6,name:'Sideloadly 签名工具',cat:'tool',icon:'🔑',color:['#0a84ff','#30d0e0'],ver:'0.51',size:'26 MB',date:'2026-11-25',ios:'macOS/Windows',dl:'18.3w',verified:true,desc:'电脑端 IPA 签名工具，支持普通 Apple ID 与开发者证书，拖拽即可签名安装。',note:'需要连接电脑并安装 iTunes 驱动，免费账号 7 天需重签。'},
-  {id:7,name:'哔哩哔哩增强版',cat:'plugin',icon:'📺',color:['#fb7299','#00a1d6'],ver:'7.36.0',size:'208 MB',date:'2026-12-01',ios:'iOS 15.0+',dl:'9.7w',verified:true,desc:'去除开屏广告、解锁高清画质、支持弹幕过滤与缓存视频导出。',note:'兼容 HD 版与普通版，安装时请注意选择对应版本。'},
-  {id:8,name:'网易云音乐解锁版',cat:'app',icon:'🎧',color:['#e60026','#a00018'],ver:'9.1.2',size:'174 MB',date:'2026-11-26',ios:'iOS 15.0+',dl:'14.5w',verified:true,desc:'解锁灰色歌曲、去除广告与更新提示，支持高音质播放与本地导入。',note:'解锁功能依赖第三方音源，部分歌曲可能无法加载。'},
-  {id:9,name:'QQ 完整安装包',cat:'package',icon:'🐧',color:['#1296db','#0d6fb0'],ver:'9.0.38',size:'386 MB',date:'2026-12-03',ios:'iOS 14.0+',dl:'6.8w',verified:true,desc:'QQ 官方完整 IPA 安装包，未做任何修改，适合企业证书批量部署。',note:'此为原版未修改安装包，可安全用于签名与企业分发。'},
-  {id:10,name:'截图大师',cat:'app',icon:'📸',color:['#ff9500','#ff6200'],ver:'2.6.0',size:'42 MB',date:'2026-11-22',ios:'iOS 15.0+',dl:'3.9w',verified:true,desc:'长截图拼接、带壳截图与标注工具，支持一键生成 App Store 风格截图。',note:'纯本地工具，不联网不上传，隐私安全有保障。'},
-  {id:11,name:'AltStore 侧载商店',cat:'tool',icon:'🔄',color:['#46a2f1','#7b61ff'],ver:'1.7.6',size:'22 MB',date:'2026-11-29',ios:'iOS 14.0+',dl:'11.2w',verified:true,desc:'经典侧载工具，同一 Apple ID 可同时安装 3 个应用，支持后台自动重签。',note:'需要与电脑处于同一 Wi-Fi，配合 AltServer 完成首次安装。'},
-  {id:12,name:'网盘不限速插件',cat:'plugin',icon:'☁️',color:['#00b96b','#0080ff'],ver:'11.4.0',size:'128 MB',date:'2026-12-04',ios:'iOS 15.0+',dl:'7.6w',verified:false,desc:'解除某网盘下载限速，支持多线程加速与原画在线播放。',note:'限速效果与网络环境有关，高峰期可能需要多次尝试。'}
+  {
+    id:1,
+    name:'抖音',
+    cat:'app',
+    iconImg:'assets/douyin-icon.png',
+    color:['#161823','#2d323e'],
+    ver:'41.4.0',
+    build:'414023',
+    size:'676 MB',
+    date:'2026-12-04',
+    ios:'iOS 15.0+',
+    verified:true,
+    desc:'字节跳动旗下抖音官方 iOS 客户端完整安装包，支持短视频浏览、直播互动、商城购物与视频创作，iPhone 与 iPad 通用。',
+    note:'版本 41.4.0（Build 414023），Bundle ID com.ss.iphone.ugc.Aweme，最低要求 iOS 15.0。此包为官方原版，未做任何修改。',
+    downloadUrl:'https://pan.puaaa.cn/d/iOS%E8%B5%84%E6%BA%90(%E4%B8%8D%E5%AE%9A%E6%97%B6%E6%9B%B4%E6%96%B0)/iPA%E8%B5%84%E6%BA%90%E7%AB%99%E4%B8%8B%E8%BD%BD%EF%BC%88%E6%9C%80%E6%96%B0%EF%BC%89/%E6%8A%96%E9%9F%B3_41.4.0.ipa'
+  }
 ];
 
 /* ================= 状态与渲染 ================= */
@@ -413,13 +417,14 @@ const verifySvg='<svg class="verify" viewBox="0 0 24 24" fill="currentColor"><pa
 function render(){
   const list=APPS.filter(a=>(currentCat==='all'||a.cat===currentCat)&&(a.name.toLowerCase().includes(keyword)||a.desc.toLowerCase().includes(keyword)));
   document.getElementById('resultCount').textContent='共 '+list.length+' 个资源';
+  grid.classList.toggle('single',list.length===1);
   if(!list.length){
     grid.innerHTML='<div class="empty glass"><div class="big">🔍</div><p>没有找到匹配的资源，换个关键词试试</p></div>';return;
   }
   grid.innerHTML=list.map(a=>`
     <div class="card glass" data-id="${a.id}">
       <div class="card-top">
-        <div class="app-icon" style="background:linear-gradient(135deg,${a.color[0]},${a.color[1]})"><span>${a.icon}</span></div>
+        <div class="app-icon${a.iconImg?' has-img':''}" style="background:linear-gradient(135deg,${a.color[0]},${a.color[1]})">${a.iconImg?`<img src="${a.iconImg}" alt="${a.name}">`:`<span>${a.icon}</span>`}</div>
         <div class="app-meta">
           <div class="app-name">${a.name}${a.verified?verifySvg:''}</div>
           <div class="app-ver">v${a.ver} · ${CAT_NAME[a.cat]}</div>
@@ -428,8 +433,8 @@ function render(){
       <p class="app-desc">${a.desc}</p>
       <div class="card-tags"><span class="tag cat-tag">${CAT_NAME[a.cat]}</span><span class="tag">${a.ios}</span></div>
       <div class="card-bottom">
-        <span class="dl-info">${a.size} · ${a.dl} 下载</span>
-        <button class="dl-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg><span>下载</span></button>
+        <span class="dl-info">${a.size} · ${a.date}</span>
+        <a class="dl-btn" href="${a.downloadUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg><span>下载</span></a>
       </div>
     </div>`).join('');
   grid.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>openModal(+c.dataset.id)));
@@ -451,25 +456,26 @@ const mask=document.getElementById('modalMask');
 let currentApp=null;
 function openModal(id){
   const a=APPS.find(x=>x.id===id);if(!a)return;currentApp=a;
-  document.getElementById('mIcon').innerHTML='<span>'+a.icon+'</span>';
-  document.getElementById('mIcon').style.background='linear-gradient(135deg,'+a.color[0]+','+a.color[1]+')';
+  const mIcon=document.getElementById('mIcon');
+  mIcon.innerHTML=a.iconImg?'<img src="'+a.iconImg+'" alt="'+a.name+'">':'<span>'+a.icon+'</span>';
+  mIcon.classList.toggle('has-img',!!a.iconImg);
+  mIcon.style.background='linear-gradient(135deg,'+a.color[0]+','+a.color[1]+')';
   document.getElementById('mName').textContent=a.name+(a.verified?' ✓':'');
   document.getElementById('mVer').textContent='v'+a.ver+' · '+CAT_NAME[a.cat];
   document.getElementById('mSize').textContent=a.size;
   document.getElementById('mDate').textContent=a.date;
   document.getElementById('mIos').textContent=a.ios;
-  document.getElementById('mDl').textContent=a.dl;
+  document.getElementById('mDl').textContent=a.build+' 版';
   document.getElementById('mDesc').textContent=a.desc;
   document.getElementById('mNote').textContent='💡 '+a.note;
+  const dl=document.getElementById('mDownload');
+  dl.href=a.downloadUrl;
   mask.classList.add('show');document.body.style.overflow='hidden';
 }
 function closeModal(){mask.classList.remove('show');document.body.style.overflow='';}
 document.getElementById('modalClose').addEventListener('click',closeModal);
 mask.addEventListener('click',e=>{if(e.target===mask)closeModal();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
-document.getElementById('mDownload').addEventListener('click',()=>{
-  showToast('演示站点：请在源码 APPS 数据中替换为真实下载链接');
-});
 
 /* ================= Toast ================= */
 let toastTimer;
