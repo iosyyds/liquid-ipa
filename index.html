@@ -449,6 +449,8 @@ details .body{
 /* ===== 广告位 ===== */
 .ad{margin:16px 0;display:none}
 .ad.on{display:block}
+.adbox{margin:18px 0 2px}
+.ad-tag{font-size:10px;letter-spacing:.8px;color:var(--sub);opacity:.55;margin:0 0 6px 8px}
 .ad .ad-label{
   font-size:11px;color:var(--sub);
   letter-spacing:.4px;text-transform:uppercase;
@@ -621,13 +623,18 @@ details .body{
     <input type="text" id="q" placeholder="搜索应用">
   </div>
 
-  <div class="ad" data-ad="top"></div>
-
   <div class="list" id="list"></div>
 
-  <div class="ad" data-ad="list"></div>
-
-  <div class="ad" data-ad="bottom"></div>
+  <div class="adbox">
+    <div class="ad-tag">广告</div>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-7156604582462189"
+         data-ad-slot="1698913876"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
 
   <footer class="foot">
     <p>本站仅整理下载地址，资源版权归原开发者所有。</p>
@@ -655,7 +662,6 @@ details .body{
       <div class="cell wide"><div class="k">包名</div><div class="v" id="sBundle"></div></div>
     </div>
     <div id="sUpd"></div>
-    <div class="ad" data-ad="sheet"></div>
     <a class="dl" id="sDl" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
       下载 IPA
@@ -1160,7 +1166,6 @@ function openSheet(id){
   renderUpdates(a);
   currentApp=a;
   updateDl(a);
-  mountAd(document.querySelector('.mask .ad[data-ad="sheet"]'));
   maskEl.classList.add('on');
   document.body.style.overflow='hidden';
 }
@@ -1178,72 +1183,14 @@ qEl.addEventListener('input',()=>{
   render();
 });
 
-/* ================= Google AdSense 广告位 ================= */
-const AD_CLIENT='ca-pub-7156604582462189';
-/* 未填单元 ID 的位置默认隐藏；加 ?adpreview=1 可查看占位布局 */
-const AD_PREVIEW=/[?&]adpreview=1/.test(location.search);
-
-const AD_SLOTS={
-  top:'7941690929',     // 横向单元广告 → 搜索框下方
-  list:'6411588039',    // 侧面信息流 → 应用列表下方
-  sheet:'1698913876',   // 正方形单元广告 → 详情面板内
-  bottom:'8130414416'   // 展示广告 → 页脚上方
-};
-
-function mountAd(el){
-  if(!el || el.dataset.mounted==='1') return;
-  const key=el.dataset.ad;
-  const slot=AD_SLOTS[key];
-
-  /* 未配置单元 ID 时：仅预览态显示占位，普通访客看不到 */
-  if(!slot){
-    if(AD_PREVIEW){
-      el.innerHTML='<div class="ad-ph">广告位</div>';
-      el.classList.add('on');
-    }
-    return;
-  }
-
-  el.dataset.mounted='1';
-  el.innerHTML='<div class="ad-label">广告</div>'
-    +'<ins class="adsbygoogle" style="display:block"'
-    +' data-ad-client="'+AD_CLIENT+'"'
-    +' data-ad-slot="'+slot+'"'
-    +' data-ad-format="auto"'
-    +' data-full-width-responsive="true"></ins>';
-  el.classList.add('on');
-  try{ (window.adsbygoogle=window.adsbygoogle||[]).push({}); }catch(e){}
-
-  const ins=el.querySelector('ins.adsbygoogle');
-  if(ins) watchAdStatus(el,ins);
-}
-
-/* AdSense 广告状态兜底：
-   - unfilled：Google 明确说没广告可投 → 收起
-   - 长时间 pending：一直占着几百 px 空白 → 超时也收起
-   - filled：只要有广告就展示（后台填充后自动弹回） */
-function watchAdStatus(box,ins){
-  const apply=force=>{
-    const st=ins.getAttribute('data-ad-status');
-    if(st==='filled'){ box.style.display=''; }
-    else if(st==='unfilled'){ box.style.display='none'; }
-    else if(force){ box.style.display='none'; }
-  };
-  try{ new MutationObserver(()=>apply(false)).observe(ins,{attributes:true,attributeFilter:['data-ad-status']}); }catch(e){}
-  setTimeout(()=>apply(false),900);
-  setTimeout(()=>apply(true),2500);
-  setTimeout(()=>apply(true),6000);
-}
-
-/* 页面内广告位：加载时挂载 */
-document.querySelectorAll('.wrap .ad[data-ad]').forEach(mountAd);
+/* 广告：直接使用 AdSense 官方单元代码，静态插入在列表下方 */
 
 render();
 
 /* ===== 入场错峰与滚动浮现 ===== */
 (function(){
   const tops=[...document.querySelectorAll('.wrap > *')].filter(
-    el=>el.tagName!=='HEADER' && !el.classList.contains('search') && !el.classList.contains('list') && !el.classList.contains('ad')
+    el=>el.tagName!=='HEADER' && !el.classList.contains('search') && !el.classList.contains('list') && !el.classList.contains('ad') && !el.classList.contains('adbox')
   );
   tops.forEach((el,i)=>{ el.style.animationDelay=(i*55)+'ms'; });
 
