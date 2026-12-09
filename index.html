@@ -70,17 +70,17 @@ body{
 /* ===== 液态流动光斑（纯渐变 + transform，走 GPU 合成） ===== */
 .blob{position:fixed;pointer-events:none;z-index:-1;border-radius:50%;will-change:transform}
 .blob.b1{
-  width:min(72vw,520px);height:min(72vw,520px);top:-15vh;left:-18vw;
+  width:min(74vw,760px);height:min(74vw,760px);top:-15vh;left:-18vw;
   background:radial-gradient(circle at 50% 50%,rgba(104,158,255,.55) 0%,rgba(104,158,255,.26) 40%,transparent 68%);
   animation:drift-a 24s ease-in-out infinite alternate;
 }
 .blob.b2{
-  width:min(66vw,470px);height:min(66vw,470px);top:4vh;right:-20vw;
+  width:min(68vw,700px);height:min(68vw,700px);top:4vh;right:-20vw;
   background:radial-gradient(circle at 50% 50%,rgba(170,132,255,.50) 0%,rgba(170,132,255,.22) 42%,transparent 70%);
   animation:drift-b 31s ease-in-out infinite alternate;
 }
 .blob.b3{
-  width:min(62vw,430px);height:min(62vw,430px);bottom:-16vh;left:16vw;
+  width:min(64vw,640px);height:min(64vw,640px);bottom:-16vh;left:16vw;
   background:radial-gradient(circle at 50% 50%,rgba(86,214,198,.42) 0%,rgba(86,214,198,.18) 42%,transparent 70%);
   animation:drift-c 27s ease-in-out infinite alternate;
 }
@@ -119,6 +119,20 @@ body{
   .mask.on .sheet-head,.mask.on .grid,.mask.on #sUpd{
     animation:none;transition:none;opacity:1;transform:none;
   }
+}
+
+.search:focus-within{
+  border-color:rgba(10,124,255,.42);
+  box-shadow:0 0 0 3px rgba(10,124,255,.15), var(--shadow), inset 0 1px 0 var(--hi);
+}
+@media (hover:hover){
+  .row:hover{background:rgba(255,255,255,.18)}
+  details:hover{background:rgba(255,255,255,.52)}
+  .row .get:hover{background:linear-gradient(180deg,#4aa5ff 0%,#0a7cf5 100%)}
+}
+@media (prefers-color-scheme: dark) and (hover:hover){
+  .row:hover{background:rgba(255,255,255,.06)}
+  details:hover{background:rgba(255,255,255,.07)}
 }
 
 img{display:block}
