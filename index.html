@@ -450,6 +450,20 @@ details .body{
 .ad{margin:16px 0;display:none}
 .ad.on{display:block}
 .adbox{margin:18px 0 2px}
+.promo{
+  display:flex;align-items:center;gap:13px;padding:14px 15px;
+  border-radius:16px;border:1px solid var(--line);
+  background:var(--glass);box-shadow:var(--shadow);
+  transition:transform .18s ease,box-shadow .25s ease;
+}
+.promo:active{transform:scale(.985)}
+@media (hover:hover){ .promo:hover{box-shadow:0 16px 34px -22px rgba(20,36,74,.28)} }
+.promo-ic{width:42px;height:42px;flex:none;display:flex;align-items:center;justify-content:center}
+.promo-ic svg{width:40px;height:40px}
+.promo-tx{flex:1;min-width:0}
+.promo-t{font-size:14.5px;font-weight:600;letter-spacing:-.2px}
+.promo-s{font-size:12px;color:var(--sub);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.promo-arrow{width:15px;height:15px;flex:none;color:var(--sub);opacity:.5}
 .ad-tag{font-size:10px;letter-spacing:.8px;color:var(--sub);opacity:.55;margin:0 0 6px 8px}
 .ad .ad-label{
   font-size:11px;color:var(--sub);
@@ -627,30 +641,25 @@ details .body{
 
   <div class="adbox">
     <div class="ad-tag">广告</div>
-    <ins class="adsbygoogle"
-         style="display:block"
-         data-ad-client="ca-pub-7156604582462189"
-         data-ad-slot="1698913876"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>
-      (function(){
-        var opt={};
-        /* ?adtest=1 让 Google 返回测试广告，用来验证链路是否通（不产生收入） */
-        if(/[?&]adtest=1/.test(location.search)) opt.google_adtest='on';
-        (adsbygoogle=window.adsbygoogle||[]).push(opt);
-        var box=document.querySelector('.adbox');
-        var ins=box&&box.querySelector('ins.adsbygoogle');
-        if(!ins) return;
-        var apply=function(){
-          var st=ins.getAttribute('data-ad-status');
-          if(st==='filled'){ box.style.display=''; }
-          else if(st==='unfilled'){ box.style.display='none'; }
-        };
-        try{ new MutationObserver(apply).observe(ins,{attributes:true,attributeFilter:['data-ad-status']}); }catch(e){}
-        setTimeout(apply,1500); setTimeout(apply,4000);
-      })();
-    </script>
+    <a class="promo" href="https://qqqi.top" target="_blank" rel="noopener">
+      <div class="promo-ic" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <defs>
+            <linearGradient id="pg" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#0a7cff"/><stop offset="1" stop-color="#6a4dd6"/>
+            </linearGradient>
+          </defs>
+          <rect x="1.2" y="1.2" width="29.6" height="29.6" rx="9.4" fill="url(#pg)" opacity=".1"/>
+          <rect x="1.2" y="1.2" width="29.6" height="29.6" rx="9.4" stroke="url(#pg)" stroke-width="1.3"/>
+          <path d="M10.2 16.6l3.6 3.6 8-8" stroke="url(#pg)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="promo-tx">
+        <div class="promo-t">满权限个人证书</div>
+        <div class="promo-s">个人证书 · 满权限签名</div>
+      </div>
+      <svg class="promo-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+    </a>
   </div>
 
   <footer class="foot">
