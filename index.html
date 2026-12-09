@@ -145,6 +145,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   color:#fff;
   font-size:15px;font-weight:600;
   display:flex;align-items:center;justify-content:center;
+  border:none;-webkit-appearance:none;appearance:none;
   box-shadow:0 6px 16px -6px rgba(10,124,255,.62), inset 0 1px 0 rgba(255,255,255,.45);
 }
 .row .get:active{background:linear-gradient(180deg,#2f8cf0 0%,#0060cf 100%)}
@@ -515,7 +516,7 @@ function render(){
         <div class="name"><span>${a.name}</span>${a.verified?okSvg:''}</div>
         <div class="meta">v${a.ver} · ${a.size} · ${a.ios}</div>
       </div>
-      <a class="get" href="${a.downloadUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">获取</a>
+      <button class="get" type="button" aria-label="查看 ${a.name} 详情">获取</button>
     </div>
   `).join('');
 
