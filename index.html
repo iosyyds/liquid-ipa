@@ -171,6 +171,16 @@ details .body{
   margin-bottom:6px;padding-left:2px;
 }
 .ad ins{display:block;width:100%;min-height:0}
+.ad-ph{
+  border:1px dashed var(--line);
+  border-radius:12px;
+  padding:26px 14px;
+  text-align:center;
+  font-size:12px;
+  letter-spacing:.5px;
+  color:var(--sub);
+  background:var(--chip);
+}
 
 /* ===== 页脚 ===== */
 .foot{
@@ -426,6 +436,8 @@ qEl.addEventListener('input',()=>{
 
 /* ================= Google AdSense 广告位 ================= */
 const AD_CLIENT='ca-pub-7156604582462189';
+/* 广告位占位默认全部展示；如需隐藏，访问时加 ?adpreview=0 */
+const AD_PREVIEW=!/[?&]adpreview=0/.test(location.search);
 
 /* 在 AdSense 后台「广告 → 按广告单元」创建广告单元后，
    把每个单元的数字 ID 填到对应位置即可上线。
@@ -440,7 +452,17 @@ const AD_SLOTS={
 function mountAd(el){
   const key=el.dataset.ad;
   const slot=AD_SLOTS[key];
-  if(!slot) return;
+
+  /* 未填单元 ID 时：带 ?adpreview=1 访问可查看广告位布局，
+     普通访客看不到任何占位，页面保持干净 */
+  if(!slot){
+    if(AD_PREVIEW){
+      el.innerHTML='<div class="ad-ph">广告位</div>';
+      el.classList.add('on');
+    }
+    return;
+  }
+
   el.innerHTML='<div class="ad-label">广告</div>'
     +'<ins class="adsbygoogle" style="display:block"'
     +' data-ad-client="'+AD_CLIENT+'"'
