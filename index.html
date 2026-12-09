@@ -292,9 +292,10 @@ details .body{
     </div>
   </section>
 
+  <div class="ad" data-ad="steps"></div>
+
   <section class="block">
     <h2>常见问题</h2>
-
     <details>
       <summary>提示「不受信任的开发者」怎么办<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
       <div class="body">去「设置 → 通用 → VPN与设备管理」找到对应开发者证书，点击信任后回桌面就能正常打开。</div>
@@ -310,6 +311,8 @@ details .body{
       <div class="body">先确认签名过程没有报错，再检查是不是被「设置 → 主屏幕 → 添加到 App 资源库」自动收进了资源库。</div>
     </details>
   </section>
+
+  <div class="ad" data-ad="faq"></div>
 
   <div class="ad" data-ad="bottom"></div>
 
@@ -417,6 +420,7 @@ function openSheet(id){
   document.getElementById('sDesc').textContent=a.desc;
   document.getElementById('sNote').textContent=a.note;
   document.getElementById('sDl').href=a.downloadUrl;
+  mountAd(document.querySelector('.mask .ad[data-ad="sheet"]'));
   maskEl.classList.add('on');
   document.body.style.overflow='hidden';
 }
@@ -436,25 +440,24 @@ qEl.addEventListener('input',()=>{
 
 /* ================= Google AdSense 广告位 ================= */
 const AD_CLIENT='ca-pub-7156604582462189';
-/* 广告位占位默认全部展示；如需隐藏，访问时加 ?adpreview=0 */
-const AD_PREVIEW=!/[?&]adpreview=0/.test(location.search);
+/* 未填单元 ID 的位置默认隐藏；加 ?adpreview=1 可查看占位布局 */
+const AD_PREVIEW=/[?&]adpreview=1/.test(location.search);
 
-/* 在 AdSense 后台「广告 → 按广告单元」创建广告单元后，
-   把每个单元的数字 ID 填到对应位置即可上线。
-   全部留空时广告位自动隐藏，页面保持干净，不会出现空白块。 */
 const AD_SLOTS={
-  top:'',     // 顶部横幅（搜索框下方）
-  list:'',    // 列表下方信息流
-  bottom:'',  // 页脚上方
-  sheet:''    // 详情面板内
+  top:'7941690929',     // 横向单元广告 → 搜索框下方
+  list:'6411588039',    // 侧面信息流 → 应用列表下方
+  steps:'1385835876',   // 文章广告 → 安装步骤之后
+  faq:'6597201855',     // 横向多重广告 → 常见问题之后
+  sheet:'1698913876',   // 正方形单元广告 → 详情面板内
+  bottom:'8130414416'   // 展示广告 → 页脚上方
 };
 
 function mountAd(el){
+  if(!el || el.dataset.mounted==='1') return;
   const key=el.dataset.ad;
   const slot=AD_SLOTS[key];
 
-  /* 未填单元 ID 时：带 ?adpreview=1 访问可查看广告位布局，
-     普通访客看不到任何占位，页面保持干净 */
+  /* 未配置单元 ID 时：仅预览态显示占位，普通访客看不到 */
   if(!slot){
     if(AD_PREVIEW){
       el.innerHTML='<div class="ad-ph">广告位</div>';
@@ -463,6 +466,7 @@ function mountAd(el){
     return;
   }
 
+  el.dataset.mounted='1';
   el.innerHTML='<div class="ad-label">广告</div>'
     +'<ins class="adsbygoogle" style="display:block"'
     +' data-ad-client="'+AD_CLIENT+'"'
@@ -473,7 +477,8 @@ function mountAd(el){
   try{ (window.adsbygoogle=window.adsbygoogle||[]).push({}); }catch(e){}
 }
 
-document.querySelectorAll('.ad[data-ad]').forEach(mountAd);
+/* 页面内广告位：加载时挂载 */
+document.querySelectorAll('.wrap .ad[data-ad]').forEach(mountAd);
 
 render();
 </script>
