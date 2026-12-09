@@ -887,8 +887,8 @@ function watchAdStatus(box,ins){
   };
   try{ new MutationObserver(()=>apply(false)).observe(ins,{attributes:true,attributeFilter:['data-ad-status']}); }catch(e){}
   setTimeout(()=>apply(false),900);
+  setTimeout(()=>apply(true),2500);
   setTimeout(()=>apply(true),6000);
-  setTimeout(()=>apply(true),12000);
 }
 
 /* 页面内广告位：加载时挂载 */
