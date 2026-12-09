@@ -267,6 +267,9 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   border:1px solid rgba(0,0,0,.06);
 }
 .pay-qrbox svg{width:184px;height:184px}
+.pay-qrbox img,.pay-qrbox canvas{width:196px!important;height:196px!important;display:block;border-radius:6px}
+.pay-hint.bad{color:#e0362f}
+.pay-hint{transition:color .2s}
 .pay-qr{width:184px;height:184px;display:block;border-radius:10px}
 .pay-qrbox.noqr{display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:13px;letter-spacing:.2px}
 .pay-qrbox.noqr::after{content:'收款码待配置'}
@@ -639,6 +642,7 @@ details .body{
   </div>
 </div>
 
+<script src="assets/qrcode.min.js"></script>
 <script>
 const DL_BASE='https://pan.puaaa.cn/d/iOS%E8%B5%84%E6%BA%90(%E4%B8%8D%E5%AE%9A%E6%97%B6%E6%9B%B4%E6%96%B0)/iPA%E8%B5%84%E6%BA%90%E7%AB%99%E4%B8%8B%E8%BD%BD%EF%BC%88%E6%9C%80%E6%96%B0%EF%BC%89/';
 
@@ -874,18 +878,79 @@ function renderUpdates(a){
 }
 
 
-/* ================= 付费购买（真实收款码 + 卡密解锁） ================= */
+/* ================= 支付（支付宝当面付 · 前端签名 · 无需后端） ================= */
 let currentApp=null;
 const PURCHASED=new Set();
 const payEl=document.getElementById('pay');
+const PAID_KEY='ipa_paid_v1';
 
-/* 把你的支付宝收款码图片放到 assets/pay-qr.jpg（正方形，边长 ≥ 400px）即生效 */
-const PAY_QR_IMG='assets/pay-qr.jpg';
+const ALIPAY_APPID='2021002181626760';
+const ALIPAY_PRIV='MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCLtku0NDjfnsw707LZj2CeVDwP0/F7cb+itfU0jKl41PZQHzTC/l+hTpZt1kIkD1XeiGyQ2pKqeWwe8Zcd0UGDgIaQWIHxzkjzTrSwQ9YX+rJstlxq81h70nBzK2/+8ff5CdsxtxqcyM47ChQ275EBvE05RkJ+VjgLMPSMWwqxihjmEPS4eb6jy/sa9Q599wlCxN470wNuPmp/TDYetOZ8+XgQZpn9YYnkR9z1jXKVDTIJiHGMaHv+dxDCoLLTZ9++82j4/c4NeM19eBH7kwXGakUGtQeZS3DXWAMF6Sf16L6hfbsO2tGmoNMBZ8kg7LSiu9rsAQLl936X8W3E5YbJAgMBAAECggEAKthSywag0mMeetJnLLT9ilCGwsvaaGLvw/RNKDpi1n1otBV91ravmQZCt5hXXDuft8jakmmVRNZLxAmOsEQ19R/7JFUgNIlwcb0XSF7lTyFAino6SUorPn3AonEVvXdy9lqBb/OZI6+pHw3uORKqw399pyzWw2upcDUpKcnZs6wTqTZLoaaIsSd2n6TWkLgnBSb68z/9GzpdLYodddCjt/5pOgVdofZXc6VUVFQFJ3En1YfnVG6H39lxr/WqiKr/JloXq29VRmPiyFJVHyJtrba07Bm2eWvSveEdKVCnCsdeor5afpFilGr0l4sKyr8I1knCH5aSYdZGTjbtwK1CAQKBgQDNLhDaeqLJN5Em9fZnGXiKLTShBO+PbTvxl3ZCT5JXpoXLGVFNCmGySq1vuKi4FosQE27St3zNNtwnHjDRzooayGWZ1MBWtp/F6wownJ246s1QZiKlGDqBOcEiePaRCWGYkKoCd22l9Uv9uXOFG3SQrEaCkuA7J+NZvHWJmB1AKQKBgQCuURTNlmOnWGh7p7b2zea3+qlhvizXssG1kC9H9FpawiWAlPiEnvuLWl0ow9S8lwl3S15q/EgTyK8LQG4DVG5k7hSSkU/gLFCe3cvJ904yvnbwQr0ZbUsrj/zKQRxDKzeSW/dYVaat0ogNA69z9+SrhlWmFMt22oattCj4VLBloQKBgB+FOCmYNXHcC3yExLnJ++6eSzuBWpwaF99heVVui/jTKDKvTQIc2i1ds486OxEsxWhO0/OjJJUSHHgV90IEDMtYheM//9xSafEpzoLxTHmf+LKlPiVGt5YqnTUCiD53xnp9nuCKIFoieO4dk1WbhijDjoF4tuHfmtmqThQ5PiUhAoGBAItw7sw6dkMilIn+Mn0hXmNjz2UR5Psy0oPz7+6GSFT7o1ZFVLt6Fcx2n7kBVkb6JydXkhLQ9rNkwKmmg5qESr7QOIK6XQP9TwyWbfOEsfgjpi8xo+UYKZ6SUuxTw1Dz3ENm7+ios2mu1QhcH1kMPs766b6uOcg8rKl9SZzE2kqhAoGAUs2ysSEjyUvLn6hzuogvX42aMO/MckPe0NeT5jFDpj722qLMv8zreL6lHuNd7gVApo2Yn0TiQED5WWf8qSVIIjCs2zREfVpukGsWJiDb+d1E1hnTxwNey8uyxML9ousQnRaqe9g+iAM9Ntg0P6tiqodUS7svjDQWIOFO2x3qGQw=';
+const ALIPAY_GW='https://openapi.alipay.com/gateway.do';
 
-/* 卡密白名单：填卡密的 SHA-256（小写十六进制）。生成见 README 里的说明 */
-const CODE_HASHES=[];
-/* 付款后引导：显示在收款码下方，告诉买家怎么拿到卡密 */
-const PAY_HINT='付款后请把付款截图发给站长，领取一次性卡密';
+(function restorePaid(){
+  try{
+    const j=JSON.parse(localStorage.getItem(PAID_KEY)||'[]');
+    if(Array.isArray(j)) j.forEach(id=>PURCHASED.add(id));
+  }catch(e){}
+})();
+
+function markPaid(id){
+  PURCHASED.add(id);
+  try{
+    const j=JSON.parse(localStorage.getItem(PAID_KEY)||'[]');
+    if(!j.includes(id)){ j.push(id); localStorage.setItem(PAID_KEY,JSON.stringify(j)); }
+  }catch(e){}
+}
+
+let privKeyP=null;
+function getPrivKey(){
+  if(!privKeyP){
+    const der=Uint8Array.from(atob(ALIPAY_PRIV.replace(/[\s\r\n]/g,'')),c=>c.charCodeAt(0));
+    privKeyP=crypto.subtle.importKey('pkcs8',der.buffer,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['sign']);
+  }
+  return privKeyP;
+}
+
+function alipayStamp(){
+  const d=new Date(Date.now()+8*3600*1000);
+  return d.toISOString().slice(0,19).replace('T',' ');
+}
+
+async function alipayCall(method,biz){
+  const p={app_id:ALIPAY_APPID,method:method,format:'JSON',charset:'utf-8',sign_type:'RSA2',
+    timestamp:alipayStamp(),version:'1.0',biz_content:JSON.stringify(biz)};
+  const content=Object.keys(p).sort().filter(k=>p[k]!==''&&p[k]!=null).map(k=>k+'='+p[k]).join('&');
+  const key=await getPrivKey();
+  const buf=new Uint8Array(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',key,new TextEncoder().encode(content)));
+  let bin=''; for(let i=0;i<buf.length;i++) bin+=String.fromCharCode(buf[i]);
+  p.sign=btoa(bin);
+  const res=await fetch(ALIPAY_GW+'?charset=utf-8',{
+    method:'POST',
+    headers:{'Content-Type':'application/x-www-form-urlencoded;charset=utf-8'},
+    body:new URLSearchParams(p).toString()
+  });
+  return res.json();
+}
+
+async function createOrder(a){
+  const no='IPA'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();
+  const r=await alipayCall('alipay.trade.precreate',{
+    out_trade_no:no,
+    total_amount:Number(a.price).toFixed(2),
+    subject:'甜甜IPA-'+a.name,
+    timeout_express:'5m'
+  });
+  const d=(r&&r.alipay_trade_precreate_response)||{};
+  if(d.code!=='10000'||!d.qr_code) throw new Error(d.sub_msg||d.msg||'下单失败');
+  return {no:no,qr:d.qr_code};
+}
+
+async function queryStatus(no){
+  const r=await alipayCall('alipay.trade.query',{out_trade_no:no});
+  const d=(r&&r.alipay_trade_query_response)||{};
+  return d.trade_status||'';
+}
 
 const DL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>';
 const LOCK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.6" width="15" height="10.4" rx="2.6"/><path d="M8 10.6V7.2a4 4 0 0 1 8 0v3.4"/></svg>';
@@ -903,81 +968,90 @@ function updateDl(a){
   }
 }
 
-async function sha256hex(str){
-  const buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
-}
+let pollTimer=null, pollStart=0, curOrder=null;
 
 function openPay(a){
-  if(!a || !a.price) return;
+  if(!a||!a.price) return;
   currentApp=a;
   payEl.innerHTML=''
     +'<div class="pay-card">'
     +  '<div class="pay-top">'
     +    '<img class="pay-ic" src="'+a.iconImg+'" alt="">'
-    +    '<div class="pay-info"><div class="pay-name">'+a.name+'</div><div class="pay-sub">扫码付款 · 一次付费永久下载</div></div>'
+    +    '<div class="pay-info"><div class="pay-name">'+a.name+'</div><div class="pay-sub">支付宝扫码 · 一次付费永久下载</div></div>'
     +    '<button class="pay-x" aria-label="关闭" onclick="closePay()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6l-12 12"/></svg></button>'
     +  '</div>'
     +  '<div class="pay-amt"><i>¥</i>'+a.price+'</div>'
-    +  '<div class="pay-qrbox"><img class="pay-qr" src="'+PAY_QR_IMG+'" alt="支付宝收款码" '
-    +    'onerror="this.parentNode.classList.add(\'noqr\');this.remove()"></div>'
-    +  '<div class="pay-tip">打开支付宝「扫一扫」付款 ¥'+a.price+'</div>'
-    +  '<div class="pay-hint">'+PAY_HINT+'</div>'
-    +  '<div class="code-row">'
-    +    '<input class="code-input" id="codeInput" type="text" inputmode="text" autocomplete="off" placeholder="输入卡密">'
-    +    '<button class="code-btn" id="codeBtn" onclick="unlockWithCode()">解锁</button>'
-    +  '</div>'
-    +  '<div class="code-msg" id="codeMsg"></div>'
+    +  '<div class="pay-qrbox" id="qrBox"><span style="color:#9aa0aa;font-size:13px">下单中…</span></div>'
+    +  '<div class="pay-tip">打开支付宝「扫一扫」完成付款</div>'
+    +  '<div class="pay-hint" id="payHint">正在生成支付二维码</div>'
+    +  '<div class="pay-timer" id="payTimer"></div>'
     +'</div>';
   payEl.classList.add('on');
-  const inp=document.getElementById('codeInput');
-  if(inp){
-    inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); unlockWithCode(); } });
+  startOrder(a);
+}
+
+async function startOrder(a){
+  clearInterval(pollTimer);
+  const box=document.getElementById('qrBox');
+  const hint=document.getElementById('payHint');
+  const timer=document.getElementById('payTimer');
+  if(!box) return;
+  try{
+    const o=await createOrder(a);
+    curOrder=o;
+    if(!document.getElementById('qrBox')) return;
+    box.innerHTML='';
+    new QRCode(box,{text:o.qr,width:196,height:196,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+    hint.textContent='付款成功后自动解锁，无需人工确认';
+    hint.className='pay-hint';
+    pollStart=Date.now();
+    pollTimer=setInterval(()=>checkPaid(a),2500);
+    checkPaid(a);
+  }catch(err){
+    if(!document.getElementById('qrBox')) return;
+    box.innerHTML='<span style="color:#e0362f;font-size:13px;text-align:center;padding:0 12px;line-height:1.5">二维码生成失败</span>';
+    hint.textContent=(err&&err.message)||'请稍后重试';
+    hint.className='pay-hint bad';
+    if(timer) timer.textContent='';
   }
 }
 
+async function checkPaid(a){
+  const timer=document.getElementById('payTimer');
+  if(!timer){ clearInterval(pollTimer); return; }
+  const left=300-Math.floor((Date.now()-pollStart)/1000);
+  if(left<=0){
+    clearInterval(pollTimer);
+    timer.textContent='二维码已过期 · 关闭后重新点击购买';
+    return;
+  }
+  const mm=String(Math.floor(left/60)).padStart(2,'0');
+  const ss=String(left%60).padStart(2,'0');
+  timer.textContent='等待支付 · '+mm+':'+ss;
+  try{
+    const st=await queryStatus(curOrder.no);
+    if(st==='TRADE_SUCCESS'||st==='TRADE_FINISHED'){
+      clearInterval(pollTimer);
+      markPaid(a.id);
+      updateDl(a);
+      showPaid();
+    }
+  }catch(e){}
+}
+
 function closePay(){
+  clearInterval(pollTimer);
   payEl.classList.remove('on');
   setTimeout(()=>{ payEl.innerHTML=''; },220);
 }
 
-async function unlockWithCode(){
-  const inp=document.getElementById('codeInput');
-  const msg=document.getElementById('codeMsg');
-  const btn=document.getElementById('codeBtn');
-  if(!inp||!msg) return;
-  const val=(inp.value||'').trim();
-  if(!val){
-    msg.textContent='请输入卡密';
-    msg.className='code-msg bad';
-    return;
-  }
-  if(!CODE_HASHES.length){
-    msg.textContent='卡密功能尚未配置，请联系站长';
-    msg.className='code-msg bad';
-    return;
-  }
-  if(btn) btn.disabled=true;
-  const h=await sha256hex(val.toUpperCase());
-  if(CODE_HASHES.includes(h)){
-    PURCHASED.add(currentApp.id);
-    updateDl(currentApp);
-    showPaid();
-  }else{
-    if(msg){ msg.textContent='卡密无效，请核对后重试'; msg.className='code-msg bad'; }
-    if(btn) btn.disabled=false;
-    inp.select();
-  }
-}
-
 function showPaid(){
   const a=currentApp;
-  payEl.querySelector('.pay-card')?.classList.add('pay-done');
   payEl.innerHTML=''
     +'<div class="pay-card pay-done">'
     +  '<div class="pay-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6l4.4 4.4L19 7.4"/></svg></div>'
-    +  '<div class="pay-done-t">已解锁</div>'
-    +  '<div class="pay-done-s">'+a.name+' · 可以下载了</div>'
+    +  '<div class="pay-done-t">支付成功</div>'
+    +  '<div class="pay-done-s">已解锁 '+a.name+'，可以下载了</div>'
     +  '<a class="pay-dl" href="'+a.downloadUrl+'" target="_blank" rel="noopener">'+DL_SVG+'下载 IPA</a>'
     +  '<button class="pay-close2" onclick="closePay()">完成</button>'
     +'</div>';
