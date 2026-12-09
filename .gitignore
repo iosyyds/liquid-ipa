@@ -1,4 +1,6 @@
-# 临时截图与自检产物
-*.png
+# 仅忽略根目录的临时截图与自检产物，保留 assets/ 下的图标素材
+/*.png
+/*_slice*.png
 *.zip
 .DS_Store
+.tmp-tool-results/
