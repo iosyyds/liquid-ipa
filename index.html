@@ -267,6 +267,23 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   border:1px solid rgba(0,0,0,.06);
 }
 .pay-qrbox svg{width:184px;height:184px}
+.pay-qr{width:184px;height:184px;display:block;border-radius:10px}
+.pay-qrbox.noqr{display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:13px;letter-spacing:.2px}
+.pay-qrbox.noqr::after{content:'收款码待配置'}
+.pay-hint{text-align:center;font-size:12px;color:var(--sub);margin-top:8px;line-height:1.65}
+.code-row{display:flex;gap:8px;margin-top:18px}
+.code-input{flex:1;min-width:0;height:44px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(255,255,255,.55);padding:0 14px;font-size:15px;color:var(--text);
+  font-family:inherit;letter-spacing:.6px;-webkit-appearance:none}
+@media (prefers-color-scheme:dark){ .code-input{background:rgba(255,255,255,.06)} }
+.code-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(10,124,255,.13)}
+.code-btn{flex:none;height:44px;padding:0 18px;border:none;border-radius:12px;background:var(--blue);
+  color:#fff;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;transition:opacity .2s,transform .15s}
+.code-btn:active{transform:scale(.97)}
+.code-btn:disabled{opacity:.5}
+.code-msg{text-align:center;font-size:12.5px;margin-top:10px;min-height:17px;color:var(--sub)}
+.code-msg.bad{color:#e0362f}
+.code-msg.good{color:#0a9d4e}
 .pay-tip{text-align:center;font-size:13px;color:var(--sub);margin-top:14px}
 .pay-timer{text-align:center;font-size:12px;color:var(--sub);margin-top:6px;font-variant-numeric:tabular-nums}
 .pay-demo{
@@ -857,10 +874,18 @@ function renderUpdates(a){
 }
 
 
-/* ================= 付费购买（演示版） ================= */
+/* ================= 付费购买（真实收款码 + 卡密解锁） ================= */
 let currentApp=null;
 const PURCHASED=new Set();
 const payEl=document.getElementById('pay');
+
+/* 把你的支付宝收款码图片放到 assets/pay-qr.jpg（正方形，边长 ≥ 400px）即生效 */
+const PAY_QR_IMG='assets/pay-qr.jpg';
+
+/* 卡密白名单：填卡密的 SHA-256（小写十六进制）。生成见 README 里的说明 */
+const CODE_HASHES=[];
+/* 付款后引导：显示在收款码下方，告诉买家怎么拿到卡密 */
+const PAY_HINT='付款后请把付款截图发给站长，领取一次性卡密';
 
 const DL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>';
 const LOCK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.6" width="15" height="10.4" rx="2.6"/><path d="M8 10.6V7.2a4 4 0 0 1 8 0v3.4"/></svg>';
@@ -878,40 +903,9 @@ function updateDl(a){
   }
 }
 
-/* 占位二维码：纯几何绘制，扫不出内容，仅用于演示版式 */
-function fakeQr(seed){
-  const N=25;
-  let rects='', st=seed*7919+13;
-  const rnd=()=>{ st=(st*9301+49297)%233280; return st/233280; };
-  for(let y=0;y<N;y++){
-    for(let x=0;x<N;x++){
-      const inFinder=(x<7&&y<7)||(x>=N-7&&y<7)||(x<7&&y>=N-7);
-      if(inFinder) continue;
-      if(rnd()>0.5) rects+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>';
-    }
-  }
-  const finder=(ox,oy)=>'<rect x="'+ox+'" y="'+oy+'" width="7" height="7"/><rect x="'+(ox+1)+'" y="'+(oy+1)+'" width="5" height="5" fill="#fff"/><rect x="'+(ox+2)+'" y="'+(oy+2)+'" width="3" height="3"/>';
-  return '<svg viewBox="0 0 25 25" shape-rendering="crispEdges" aria-hidden="true">'
-    + '<rect width="25" height="25" fill="#fff"/>'
-    + '<g fill="#111">'+rects+finder(0,0)+finder(18,0)+finder(0,18)+'</g></svg>';
-}
-
-let payTimer=null, payLeft=900;
-
-function startTimer(){
-  clearInterval(payTimer);
-  payLeft=900;
-  const tick=()=>{
-    const el=document.getElementById('payTimer');
-    if(!el){ clearInterval(payTimer); return; }
-    if(payLeft<=0){ el.textContent='二维码已过期，请重新发起'; clearInterval(payTimer); return; }
-    const m=String(Math.floor(payLeft/60)).padStart(2,'0');
-    const s2=String(payLeft%60).padStart(2,'0');
-    el.textContent='剩余 '+m+':'+s2;
-    payLeft--;
-  };
-  tick();
-  payTimer=setInterval(tick,1000);
+async function sha256hex(str){
+  const buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
 }
 
 function openPay(a){
@@ -921,36 +915,70 @@ function openPay(a){
     +'<div class="pay-card">'
     +  '<div class="pay-top">'
     +    '<img class="pay-ic" src="'+a.iconImg+'" alt="">'
-    +    '<div class="pay-info"><div class="pay-name">'+a.name+'</div><div class="pay-sub">一次付费，永久下载</div></div>'
+    +    '<div class="pay-info"><div class="pay-name">'+a.name+'</div><div class="pay-sub">扫码付款 · 一次付费永久下载</div></div>'
     +    '<button class="pay-x" aria-label="关闭" onclick="closePay()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6l-12 12"/></svg></button>'
     +  '</div>'
     +  '<div class="pay-amt"><i>¥</i>'+a.price+'</div>'
-    +  '<div class="pay-qrbox">'+fakeQr(a.id*11+7)+'</div>'
-    +  '<div class="pay-tip">打开支付宝「扫一扫」完成付款</div>'
-    +  '<div class="pay-timer" id="payTimer"></div>'
-    +  '<div class="pay-demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 7.6v5"/><circle cx="12" cy="16.4" r="1.1" fill="currentColor" stroke="none"/></svg>演示模式 · 二维码为占位图案，不会真实扣款</div>'
-    +  '<button class="pay-mock" onclick="mockPaid()">模拟支付成功</button>'
+    +  '<div class="pay-qrbox"><img class="pay-qr" src="'+PAY_QR_IMG+'" alt="支付宝收款码" '
+    +    'onerror="this.parentNode.classList.add(\'noqr\');this.remove()"></div>'
+    +  '<div class="pay-tip">打开支付宝「扫一扫」付款 ¥'+a.price+'</div>'
+    +  '<div class="pay-hint">'+PAY_HINT+'</div>'
+    +  '<div class="code-row">'
+    +    '<input class="code-input" id="codeInput" type="text" inputmode="text" autocomplete="off" placeholder="输入卡密">'
+    +    '<button class="code-btn" id="codeBtn" onclick="unlockWithCode()">解锁</button>'
+    +  '</div>'
+    +  '<div class="code-msg" id="codeMsg"></div>'
     +'</div>';
   payEl.classList.add('on');
-  startTimer();
+  const inp=document.getElementById('codeInput');
+  if(inp){
+    inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); unlockWithCode(); } });
+  }
 }
 
 function closePay(){
-  clearInterval(payTimer);
   payEl.classList.remove('on');
   setTimeout(()=>{ payEl.innerHTML=''; },220);
 }
 
-function mockPaid(){
-  clearInterval(payTimer);
-  PURCHASED.add(currentApp.id);
-  updateDl(currentApp);
+async function unlockWithCode(){
+  const inp=document.getElementById('codeInput');
+  const msg=document.getElementById('codeMsg');
+  const btn=document.getElementById('codeBtn');
+  if(!inp||!msg) return;
+  const val=(inp.value||'').trim();
+  if(!val){
+    msg.textContent='请输入卡密';
+    msg.className='code-msg bad';
+    return;
+  }
+  if(!CODE_HASHES.length){
+    msg.textContent='卡密功能尚未配置，请联系站长';
+    msg.className='code-msg bad';
+    return;
+  }
+  if(btn) btn.disabled=true;
+  const h=await sha256hex(val.toUpperCase());
+  if(CODE_HASHES.includes(h)){
+    PURCHASED.add(currentApp.id);
+    updateDl(currentApp);
+    showPaid();
+  }else{
+    if(msg){ msg.textContent='卡密无效，请核对后重试'; msg.className='code-msg bad'; }
+    if(btn) btn.disabled=false;
+    inp.select();
+  }
+}
+
+function showPaid(){
+  const a=currentApp;
+  payEl.querySelector('.pay-card')?.classList.add('pay-done');
   payEl.innerHTML=''
     +'<div class="pay-card pay-done">'
     +  '<div class="pay-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6l4.4 4.4L19 7.4"/></svg></div>'
-    +  '<div class="pay-done-t">支付成功</div>'
-    +  '<div class="pay-done-s">已解锁 '+currentApp.name+'</div>'
-    +  '<a class="pay-dl" href="'+currentApp.downloadUrl+'" target="_blank" rel="noopener">'+DL_SVG+'下载 IPA</a>'
+    +  '<div class="pay-done-t">已解锁</div>'
+    +  '<div class="pay-done-s">'+a.name+' · 可以下载了</div>'
+    +  '<a class="pay-dl" href="'+a.downloadUrl+'" target="_blank" rel="noopener">'+DL_SVG+'下载 IPA</a>'
     +  '<button class="pay-close2" onclick="closePay()">完成</button>'
     +'</div>';
 }
