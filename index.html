@@ -551,7 +551,7 @@ details .body{
       <div class="cell"><div class="k">文件大小</div><div class="v" id="sSize"></div></div>
       <div class="cell"><div class="k">更新时间</div><div class="v" id="sDate"></div></div>
       <div class="cell"><div class="k">系统要求</div><div class="v" id="sIos"></div></div>
-      <div class="cell"><div class="k">适用设备</div><div class="v">iPhone / iPad</div></div>
+      <div class="cell"><div class="k">适用设备</div><div class="v" id="sDevice">iPhone / iPad</div></div>
       <div class="cell wide"><div class="k">包名</div><div class="v" id="sBundle"></div></div>
     </div>
     <div id="sUpd"></div>
@@ -575,6 +575,8 @@ details .body{
 </div>
 
 <script>
+const DL_BASE='https://pan.puaaa.cn/d/iOS%E8%B5%84%E6%BA%90(%E4%B8%8D%E5%AE%9A%E6%97%B6%E6%9B%B4%E6%96%B0)/iPA%E8%B5%84%E6%BA%90%E7%AB%99%E4%B8%8B%E8%BD%BD%EF%BC%88%E6%9C%80%E6%96%B0%EF%BC%89/';
+
 const APPS=[
   {
     id:1,
@@ -586,6 +588,7 @@ const APPS=[
     size:'676 MB',
     date:'2026-12-04',
     ios:'iOS 15.0+',
+    device:'iPhone / iPad',
     verified:true,
     keywords:'插件 DYkiller DY778 DYYY 录屏 防撤回 续火花 广告 语音 液态玻璃 更新',
     updates:{
@@ -610,7 +613,109 @@ const APPS=[
         '评论语音替换 1.4'
       ]
     },
-    downloadUrl:'https://pan.puaaa.cn/d/iOS%E8%B5%84%E6%BA%90(%E4%B8%8D%E5%AE%9A%E6%97%B6%E6%9B%B4%E6%96%B0)/iPA%E8%B5%84%E6%BA%90%E7%AB%99%E4%B8%8B%E8%BD%BD%EF%BC%88%E6%9C%80%E6%96%B0%EF%BC%89/%E6%8A%96%E9%9F%B3_41.4.0.ipa'
+    downloadUrl:DL_BASE+'%E6%8A%96%E9%9F%B3_41.4.0.ipa'
+  },
+  {
+    id:2,
+    name:'微信玻璃开关',
+    iconImg:'assets/wxglass-icon.png',
+    ver:'1.0',
+    build:'1',
+    bundle:'com.example.wcduoglass',
+    size:'193 KB',
+    date:'2026-12-07',
+    ios:'iOS 17.0+',
+    device:'iPhone',
+    verified:false,
+    keywords:'微信 玻璃 液态 glass 开关 插件',
+    updates:{
+      highlights:[
+        '为微信启用液态玻璃（Duo Glass）界面效果的开关工具',
+        '安装后在系统内按需开启或关闭，随时可恢复原样'
+      ],
+      notices:[
+        '需要 iOS 17.0 及以上，仅支持 iPhone',
+        '同 Bundle ID 的旧版本请先卸载再安装，否则会覆盖失败'
+      ]
+    },
+    downloadUrl:DL_BASE+'%E5%BE%AE%E4%BF%A1%E7%8E%BB%E7%92%83%E5%BC%80%E5%85%B3.ipa'
+  },
+  {
+    id:3,
+    name:'微信实验室',
+    iconImg:'assets/wclab-icon.png',
+    ver:'1.0.4',
+    build:'12072001',
+    bundle:'com.huami.wclab',
+    size:'970 KB',
+    date:'2026-12-07',
+    ios:'iOS 16.0+',
+    device:'iPhone',
+    verified:false,
+    keywords:'微信 实验室 WCLab 液态玻璃 未读 气泡 朋友圈',
+    updates:{
+      highlights:[
+        '在非 Duo 机型上启用微信 8.0.81 的液态玻璃界面设计',
+        '首页右上角搜索入口、双击底部微信标签看未读、通知显示头像',
+        '深色气泡配色、通讯录独立搜索、聊天窗半屏相册、多图堆叠合并'
+      ],
+      notices:[
+        '需要 iOS 16.0 及以上，仅支持 iPhone',
+        '部分功能依赖微信 8.0.71 及以上版本，微信版本过低可能不生效'
+      ],
+      listTitle:'共 17 项功能，可在应用内逐项开关',
+      plugins:[
+        '液态玻璃界面',
+        '首页右上角搜索',
+        '双击未读视图',
+        '通知显示头像',
+        '深色气泡',
+        '通讯录独立搜索',
+        '聊天窗半屏相册',
+        '新版多选复制',
+        '图片堆叠合并',
+        '朋友圈个人页改版',
+        '朋友圈点赞彩蛋',
+        '点赞彩蛋撒花',
+        '发朋友圈直接进相册',
+        '1 小时内隐藏来电',
+        '连续朗读',
+        '个人主页快速备注',
+        '群成员进群方式可见'
+      ]
+    },
+    downloadUrl:DL_BASE+'WCLab_1.0.4.ipa'
+  },
+  {
+    id:4,
+    name:'玻璃助手',
+    iconImg:'assets/qqglass-icon.png',
+    ver:'1.5.2',
+    build:'10',
+    bundle:'com.ssdsl.qqglasshelper',
+    size:'1.1 MB',
+    date:'2026-12-07',
+    ios:'iOS 26.0+',
+    device:'iPhone',
+    verified:false,
+    keywords:'QQ 玻璃 液态 助手 QQGlass 标签栏 动画 图标',
+    updates:{
+      highlights:[
+        '为 QQ 提供液态玻璃风格的界面与底部标签栏切换动画',
+        '内置两套标签栏动画资源（1000 / 1102），适配不同 QQ 版本'
+      ],
+      notices:[
+        '需要 iOS 26.0 及以上，仅支持 iPhone',
+        '动画按 QQ 版本号匹配加载，版本不符时可能不生效'
+      ],
+      listTitle:'包含资源',
+      plugins:[
+        '标签栏动画 · 版本 1000',
+        '标签栏动画 · 版本 1102',
+        '原生图标适配（QQ / 微信 / 京东 / 微博）'
+      ]
+    },
+    downloadUrl:DL_BASE+'%E7%8E%BB%E7%92%83%E5%8A%A9%E6%89%8B_1.5.2_iosdh.cn.ipa'
   }
 ];
 
@@ -671,7 +776,7 @@ function renderUpdates(a){
     h+=u.notices.map(t=>'<div class="tip">'+ICON.alert+'<span>'+t+'</span></div>').join('');
   }
   if(u.plugins&&u.plugins.length){
-    h+='<div class="up-sub">包内已注入 '+u.plugins.length+' 个插件</div>';
+    h+='<div class="up-sub">'+(u.listTitle||('包内已注入 '+u.plugins.length+' 个插件'))+'</div>';
     h+='<ul class="up-list tight">'+u.plugins.map(t=>'<li>'+ICON.dot+'<span>'+t+'</span></li>').join('')+'</ul>';
   }
   box.innerHTML=h;
@@ -706,6 +811,7 @@ function openSheet(id){
   document.getElementById('sDate').textContent=a.date;
   document.getElementById('sIos').textContent=a.ios;
   document.getElementById('sBundle').textContent=a.bundle;
+  document.getElementById('sDevice').textContent=a.device||'iPhone / iPad';
   renderUpdates(a);
   document.getElementById('sDl').href=a.downloadUrl;
   mountAd(document.querySelector('.mask .ad[data-ad="sheet"]'));
