@@ -179,6 +179,35 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   box-shadow:var(--shadow), inset 0 1px 0 var(--hi);
 }
 
+/* ===== 公告条 ===== */
+.notice{
+  display:flex;align-items:center;gap:9px;
+  margin:-6px 0 16px;padding:10px 12px;
+  border-radius:14px;
+  background:linear-gradient(180deg,rgba(10,124,255,.055),rgba(10,124,255,.018));
+  border:1px solid rgba(10,124,255,.13);
+}
+.n-ic{width:17px;height:17px;flex:none;color:var(--blue)}
+.n-tag{
+  flex:none;font-size:10px;font-weight:600;letter-spacing:.5px;line-height:1;
+  color:#0a72e8;background:rgba(10,124,255,.1);
+  padding:4px 6px;border-radius:5px;
+}
+.n-tx{flex:1;min-width:0;font-size:12.8px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.n-tx b{font-weight:600}
+.n-tx span{color:var(--sub)}
+.n-copy{
+  flex:none;font-size:11.5px;line-height:1;color:#0a72e8;font-family:inherit;
+  background:rgba(255,255,255,.78);border:1px solid rgba(10,124,255,.18);
+  padding:6px 9px;border-radius:8px;cursor:pointer;transition:transform .15s;
+}
+@media (prefers-color-scheme:dark){
+  .n-tag{color:#5aa9ff;background:rgba(10,132,255,.14)}
+  .n-copy{color:#5aa9ff;background:rgba(255,255,255,.07);border-color:rgba(10,132,255,.24)}
+}
+.n-copy:active{transform:scale(.96)}
+.n-copy.done{background:rgba(10,157,78,.12);border-color:rgba(10,157,78,.25);color:#0a9d4e}
+
 /* ===== 搜索 ===== */
 .search{
   display:flex;align-items:center;gap:10px;
@@ -635,6 +664,17 @@ details .body{
   <div class="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
     <input type="text" id="q" placeholder="搜索应用">
+  </div>
+
+  <div class="notice">
+    <svg class="n-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4.6 6.4A2.8 2.8 0 0 1 7.4 3.6h9.2a2.8 2.8 0 0 1 2.8 2.8v7.2a2.8 2.8 0 0 1-2.8 2.8H9.8L5.2 20V7.2"/>
+      <path d="M12 8.6a2.1 2.1 0 0 1 2.1 2.1c0 1.5-2.1 1.8-2.1 3.3"/>
+      <circle cx="12" cy="16.5" r=".95" fill="currentColor" stroke="none"/>
+    </svg>
+    <span class="n-tag">公告</span>
+    <div class="n-tx"><b>疑难解答</b><span> · 微信 nbioss</span></div>
+    <button class="n-copy" id="nCopy" type="button">复制</button>
   </div>
 
   <div class="list" id="list"></div>
@@ -1206,7 +1246,29 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
 
 qEl.addEventListener('input',()=>{
   keyword=qEl.value.trim().toLowerCase();
-  render();
+  /* 公告：点击复制微信号 */
+(function(){
+  const btn=document.getElementById('nCopy');
+  if(!btn) return;
+  btn.addEventListener('click',async function(){
+    const id='nbioss';
+    let ok=false;
+    try{ await navigator.clipboard.writeText(id); ok=true; }
+    catch(e){
+      const t=document.createElement('textarea');
+      t.value=id; t.style.position='fixed'; t.style.opacity='0';
+      document.body.appendChild(t); t.select();
+      try{ ok=document.execCommand('copy'); }catch(_){}
+      document.body.removeChild(t);
+    }
+    const old=btn.textContent;
+    btn.textContent=ok?'已复制':'nbioss';
+    btn.classList.add('done');
+    setTimeout(function(){ btn.textContent=old; btn.classList.remove('done'); },1500);
+  });
+})();
+
+render();
 });
 
 /* 广告：直接使用 AdSense 官方单元代码，静态插入在列表下方 */
