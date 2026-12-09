@@ -543,17 +543,21 @@ function mountAd(el){
   if(ins) watchAdStatus(el,ins);
 }
 
-/* AdSense 返回 unfilled（无广告可投）时自动收起容器，避免大片空白 */
+/* AdSense 广告状态兜底：
+   - unfilled：Google 明确说没广告可投 → 收起
+   - 长时间 pending：一直占着几百 px 空白 → 超时也收起
+   - filled：只要有广告就展示（后台填充后自动弹回） */
 function watchAdStatus(box,ins){
-  const apply=()=>{
+  const apply=force=>{
     const st=ins.getAttribute('data-ad-status');
-    if(st==='unfilled'){ box.style.display='none'; }
-    else if(st==='filled'){ box.style.display=''; }
+    if(st==='filled'){ box.style.display=''; }
+    else if(st==='unfilled'){ box.style.display='none'; }
+    else if(force){ box.style.display='none'; }
   };
-  try{ new MutationObserver(apply).observe(ins,{attributes:true,attributeFilter:['data-ad-status']}); }catch(e){}
-  setTimeout(apply,900);
-  setTimeout(apply,5000);
-  setTimeout(apply,10000);
+  try{ new MutationObserver(()=>apply(false)).observe(ins,{attributes:true,attributeFilter:['data-ad-status']}); }catch(e){}
+  setTimeout(()=>apply(false),900);
+  setTimeout(()=>apply(true),6000);
+  setTimeout(()=>apply(true),12000);
 }
 
 /* 页面内广告位：加载时挂载 */
