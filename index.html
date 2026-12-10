@@ -1045,22 +1045,50 @@ const PURCHASED=new Set();
 const payEl=document.getElementById('pay');
 
 /* Worker 部署后把地址填在这里，形如 https://ipa-api.xxx.workers.dev */
+/* 主通道用自有域名，备用通道 workers.dev（个别网络下主域名不通时自动切换） */
 const API_BASE='https://api.xkbk.cn';
+const API_ALT='https://holy-term-206f.yellowjiba.workers.dev';
 
 const PAID_KEY='ipa_paid_v2';
 let PAID=[];
 
-async function api(path,opt){
-  if(!API_BASE) throw new Error('支付服务还没配置好');
+async function apiOnce(base,path,opt){
   const init=Object.assign({method:'GET'},opt||{});
   if(init.body) init.headers={'Content-Type':'application/json'};
-  const res=await fetch(API_BASE+path,init);
+  const ctrl=typeof AbortController!=='undefined'?new AbortController():null;
+  const timer=ctrl?setTimeout(()=>ctrl.abort(),9000):null;
+  if(ctrl) init.signal=ctrl.signal;
+  let res;
+  try{
+    res=await fetch(base+path,init);
+  }catch(e){
+    if(timer) clearTimeout(timer);
+    const err=new Error('net');
+    err.net=true;
+    throw err;
+  }finally{
+    if(timer) clearTimeout(timer);
+  }
   let j=null;
   try{ j=await res.json(); }catch(e){ throw new Error('支付服务异常（'+res.status+'）'); }
   if(!res.ok && !(j && typeof j.paid==='boolean')){
     throw new Error((j&&(j.error||j.why))||('支付服务异常（'+res.status+'）'));
   }
   return j;
+}
+
+async function api(path,opt){
+  const bases=[API_BASE,API_ALT].filter(Boolean);
+  if(!bases.length) throw new Error('支付服务还没配置好');
+  let last=null;
+  for(let i=0;i<bases.length;i++){
+    try{ return await apiOnce(bases[i],path,opt); }
+    catch(e){
+      if(!e.net) throw e;          /* 业务错误（没付款、商品不对等）直接抛，不重试 */
+      last=e;
+    }
+  }
+  throw new Error('网络不太稳定，请稍后重试');
 }
 
 function loadPaid(){
