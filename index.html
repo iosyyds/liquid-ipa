@@ -668,6 +668,18 @@ details .body{
   word-break:break-all;
 }
 .pay-claim b{color:var(--ink);font-weight:600;letter-spacing:.3px}
+.ct-note{
+  display:flex;gap:9px;align-items:flex-start;margin:6px 0 16px;padding:12px 13px;
+  border-radius:12px;background:#f4f7fb;border:1px solid rgba(10,124,255,.13);
+  font-size:12.5px;line-height:1.62;color:#5a6270;text-align:left;
+}
+.ct-note svg{width:16px;height:16px;flex:0 0 16px;margin-top:1.5px;color:var(--blue)}
+.ct-wx{
+  display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:14px;
+  padding:14px;border-radius:12px;background:#fff;border:1px solid var(--glass-line);
+}
+.ct-wx-t{font-size:12.5px;color:var(--sub)}
+.ct-wx b{font-size:17px;font-weight:650;color:var(--ink);letter-spacing:.6px;user-select:text}
 </style>
 </head>
 <body>
@@ -1140,10 +1152,7 @@ let pollTimer=null, pollStart=0, curOrder=null;
 
 function openPay(a){
   if(!a||!a.price) return;
-  if(!API_BASE){
-    alert('支付服务还没配置好，请稍后再试');
-    return;
-  }
+  if(!API_BASE){ openContact(a); return; }
   currentApp=a;
   payEl.innerHTML=''
     +'<div class="pay-card">'
@@ -1239,9 +1248,43 @@ function showPaid(){
   },1200);
 }
 
+/* 自助支付未开通时的引导面板：不弹报错，给一条能走通的路 */
+const WX_ID='nbioss';
+function openContact(a){
+  payEl.innerHTML=''
+    +'<div class="pay-card">'
+    +  '<div class="pay-top">'
+    +    (a?'<img class="pay-ic" src="'+a.iconImg+'" alt="">':'')
+    +    '<div class="pay-info"><div class="pay-name">'+(a?a.name:'在线购买')+'</div><div class="pay-sub">自助下单通道维护中</div></div>'
+    +    '<button class="pay-x" aria-label="关闭" onclick="closePay()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6l-12 12"/></svg></button>'
+    +  '</div>'
+    +  '<div class="ct-note">'+
+       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 8.2v.2"/><path d="M12 11.4v4.4"/></svg>'+
+       '<span>暂时无法自助付款，加微信可直接购买，付款后即时发送下载链接。</span>'+
+     '</div>'
+    +  '<div class="ct-wx"><span class="ct-wx-t">微信</span><b id="wxId">'+WX_ID+'</b></div>'
+    +  '<button class="claim-go" onclick="copyWx(this)">复制微信号</button>'
+    +  '<button class="pay-close2" onclick="closePay()">稍后再说</button>'
+    +'</div>';
+  payEl.classList.add('on');
+}
+
+function copyWx(btn){
+  const ta=document.createElement('textarea');
+  ta.value=WX_ID; ta.setAttribute('readonly','');
+  ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
+  document.body.appendChild(ta);
+  ta.focus(); ta.select(); ta.setSelectionRange(0,WX_ID.length);
+  let ok=false;
+  try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+  document.body.removeChild(ta);
+  if(ok && btn){ const t=btn.textContent; btn.textContent='已复制'; setTimeout(()=>{btn.textContent=t;},1600); return; }
+  if(navigator.clipboard){ navigator.clipboard.writeText(WX_ID).then(()=>{ if(btn){const t=btn.textContent;btn.textContent='已复制';setTimeout(()=>{btn.textContent=t;},1600);} },()=>{}); }
+}
+
 /* 换设备 / 清了浏览器：用订单号把授权找回来 */
 function openClaim(){
-  if(!API_BASE){ alert('支付服务还没配置好，请稍后再试'); return; }
+  if(!API_BASE){ openContact(null); return; }
   payEl.innerHTML=''
     +'<div class="pay-card">'
     +  '<div class="pay-top">'
