@@ -183,17 +183,16 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
 /* ===== 公告条 ===== */
 .notice{
-  display:flex;align-items:center;gap:9px;
+  display:flex;align-items:center;gap:8px;
   margin:-6px 0 16px;padding:10px 12px;
   border-radius:14px;
   background:linear-gradient(180deg,rgba(10,124,255,.055),rgba(10,124,255,.018));
   border:1px solid rgba(10,124,255,.13);
 }
-.n-ic{width:17px;height:17px;flex:none;color:var(--blue)}
 .n-tag{
-  flex:none;font-size:10px;font-weight:600;letter-spacing:.5px;line-height:1;
-  color:#0a72e8;background:rgba(10,124,255,.1);
-  padding:4px 6px;border-radius:5px;
+  flex:none;font-size:12px;font-weight:650;letter-spacing:.2px;line-height:1;
+  color:#0a72e8;background:rgba(10,124,255,.11);
+  padding:5px 8px;border-radius:6px;
 }
 .n-tx{flex:1;min-width:0;font-size:12.8px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-user-select:text;user-select:text}
 .n-tx b{font-weight:600}
@@ -789,11 +788,6 @@ html.wxmode .wrap,html.wxmode .blob{visibility:hidden}
   </div>
 
   <div class="notice">
-    <svg class="n-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="8.6"/>
-      <path d="M12 11.2v5.4"/>
-      <circle cx="12" cy="7.9" r="1.05" fill="currentColor" stroke="none"/>
-    </svg>
     <span class="n-tag">公告</span>
     <div class="n-tx"><b>疑难解答</b><span> · 微信 nbioss</span></div>
     <button class="n-copy" id="nCopy" type="button">复制</button>
