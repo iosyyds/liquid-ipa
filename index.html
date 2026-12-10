@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <script>/* 微信内首屏即锁：不依赖任何外部脚本，解析到弹层就立刻显示 */
 if(/MicroMessenger/i.test(navigator.userAgent)){document.documentElement.className+=' wxmode';}</script>
 <title>甜甜IPA 资源库</title>
@@ -1200,7 +1203,7 @@ function markPaid(id,no,tn){
   else PAID.push({id:id,no:no||'',tn:tn||''});
   savePaid();
 }
-/* 提取时优先用支付宝交易号（用户在账单里能直接看到），退回本站单号 */
+/* 提取入口只收支付宝订单号（用户可在账单里直接看到） */
 function paidKey(p){ return p.tn || p.no; }
 
 /* 免费包用页面自带链接；付费包每次都由 Worker 校验订单后再发，页面里没有 */
