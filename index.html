@@ -372,79 +372,103 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .row .get.price{background:linear-gradient(180deg,#ffb648 0%,#f08a1d 100%);box-shadow:0 6px 16px -6px rgba(240,138,29,.6), inset 0 1px 0 rgba(255,255,255,.45)}
 .row .get.price::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent)}
 
-/* ===== 微信内提示：跳转浏览器打开 ===== */
+/* ===== 微信内提示：跳转浏览器打开（液态玻璃） ===== */
 .wx{
   position:fixed;inset:0;z-index:300;display:none;
   align-items:center;justify-content:center;
-  padding:24px 20px;
-  background:rgba(8,12,22,.5);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  padding:24px 22px;
+  background:rgba(10,14,24,.32);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  backdrop-filter:blur(18px) saturate(150%);
 }
 .wx.on{display:flex}
 .wx-card{
-  width:100%;max-width:372px;text-align:center;
-  background:rgba(255,255,255,.97);
-  -webkit-backdrop-filter:blur(30px) saturate(180%);
-  backdrop-filter:blur(30px) saturate(180%);
-  border:1px solid var(--glass-line);
-  border-radius:24px;padding:26px 22px 18px;
-  box-shadow:0 30px 70px -28px rgba(10,20,50,.55), inset 0 1px 0 #fff;
-  animation:rise .42s cubic-bezier(.22,.8,.25,1) both;
+  position:relative;width:100%;max-width:330px;text-align:center;
+  padding:28px 20px 22px;border-radius:28px;overflow:hidden;
+  background:linear-gradient(158deg,rgba(255,255,255,.84) 0%,rgba(255,255,255,.58) 48%,rgba(255,255,255,.74) 100%);
+  -webkit-backdrop-filter:blur(36px) saturate(190%);
+  backdrop-filter:blur(36px) saturate(190%);
+  border:1px solid rgba(255,255,255,.78);
+  box-shadow:0 30px 72px -28px rgba(8,16,40,.52), 0 2px 8px rgba(8,16,40,.05),
+             inset 0 1px 0 rgba(255,255,255,.96), inset 0 -1px 0 rgba(255,255,255,.42);
+  animation:wxin .44s cubic-bezier(.2,.9,.25,1) both;
 }
+.wx-card::after{
+  content:'';position:absolute;left:-25%;top:-58%;width:150%;height:110%;pointer-events:none;
+  background:radial-gradient(58% 52% at 50% 0%,rgba(255,255,255,.95),rgba(255,255,255,0) 72%);
+}
+@keyframes wxin{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 @media (prefers-color-scheme: dark){
   .wx-card{
-    background:rgba(28,31,39,.97);
-    box-shadow:0 30px 70px -28px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.13);
+    background:linear-gradient(158deg,rgba(46,50,60,.86) 0%,rgba(30,33,41,.7) 50%,rgba(40,44,54,.8) 100%);
+    border-color:rgba(255,255,255,.16);
+    box-shadow:0 30px 72px -28px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.16);
   }
+  .wx-card::after{background:radial-gradient(58% 52% at 50% 0%,rgba(255,255,255,.13),rgba(255,255,255,0) 72%)}
 }
 
-/* 微信 → 浏览器 的图标组合 */
-.wx-flow{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px}
+.wx-x{
+  position:absolute;right:11px;top:11px;z-index:2;
+  width:29px;height:29px;border-radius:50%;border:none;
+  background:rgba(120,130,150,.13);color:var(--sub);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.wx-x svg{width:13px;height:13px}
+
+/* 微信 → 浏览器 */
+.wx-flow{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:9px;margin:2px 0 15px}
 .wf-ic{
-  width:52px;height:52px;border-radius:15px;
+  width:46px;height:46px;border-radius:14px;
   display:flex;align-items:center;justify-content:center;color:#fff;
 }
-.wf-ic svg{width:28px;height:28px}
-.wf-wx{background:#07c160;box-shadow:0 10px 22px -10px rgba(7,193,96,.75), inset 0 1px 0 rgba(255,255,255,.28)}
-.wf-sf{background:linear-gradient(180deg,#4cb4ff 0%,#0a7cff 100%);box-shadow:0 10px 22px -10px rgba(10,124,255,.8), inset 0 1px 0 rgba(255,255,255,.34)}
+.wf-ic svg{width:25px;height:25px}
+.wf-wx{
+  background:linear-gradient(180deg,#22d472 0%,#07b455 100%);
+  box-shadow:0 9px 20px -9px rgba(7,193,96,.8), inset 0 1px 0 rgba(255,255,255,.4);
+}
+.wf-sf{
+  background:linear-gradient(180deg,#59bcff 0%,#0a7cff 100%);
+  box-shadow:0 9px 20px -9px rgba(10,124,255,.85), inset 0 1px 0 rgba(255,255,255,.45);
+}
 .wf-arw{color:var(--sub);display:flex;align-items:center}
-.wf-arw svg{width:19px;height:19px;animation:wxslide 1.8s ease-in-out infinite}
-@keyframes wxslide{0%,100%{transform:translateX(-1.5px);opacity:.55}50%{transform:translateX(1.5px);opacity:1}}
+.wf-arw svg{width:17px;height:17px;animation:wxslide 1.9s ease-in-out infinite}
+@keyframes wxslide{0%,100%{transform:translateX(-1.5px);opacity:.5}50%{transform:translateX(1.5px);opacity:1}}
 @media (prefers-reduced-motion: reduce){.wf-arw svg{animation:none}}
 
-.wx h3{font-size:17.5px;font-weight:700;letter-spacing:-.3px;margin-bottom:8px}
-.wx-sub{font-size:13px;color:var(--sub);line-height:1.6;padding:0 4px}
-
-.wx-steps{margin:18px 0 20px;display:flex;flex-direction:column;gap:8px}
-.wx-step{
-  display:flex;align-items:center;gap:10px;
-  padding:11px 13px;border-radius:13px;
-  background:var(--glass-soft);
-  border:1px solid var(--glass-line);
-  font-size:13px;color:var(--text);text-align:left;
-}
-.wx-step i{
-  width:19px;height:19px;flex:none;border-radius:50%;
-  background:rgba(10,124,255,.13);color:var(--blue);
-  font-style:normal;font-size:11.5px;font-weight:700;
-  display:flex;align-items:center;justify-content:center;
+.wx h3{
+  position:relative;z-index:1;
+  font-size:17px;font-weight:680;letter-spacing:-.35px;color:var(--text);
 }
 .wx .dots{display:inline-flex;align-items:center;vertical-align:-3px;color:var(--text);margin:0 1px}
-.wx .dots svg{width:15px;height:15px}
+.wx .dots svg{width:14px;height:14px}
+
+.wx-steps{
+  position:relative;z-index:1;
+  margin:12px 0 20px;display:flex;flex-direction:column;gap:7px;
+  font-size:12.5px;color:var(--sub);line-height:1.5;
+}
+.wx-steps span{display:flex;align-items:center;justify-content:center;gap:6px}
+.wx-steps i{
+  font-style:normal;font-size:10.5px;font-weight:700;
+  width:16px;height:16px;border-radius:50%;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(10,124,255,.12);color:var(--blue);
+}
 
 .wx-ok{
-  width:100%;height:47px;border-radius:14px;
-  border:none;-webkit-appearance:none;appearance:none;
-  background:linear-gradient(180deg,#3f9dff 0%,#0a72e8 100%);color:#fff;
-  font-family:inherit;font-size:15.5px;font-weight:650;cursor:pointer;
-  box-shadow:0 12px 26px -12px rgba(10,124,255,.8), inset 0 1px 0 rgba(255,255,255,.4);
-  transition:transform .16s,box-shadow .2s;
+  position:relative;z-index:1;
+  width:100%;height:47px;border-radius:16px;
+  border:1px solid rgba(255,255,255,.42);
+  -webkit-appearance:none;appearance:none;
+  background:linear-gradient(180deg,rgba(96,180,255,.99) 0%,rgba(8,108,236,.99) 100%);
+  color:#fff;font-family:inherit;font-size:15.5px;font-weight:650;letter-spacing:.2px;
+  cursor:pointer;transition:transform .16s ease;
+  box-shadow:0 14px 30px -13px rgba(10,124,255,.8),
+             inset 0 1px 0 rgba(255,255,255,.6),
+             inset 0 -10px 18px -14px rgba(0,36,110,.75);
 }
 .wx-ok:active{transform:scale(.985)}
-.wx-quiet{
-  width:100%;margin-top:8px;padding:10px;border:none;background:none;
-  color:var(--sub);font-family:inherit;font-size:13.5px;cursor:pointer;
-}
 
 .empty{
   text-align:center;color:var(--sub);font-size:14px;
@@ -814,25 +838,24 @@ details .body{
 
 <div class="wx" id="wx" role="dialog" aria-modal="true" aria-label="请在浏览器中打开">
   <div class="wx-card">
+    <button class="wx-x" id="wxOk" type="button" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 6.5l11 11"/><path d="M17.5 6.5l-11 11"/></svg></button>
     <div class="wx-flow">
       <span class="wf-ic wf-wx" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.1 3.3C5.2 3.3 2 5.9 2 9.1c0 1.8 1 3.4 2.7 4.5l-.7 2.2 2.4-1.2c.7.2 1.6.3 2.5.3h.7c-.2-.5-.3-1-.3-1.5 0-3.2 3-5.7 6.8-5.7h.7C16.2 5 12.9 3.3 9.1 3.3zm-2.4 3.3a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm4.9 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8z"/><path d="M22 13.7c0-2.7-2.6-4.9-5.8-4.9s-5.8 2.2-5.8 4.9 2.6 4.9 5.8 4.9c.7 0 1.4-.1 2-.3l2 1-.6-1.8c1.5-.9 2.4-2.3 2.4-3.8zm-7.7-.9a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6zm3.9 0a.8.8 0 1 1 0-1.6.8.8 0 0 1 0 1.6z"/></svg>
       </span>
       <span class="wf-arw" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12.6 6.6 5.4 5.4-5.4 5.4"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13"/><path d="m12.6 6.6 5.4 5.4-5.4 5.4"/></svg>
       </span>
       <span class="wf-ic wf-sf" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.2"/><path d="M15.9 8.1 13.4 13.4 8.1 15.9 10.6 10.6z" fill="currentColor" stroke="none"/></svg>
       </span>
     </div>
     <h3>请在浏览器中打开</h3>
-    <p class="wx-sub">微信里无法安装与下载 iOS 安装包，换到浏览器只需两步</p>
     <div class="wx-steps">
-      <div class="wx-step"><i>1</i><span>点右上角 <b class="dots"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18.5" cy="12" r="1.9"/></svg></b> 菜单</span></div>
-      <div class="wx-step"><i>2</i><span>选择「在浏览器打开」</span></div>
+      <span><i>1</i>点右上角 <b class="dots"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18.5" cy="12" r="1.9"/></svg></b> 菜单</span>
+      <span><i>2</i>选择「在浏览器打开」</span>
     </div>
     <button class="wx-ok" id="wxCopy" type="button">复制网址</button>
-    <button class="wx-quiet" id="wxOk" type="button">先看看别的</button>
   </div>
 </div>
 
