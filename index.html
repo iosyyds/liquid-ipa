@@ -407,11 +407,6 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   .wx-card::after{background:radial-gradient(58% 52% at 50% 0%,rgba(255,255,255,.13),rgba(255,255,255,0) 72%)}
 }
 
-.wx-hint{
-  position:relative;z-index:1;margin-top:10px;
-  font-size:11.5px;color:var(--sub);opacity:.75;
-}
-
 /* 微信 → 浏览器 */
 .wx-flow{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:9px;margin:2px 0 15px}
 .wf-ic{
@@ -851,7 +846,6 @@ details .body{
       <span><i>2</i>选择「在浏览器打开」</span>
     </div>
     <button class="wx-ok" id="wxCopy" type="button">复制网址</button>
-    <div class="wx-hint">点空白处关闭</div>
   </div>
 </div>
 
@@ -1452,11 +1446,14 @@ payEl.addEventListener('click',e=>{ if(e.target===payEl) closePay(); });
 /* ===== 微信内提示跳转浏览器 ===== */
 const isWeChat=/MicroMessenger/i.test(navigator.userAgent);
 const wxEl=document.getElementById('wx');
-const wxOkBtn=document.getElementById('wxOk');
 
-function showWxTip(){ if(isWeChat && wxEl) wxEl.classList.add('on'); }
-
-if(wxOkBtn) wxOkBtn.addEventListener('click',()=>wxEl.classList.remove('on'));
+/* 微信内强制引导：弹层常驻，关闭不掉，只能复制网址去浏览器打开 */
+function showWxTip(){
+  if(!isWeChat || !wxEl) return;
+  wxEl.classList.add('on');
+  document.documentElement.style.overflow='hidden';
+  document.body.style.overflow='hidden';
+}
 
 /* 复制本站地址，方便粘贴到 Safari / Chrome */
 const wxCopyBtn=document.getElementById('wxCopy');
@@ -1474,8 +1471,9 @@ if(wxCopyBtn) wxCopyBtn.addEventListener('click',function(){
   wxCopyBtn.textContent='已复制，粘贴到浏览器打开';
   setTimeout(()=>{ wxCopyBtn.textContent='复制网址'; },2600);
 });
-if(wxEl) wxEl.addEventListener('click',e=>{ if(e.target===wxEl) wxEl.classList.remove('on'); });
-if(isWeChat) setTimeout(showWxTip,700);
+/* 不允许任何途径关闭：点遮罩也无效 */
+if(wxEl) wxEl.addEventListener('click',e=>{ e.stopPropagation(); });
+if(isWeChat) setTimeout(showWxTip,300);
 
 /* 微信内点下载：拦下来，提示去浏览器 */
 document.getElementById('sDl').addEventListener('click',e=>{
