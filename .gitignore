@@ -4,3 +4,4 @@
 *.zip
 .DS_Store
 .tmp-tool-results/
+_api_test.html

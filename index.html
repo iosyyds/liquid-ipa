@@ -646,6 +646,28 @@ details .body{
   .wrap{padding-left:14px;padding-right:14px}
   .row .icon{width:50px;height:50px}
 }
+.claim-open{
+  display:block;margin:2px auto 14px;padding:9px 16px;border:1px solid var(--glass-line);
+  background:#fff;color:var(--blue);border-radius:999px;font-size:12.5px;font-weight:600;
+  font-family:inherit;cursor:pointer;transition:border-color .2s,background .2s;
+}
+.claim-open:hover{border-color:rgba(10,124,255,.4);background:#f7fbff}
+.claim-in{
+  width:100%;box-sizing:border-box;margin:18px 0 12px;padding:13px 15px;border-radius:12px;
+  border:1px solid var(--glass-line);background:#fff;font-family:inherit;font-size:15px;
+  letter-spacing:.4px;text-align:center;color:var(--ink);outline:none;
+}
+.claim-in:focus{border-color:rgba(10,124,255,.55)}
+.claim-go{
+  width:100%;padding:13px;border:none;border-radius:12px;background:var(--blue);color:#fff;
+  font-family:inherit;font-size:15px;font-weight:650;cursor:pointer;
+}
+.claim-go:active{transform:scale(.99)}
+.pay-claim{
+  margin-top:14px;font-size:11.5px;color:var(--sub);text-align:center;line-height:1.6;
+  word-break:break-all;
+}
+.pay-claim b{color:var(--ink);font-weight:600;letter-spacing:.3px}
 </style>
 </head>
 <body>
@@ -715,6 +737,7 @@ details .body{
   </div>
 
   <footer class="foot">
+    <button class="claim-open" onclick="openClaim()">已购买过？用订单号提取下载</button>
     <p>本站仅整理下载地址，资源版权归原开发者所有。</p>
     <p>请于下载后 24 小时内删除，勿用于商业用途。</p>
     <p>本站通过 Google AdSense 展示广告，Google 及第三方会使用 Cookie 依据你的访问记录投放广告。详见 <a href="privacy.html" style="color:var(--blue)">隐私政策</a>。</p>
@@ -928,7 +951,7 @@ const APPS=[
         '与官方版 Bundle ID 相同，安装前请先卸载已装的抖音，否则会覆盖失败'
       ]
     },
-    dlx:'HBUaFzpqbgxCUVwYVAQQEAhaAgBILX9kZgYVcA4BSTVULEJEVyVsEnUMF3UEExwwVEhfUSRXQnAWZGEBHQYHCkVfQUwxV0tfD3V4ERd1BhNmM1QzX1EkWUJxaWQbCh5bRkU='
+    /* 真实下载地址只在服务端 Worker 里，页面不出现 */
   }
 ];
 
@@ -1016,33 +1039,28 @@ function renderUpdates(a){
 }
 
 
-/* ================= 支付（支付宝当面付 · 前端签名） ================= */
+/* ================= 支付（服务端 Worker 收款 · 页面不含私钥与下载地址） ================= */
 let currentApp=null;
 const PURCHASED=new Set();
 const payEl=document.getElementById('pay');
 
-/* 授权存的是「已支付订单号」而不是布尔值：改 localStorage 塞一个 id 不会生效 */
+/* Worker 部署后把地址填在这里，形如 https://ipa-api.xxx.workers.dev */
+const API_BASE='';
+
 const PAID_KEY='ipa_paid_v2';
 let PAID=[];
 
-const ALIPAY_APPID='2021002181626760';
-const ALIPAY_PRIV='MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCLtku0NDjfnsw707LZj2CeVDwP0/F7cb+itfU0jKl41PZQHzTC/l+hTpZt1kIkD1XeiGyQ2pKqeWwe8Zcd0UGDgIaQWIHxzkjzTrSwQ9YX+rJstlxq81h70nBzK2/+8ff5CdsxtxqcyM47ChQ275EBvE05RkJ+VjgLMPSMWwqxihjmEPS4eb6jy/sa9Q599wlCxN470wNuPmp/TDYetOZ8+XgQZpn9YYnkR9z1jXKVDTIJiHGMaHv+dxDCoLLTZ9++82j4/c4NeM19eBH7kwXGakUGtQeZS3DXWAMF6Sf16L6hfbsO2tGmoNMBZ8kg7LSiu9rsAQLl936X8W3E5YbJAgMBAAECggEAKthSywag0mMeetJnLLT9ilCGwsvaaGLvw/RNKDpi1n1otBV91ravmQZCt5hXXDuft8jakmmVRNZLxAmOsEQ19R/7JFUgNIlwcb0XSF7lTyFAino6SUorPn3AonEVvXdy9lqBb/OZI6+pHw3uORKqw399pyzWw2upcDUpKcnZs6wTqTZLoaaIsSd2n6TWkLgnBSb68z/9GzpdLYodddCjt/5pOgVdofZXc6VUVFQFJ3En1YfnVG6H39lxr/WqiKr/JloXq29VRmPiyFJVHyJtrba07Bm2eWvSveEdKVCnCsdeor5afpFilGr0l4sKyr8I1knCH5aSYdZGTjbtwK1CAQKBgQDNLhDaeqLJN5Em9fZnGXiKLTShBO+PbTvxl3ZCT5JXpoXLGVFNCmGySq1vuKi4FosQE27St3zNNtwnHjDRzooayGWZ1MBWtp/F6wownJ246s1QZiKlGDqBOcEiePaRCWGYkKoCd22l9Uv9uXOFG3SQrEaCkuA7J+NZvHWJmB1AKQKBgQCuURTNlmOnWGh7p7b2zea3+qlhvizXssG1kC9H9FpawiWAlPiEnvuLWl0ow9S8lwl3S15q/EgTyK8LQG4DVG5k7hSSkU/gLFCe3cvJ904yvnbwQr0ZbUsrj/zKQRxDKzeSW/dYVaat0ogNA69z9+SrhlWmFMt22oattCj4VLBloQKBgB+FOCmYNXHcC3yExLnJ++6eSzuBWpwaF99heVVui/jTKDKvTQIc2i1ds486OxEsxWhO0/OjJJUSHHgV90IEDMtYheM//9xSafEpzoLxTHmf+LKlPiVGt5YqnTUCiD53xnp9nuCKIFoieO4dk1WbhijDjoF4tuHfmtmqThQ5PiUhAoGBAItw7sw6dkMilIn+Mn0hXmNjz2UR5Psy0oPz7+6GSFT7o1ZFVLt6Fcx2n7kBVkb6JydXkhLQ9rNkwKmmg5qESr7QOIK6XQP9TwyWbfOEsfgjpi8xo+UYKZ6SUuxTw1Dz3ENm7+ios2mu1QhcH1kMPs766b6uOcg8rKl9SZzE2kqhAoGAUs2ysSEjyUvLn6hzuogvX42aMO/MckPe0NeT5jFDpj722qLMv8zreL6lHuNd7gVApo2Yn0TiQED5WWf8qSVIIjCs2zREfVpukGsWJiDb+d1E1hnTxwNey8uyxML9ousQnRaqe9g+iAM9Ntg0P6tiqodUS7svjDQWIOFO2x3qGQw=';
-const ALIPAY_GW='https://openapi.alipay.com/gateway.do';
-
-/* 付费下载地址以混淆串存放在数据里，页面上搜不到 .ipa 直链 */
-const DLX_KEY='tangIPA#2026$qqqi';
-function getDlUrl(a){
-  if(!a) return '';
-  if(a.downloadUrl) return a.downloadUrl;
-  if(!a.dlx) return '';
-  try{
-    const raw=atob(a.dlx);
-    let out='';
-    for(let i=0;i<raw.length;i++){
-      out+=String.fromCharCode(raw.charCodeAt(i)^DLX_KEY.charCodeAt(i%DLX_KEY.length));
-    }
-    return out;
-  }catch(e){ return ''; }
+async function api(path,opt){
+  if(!API_BASE) throw new Error('支付服务还没配置好');
+  const init=Object.assign({method:'GET'},opt||{});
+  if(init.body) init.headers={'Content-Type':'application/json'};
+  const res=await fetch(API_BASE+path,init);
+  let j=null;
+  try{ j=await res.json(); }catch(e){ throw new Error('支付服务异常（'+res.status+'）'); }
+  if(!res.ok && !(j && typeof j.paid==='boolean')){
+    throw new Error((j&&(j.error||j.why))||('支付服务异常（'+res.status+'）'));
+  }
+  return j;
 }
 
 function loadPaid(){
@@ -1057,78 +1075,44 @@ function savePaid(){
 }
 function markPaid(id,no){
   if(!no) return;
+  PURCHASED.add(id);
   if(!PAID.some(x=>x.id===id&&x.no===no)) PAID.push({id:id,no:no});
   savePaid();
-  PURCHASED.add(id);
 }
 
-let privKeyP=null;
-function getPrivKey(){
-  if(!privKeyP){
-    const der=Uint8Array.from(atob(ALIPAY_PRIV.replace(/[\s\r\n]/g,'')),c=>c.charCodeAt(0));
-    privKeyP=crypto.subtle.importKey('pkcs8',der.buffer,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['sign']);
-  }
-  return privKeyP;
-}
-
-function alipayStamp(){
-  const d=new Date(Date.now()+8*3600*1000);
-  return d.toISOString().slice(0,19).replace('T',' ');
-}
-
-async function alipayCall(method,biz){
-  const p={app_id:ALIPAY_APPID,method:method,format:'JSON',charset:'utf-8',sign_type:'RSA2',
-    timestamp:alipayStamp(),version:'1.0',biz_content:JSON.stringify(biz)};
-  const content=Object.keys(p).sort().filter(k=>p[k]!==''&&p[k]!=null).map(k=>k+'='+p[k]).join('&');
-  const key=await getPrivKey();
-  const buf=new Uint8Array(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',key,new TextEncoder().encode(content)));
-  let bin=''; for(let i=0;i<buf.length;i++) bin+=String.fromCharCode(buf[i]);
-  p.sign=btoa(bin);
-  const res=await fetch(ALIPAY_GW+'?charset=utf-8',{
-    method:'POST',
-    headers:{'Content-Type':'application/x-www-form-urlencoded;charset=utf-8'},
-    body:new URLSearchParams(p).toString()
-  });
-  return res.json();
+/* 免费包用页面自带链接；付费包每次都由 Worker 校验订单后再发，页面里没有 */
+function dlLink(a){
+  if(!a) return '';
+  if(a.downloadUrl) return a.downloadUrl;
+  const p=PAID.find(x=>x.id===a.id);
+  if(p && API_BASE) return API_BASE+'/api/dl?no='+encodeURIComponent(p.no);
+  return '';
 }
 
 async function createOrder(a){
-  const no='IPA'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();
-  const r=await alipayCall('alipay.trade.precreate',{
-    out_trade_no:no,
-    total_amount:Number(a.price).toFixed(2),
-    subject:'甜甜IPA-'+a.name,
-    timeout_express:'5m'
-  });
-  const d=(r&&r.alipay_trade_precreate_response)||{};
-  if(d.code!=='10000'||!d.qr_code) throw new Error(d.sub_msg||d.msg||'下单失败');
-  return {no:no,qr:d.qr_code};
+  const j=await api('/api/order',{method:'POST',body:JSON.stringify({app:String(a.id)})});
+  if(!j.no||!j.qr) throw new Error(j.error||'下单失败');
+  return {no:j.no,qr:j.qr};
 }
 
-/* 返回 TRADE_SUCCESS / TRADE_FINISHED / TRADE_CLOSED / WAIT_BUYER_PAY / ERR:xxx */
+/* 只回「是否付款」，链接不经过前端 */
 async function queryStatus(no){
-  const r=await alipayCall('alipay.trade.query',{out_trade_no:no});
-  const d=(r&&r.alipay_trade_query_response)||{};
-  if(d.code!=='10000') return 'ERR:'+(d.sub_code||d.code||'UNKNOWN');
-  return d.trade_status||'UNKNOWN';
+  const j=await api('/api/status?no='+encodeURIComponent(no));
+  return (j && j.paid)?'TRADE_SUCCESS':'WAIT_BUYER_PAY';
 }
 
-/* 打开页面复核授权：伪造订单号、已退款订单都会在这里被收回 */
+/* 打开页面复核每一笔授权：伪造订单号、已退款订单都会在这里被收回 */
 async function verifyPaid(){
-  if(!PAID.length){ return; }
+  if(!PAID.length) return;
   const snapshot=PAID.slice();
   let changed=false;
   for(const p of snapshot){
     let st='';
-    try{ st=await queryStatus(p.no); }catch(e){ continue; }   /* 网络异常：先保留 */
-    if(st==='TRADE_SUCCESS'||st==='TRADE_FINISHED'){ PURCHASED.add(p.id); continue; }
-    /* 只有「未支付未关单」与「系统繁忙」两类先保留，其余一律视为无效授权 */
-    if(st==='ERR:ACQ.SYSTEM_ERROR' || st==='ERR:ACQ.SERVICE_NOT_ALLOWED'){ continue; }
-    if(st==='TRADE_CLOSED' || st==='WAIT_BUYER_PAY' || st==='UNKNOWN' || st.indexOf('ERR:')===0){
-      PAID=PAID.filter(x=>x.no!==p.no);
-      PURCHASED.delete(p.id);
-      changed=true;
-    }
+    try{ st=await queryStatus(p.no); }catch(e){ continue; }
+    if(st==='TRADE_SUCCESS'){ PURCHASED.add(p.id); continue; }
+    PAID=PAID.filter(x=>x.no!==p.no);
+    PURCHASED.delete(p.id);
+    changed=true;
   }
   APPS.forEach(a=>{ if(a.price && !PAID.some(x=>x.id===a.id)) PURCHASED.delete(a.id); });
   if(changed) savePaid();
@@ -1147,7 +1131,7 @@ function updateDl(a){
     dl.href='#';
     dl.innerHTML=LOCK_SVG+'¥'+a.price+' 购买';
   }else{
-    dl.href=getDlUrl(a)||'#';
+    dl.href=dlLink(a)||'#';
     dl.innerHTML=DL_SVG+'下载 IPA';
   }
 }
@@ -1156,6 +1140,10 @@ let pollTimer=null, pollStart=0, curOrder=null;
 
 function openPay(a){
   if(!a||!a.price) return;
+  if(!API_BASE){
+    alert('支付服务还没配置好，请稍后再试');
+    return;
+  }
   currentApp=a;
   payEl.innerHTML=''
     +'<div class="pay-card">'
@@ -1215,7 +1203,7 @@ async function checkPaid(a){
   timer.textContent='等待支付 · '+mm+':'+ss;
   try{
     const st=await queryStatus(curOrder.no);
-    if(st==='TRADE_SUCCESS'||st==='TRADE_FINISHED'){
+    if(st==='TRADE_SUCCESS'){
       clearInterval(pollTimer);
       markPaid(a.id,curOrder.no);
       updateDl(a);
@@ -1234,7 +1222,7 @@ function closePay(){
 
 function showPaid(){
   const a=currentApp;
-  const url=getDlUrl(a);
+  const url=dlLink(a);
   payEl.innerHTML=''
     +'<div class="pay-card pay-done">'
     +  '<div class="pay-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6l4.4 4.4L19 7.4"/></svg></div>'
@@ -1242,12 +1230,50 @@ function showPaid(){
     +  '<div class="pay-done-s">已解锁 '+a.name+'，正在开始下载…</div>'
     +  '<a class="pay-dl" href="'+url+'" target="_blank" rel="noopener">'+DL_SVG+'立即下载 IPA</a>'
     +  '<button class="pay-close2" onclick="closePay()">稍后下载</button>'
+    +  '<div class="pay-claim">订单号 <b>'+((curOrder&&curOrder.no)||'')+'</b>（换设备可用它提取）</div>'
     +'</div>';
   setTimeout(function(){
-    if(!payEl.classList.contains('on')) return;   /* 用户已关面板就不跳 */
+    if(!payEl.classList.contains('on')) return;
     if(!url) return;
     try{ location.href=url; }catch(e){}
   },1200);
+}
+
+/* 换设备 / 清了浏览器：用订单号把授权找回来 */
+function openClaim(){
+  if(!API_BASE){ alert('支付服务还没配置好，请稍后再试'); return; }
+  payEl.innerHTML=''
+    +'<div class="pay-card">'
+    +  '<div class="pay-top">'
+    +    '<div class="pay-info"><div class="pay-name">用订单号提取</div><div class="pay-sub">换手机或清了浏览器也能下载</div></div>'
+    +    '<button class="pay-x" aria-label="关闭" onclick="closePay()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6l-12 12"/></svg></button>'
+    +  '</div>'
+    +  '<input class="claim-in" id="claimNo" placeholder="IPA 开头的订单号" autocapitalize="characters" autocomplete="off">'
+    +  '<button class="claim-go" onclick="submitClaim()">验证并下载</button>'
+    +  '<div class="pay-hint" id="claimHint"></div>'
+    +'</div>';
+  payEl.classList.add('on');
+  setTimeout(()=>{ const i=document.getElementById('claimNo'); if(i) i.focus(); },260);
+}
+
+async function submitClaim(){
+  const el=document.getElementById('claimNo');
+  const hint=document.getElementById('claimHint');
+  const no=(el?el.value:'').trim().toUpperCase().replace(/\s/g,'');
+  if(!no){ if(hint) hint.textContent='请输入订单号'; return; }
+  if(hint){ hint.textContent='验证中…'; hint.className='pay-hint'; }
+  try{
+    const j=await api('/api/status?no='+encodeURIComponent(no));
+    if(!j.paid){ if(hint) hint.textContent='这个订单还没完成付款'; return; }
+    const id=Number(j.app);
+    const a=APPS.find(x=>x.id===id);
+    markPaid(id,no);
+    if(a) updateDl(a);
+    if(hint) hint.textContent='验证通过，开始下载…';
+    setTimeout(()=>{ location.href=API_BASE+'/api/dl?no='+encodeURIComponent(no); },800);
+  }catch(e){
+    if(hint) hint.textContent=(e&&e.message)||'验证失败，请稍后重试';
+  }
 }
 
 loadPaid();
