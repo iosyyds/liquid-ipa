@@ -928,7 +928,7 @@ const APPS=[
         '与官方版 Bundle ID 相同，安装前请先卸载已装的抖音，否则会覆盖失败'
       ]
     },
-    downloadUrl:'https://pan.puaaa.cn/d/%E4%B8%8D%E6%9B%B4/%E6%8A%96%E9%9F%B3-41.4.0%E6%8F%92%E4%BB%B6%E7%89%88.ipa'
+    dlx:'HBUaFzpqbgxCUVwYVAQQEAhaAgBILX9kZgYVcA4BSTVULEJEVyVsEnUMF3UEExwwVEhfUSRXQnAWZGEBHQYHCkVfQUwxV0tfD3V4ERd1BhNmM1QzX1EkWUJxaWQbCh5bRkU='
   }
 ];
 
@@ -1016,29 +1016,50 @@ function renderUpdates(a){
 }
 
 
-/* ================= 支付（支付宝当面付 · 前端签名 · 无需后端） ================= */
+/* ================= 支付（支付宝当面付 · 前端签名） ================= */
 let currentApp=null;
 const PURCHASED=new Set();
 const payEl=document.getElementById('pay');
-const PAID_KEY='ipa_paid_v1';
+
+/* 授权存的是「已支付订单号」而不是布尔值：改 localStorage 塞一个 id 不会生效 */
+const PAID_KEY='ipa_paid_v2';
+let PAID=[];
 
 const ALIPAY_APPID='2021002181626760';
 const ALIPAY_PRIV='MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCLtku0NDjfnsw707LZj2CeVDwP0/F7cb+itfU0jKl41PZQHzTC/l+hTpZt1kIkD1XeiGyQ2pKqeWwe8Zcd0UGDgIaQWIHxzkjzTrSwQ9YX+rJstlxq81h70nBzK2/+8ff5CdsxtxqcyM47ChQ275EBvE05RkJ+VjgLMPSMWwqxihjmEPS4eb6jy/sa9Q599wlCxN470wNuPmp/TDYetOZ8+XgQZpn9YYnkR9z1jXKVDTIJiHGMaHv+dxDCoLLTZ9++82j4/c4NeM19eBH7kwXGakUGtQeZS3DXWAMF6Sf16L6hfbsO2tGmoNMBZ8kg7LSiu9rsAQLl936X8W3E5YbJAgMBAAECggEAKthSywag0mMeetJnLLT9ilCGwsvaaGLvw/RNKDpi1n1otBV91ravmQZCt5hXXDuft8jakmmVRNZLxAmOsEQ19R/7JFUgNIlwcb0XSF7lTyFAino6SUorPn3AonEVvXdy9lqBb/OZI6+pHw3uORKqw399pyzWw2upcDUpKcnZs6wTqTZLoaaIsSd2n6TWkLgnBSb68z/9GzpdLYodddCjt/5pOgVdofZXc6VUVFQFJ3En1YfnVG6H39lxr/WqiKr/JloXq29VRmPiyFJVHyJtrba07Bm2eWvSveEdKVCnCsdeor5afpFilGr0l4sKyr8I1knCH5aSYdZGTjbtwK1CAQKBgQDNLhDaeqLJN5Em9fZnGXiKLTShBO+PbTvxl3ZCT5JXpoXLGVFNCmGySq1vuKi4FosQE27St3zNNtwnHjDRzooayGWZ1MBWtp/F6wownJ246s1QZiKlGDqBOcEiePaRCWGYkKoCd22l9Uv9uXOFG3SQrEaCkuA7J+NZvHWJmB1AKQKBgQCuURTNlmOnWGh7p7b2zea3+qlhvizXssG1kC9H9FpawiWAlPiEnvuLWl0ow9S8lwl3S15q/EgTyK8LQG4DVG5k7hSSkU/gLFCe3cvJ904yvnbwQr0ZbUsrj/zKQRxDKzeSW/dYVaat0ogNA69z9+SrhlWmFMt22oattCj4VLBloQKBgB+FOCmYNXHcC3yExLnJ++6eSzuBWpwaF99heVVui/jTKDKvTQIc2i1ds486OxEsxWhO0/OjJJUSHHgV90IEDMtYheM//9xSafEpzoLxTHmf+LKlPiVGt5YqnTUCiD53xnp9nuCKIFoieO4dk1WbhijDjoF4tuHfmtmqThQ5PiUhAoGBAItw7sw6dkMilIn+Mn0hXmNjz2UR5Psy0oPz7+6GSFT7o1ZFVLt6Fcx2n7kBVkb6JydXkhLQ9rNkwKmmg5qESr7QOIK6XQP9TwyWbfOEsfgjpi8xo+UYKZ6SUuxTw1Dz3ENm7+ios2mu1QhcH1kMPs766b6uOcg8rKl9SZzE2kqhAoGAUs2ysSEjyUvLn6hzuogvX42aMO/MckPe0NeT5jFDpj722qLMv8zreL6lHuNd7gVApo2Yn0TiQED5WWf8qSVIIjCs2zREfVpukGsWJiDb+d1E1hnTxwNey8uyxML9ousQnRaqe9g+iAM9Ntg0P6tiqodUS7svjDQWIOFO2x3qGQw=';
 const ALIPAY_GW='https://openapi.alipay.com/gateway.do';
 
-(function restorePaid(){
+/* 付费下载地址以混淆串存放在数据里，页面上搜不到 .ipa 直链 */
+const DLX_KEY='tangIPA#2026$qqqi';
+function getDlUrl(a){
+  if(!a) return '';
+  if(a.downloadUrl) return a.downloadUrl;
+  if(!a.dlx) return '';
   try{
-    const j=JSON.parse(localStorage.getItem(PAID_KEY)||'[]');
-    if(Array.isArray(j)) j.forEach(id=>PURCHASED.add(id));
-  }catch(e){}
-})();
+    const raw=atob(a.dlx);
+    let out='';
+    for(let i=0;i<raw.length;i++){
+      out+=String.fromCharCode(raw.charCodeAt(i)^DLX_KEY.charCodeAt(i%DLX_KEY.length));
+    }
+    return out;
+  }catch(e){ return ''; }
+}
 
-function markPaid(id){
-  PURCHASED.add(id);
+function loadPaid(){
   try{
     const j=JSON.parse(localStorage.getItem(PAID_KEY)||'[]');
-    if(!j.includes(id)){ j.push(id); localStorage.setItem(PAID_KEY,JSON.stringify(j)); }
-  }catch(e){}
+    PAID=Array.isArray(j)?j.filter(x=>x&&x.id&&x.no):[];
+  }catch(e){ PAID=[]; }
+  PAID.forEach(x=>PURCHASED.add(x.id));
+}
+function savePaid(){
+  try{ localStorage.setItem(PAID_KEY,JSON.stringify(PAID)); }catch(e){}
+}
+function markPaid(id,no){
+  if(!no) return;
+  if(!PAID.some(x=>x.id===id&&x.no===no)) PAID.push({id:id,no:no});
+  savePaid();
+  PURCHASED.add(id);
 }
 
 let privKeyP=null;
@@ -1084,10 +1105,34 @@ async function createOrder(a){
   return {no:no,qr:d.qr_code};
 }
 
+/* 返回 TRADE_SUCCESS / TRADE_FINISHED / TRADE_CLOSED / WAIT_BUYER_PAY / ERR:xxx */
 async function queryStatus(no){
   const r=await alipayCall('alipay.trade.query',{out_trade_no:no});
   const d=(r&&r.alipay_trade_query_response)||{};
-  return d.trade_status||'';
+  if(d.code!=='10000') return 'ERR:'+(d.sub_code||d.code||'UNKNOWN');
+  return d.trade_status||'UNKNOWN';
+}
+
+/* 打开页面复核授权：伪造订单号、已退款订单都会在这里被收回 */
+async function verifyPaid(){
+  if(!PAID.length){ return; }
+  const snapshot=PAID.slice();
+  let changed=false;
+  for(const p of snapshot){
+    let st='';
+    try{ st=await queryStatus(p.no); }catch(e){ continue; }   /* 网络异常：先保留 */
+    if(st==='TRADE_SUCCESS'||st==='TRADE_FINISHED'){ PURCHASED.add(p.id); continue; }
+    /* 只有「未支付未关单」与「系统繁忙」两类先保留，其余一律视为无效授权 */
+    if(st==='ERR:ACQ.SYSTEM_ERROR' || st==='ERR:ACQ.SERVICE_NOT_ALLOWED'){ continue; }
+    if(st==='TRADE_CLOSED' || st==='WAIT_BUYER_PAY' || st==='UNKNOWN' || st.indexOf('ERR:')===0){
+      PAID=PAID.filter(x=>x.no!==p.no);
+      PURCHASED.delete(p.id);
+      changed=true;
+    }
+  }
+  APPS.forEach(a=>{ if(a.price && !PAID.some(x=>x.id===a.id)) PURCHASED.delete(a.id); });
+  if(changed) savePaid();
+  if(currentApp) updateDl(currentApp);
 }
 
 const DL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>';
@@ -1095,13 +1140,14 @@ const LOCK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 
 function updateDl(a){
   const dl=document.getElementById('sDl');
+  if(!dl || !a) return;
   const need=!!(a.price && !PURCHASED.has(a.id));
   dl.dataset.mode=need?'buy':'dl';
   if(need){
     dl.href='#';
     dl.innerHTML=LOCK_SVG+'¥'+a.price+' 购买';
   }else{
-    dl.href=a.downloadUrl;
+    dl.href=getDlUrl(a)||'#';
     dl.innerHTML=DL_SVG+'下载 IPA';
   }
 }
@@ -1143,7 +1189,7 @@ async function startOrder(a){
     hint.textContent='付款成功后自动解锁，无需人工确认';
     hint.className='pay-hint';
     pollStart=Date.now();
-    pollTimer=setInterval(()=>checkPaid(a),2500);
+    pollTimer=setInterval(()=>checkPaid(a),3500);
     checkPaid(a);
   }catch(err){
     if(!document.getElementById('qrBox')) return;
@@ -1156,6 +1202,7 @@ async function startOrder(a){
 
 async function checkPaid(a){
   const timer=document.getElementById('payTimer');
+  const hint=document.getElementById('payHint');
   if(!timer){ clearInterval(pollTimer); return; }
   const left=300-Math.floor((Date.now()-pollStart)/1000);
   if(left<=0){
@@ -1170,11 +1217,13 @@ async function checkPaid(a){
     const st=await queryStatus(curOrder.no);
     if(st==='TRADE_SUCCESS'||st==='TRADE_FINISHED'){
       clearInterval(pollTimer);
-      markPaid(a.id);
+      markPaid(a.id,curOrder.no);
       updateDl(a);
       showPaid();
     }
-  }catch(e){}
+  }catch(e){
+    if(hint){ hint.textContent='网络波动，正在自动重试'; hint.className='pay-hint bad'; }
+  }
 }
 
 function closePay(){
@@ -1185,20 +1234,24 @@ function closePay(){
 
 function showPaid(){
   const a=currentApp;
+  const url=getDlUrl(a);
   payEl.innerHTML=''
     +'<div class="pay-card pay-done">'
     +  '<div class="pay-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6l4.4 4.4L19 7.4"/></svg></div>'
     +  '<div class="pay-done-t">支付成功</div>'
     +  '<div class="pay-done-s">已解锁 '+a.name+'，正在开始下载…</div>'
-    +  '<a class="pay-dl" href="'+a.downloadUrl+'" target="_blank" rel="noopener">'+DL_SVG+'立即下载 IPA</a>'
+    +  '<a class="pay-dl" href="'+url+'" target="_blank" rel="noopener">'+DL_SVG+'立即下载 IPA</a>'
     +  '<button class="pay-close2" onclick="closePay()">稍后下载</button>'
     +'</div>';
-  /* 支付成功后自动跳转下载；浏览器若拦截，页面上仍有「立即下载 IPA」按钮 */
-  setTimeout(()=>{
-    if(!a || !a.downloadUrl) return;
-    try{ location.href=a.downloadUrl; }catch(e){}
+  setTimeout(function(){
+    if(!payEl.classList.contains('on')) return;   /* 用户已关面板就不跳 */
+    if(!url) return;
+    try{ location.href=url; }catch(e){}
   },1200);
 }
+
+loadPaid();
+setTimeout(verifyPaid,900);
 
 /* 下载按钮点击分流：未付费走购买面板 */
 document.getElementById('sDl').addEventListener('click',e=>{
