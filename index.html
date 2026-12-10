@@ -819,7 +819,7 @@ html.wxmode .wrap,html.wxmode .blob{visibility:hidden}
   </div>
 
   <footer class="foot">
-    <button class="claim-open" onclick="openClaim()">已购买过？用支付宝交易号提取</button>
+    <button class="claim-open" onclick="openClaim()">已购买过？用支付宝订单号提取</button>
     <button class="diag-open" onclick="openDiag()">二维码出不来？点这里自检</button>
     <p>本站仅整理下载地址，资源版权归原开发者所有。</p>
     <p>请于下载后 24 小时内删除，勿用于商业用途。</p>
@@ -1364,7 +1364,7 @@ function showPaid(){
     +  '<div class="pay-done-s">已解锁 '+a.name+'，正在开始下载…</div>'
     +  '<a class="pay-dl" href="'+url+'" target="_blank" rel="noopener">'+DL_SVG+'立即下载 IPA</a>'
     +  '<button class="pay-close2" onclick="closePay()">稍后下载</button>'
-    +  '<div class="pay-claim">支付宝交易号 <b>'+((markTrade)||(curOrder&&curOrder.no)||'')+'</b>（支付宝账单里可查，换设备凭它提取）</div>'
+    +  '<div class="pay-claim">支付宝订单号 <b>'+((markTrade)||(curOrder&&curOrder.no)||'')+'</b>（支付宝账单里可查，换设备凭它提取）</div>'
     +'</div>';
   setTimeout(function(){
     if(!payEl.classList.contains('on')) return;
@@ -1437,10 +1437,10 @@ function openClaim(){
   payEl.innerHTML=''
     +'<div class="pay-card">'
     +  '<div class="pay-top">'
-    +    '<div class="pay-info"><div class="pay-name">用订单号提取</div><div class="pay-sub">换手机或清了浏览器也能下载</div></div>'
+    +    '<div class="pay-info"><div class="pay-name">用支付宝订单号提取</div><div class="pay-sub">支付宝账单里 2026 开头的数字，换手机也能下载</div></div>'
     +    '<button class="pay-x" aria-label="关闭" onclick="closePay()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6l-12 12"/></svg></button>'
     +  '</div>'
-    +  '<input class="claim-in" id="claimNo" placeholder="支付宝交易号 / 本站订单号" autocapitalize="characters" autocomplete="off">'
+    +  '<input class="claim-in" id="claimNo" placeholder="支付宝订单号" inputmode="numeric" autocomplete="off">'
     +  '<button class="claim-go" onclick="submitClaim()">验证并下载</button>'
     +  '<div class="pay-hint" id="claimHint"></div>'
     +'</div>';
@@ -1451,8 +1451,12 @@ function openClaim(){
 async function submitClaim(){
   const el=document.getElementById('claimNo');
   const hint=document.getElementById('claimHint');
-  const no=(el?el.value:'').trim().toUpperCase().replace(/\s/g,'');
-  if(!no){ if(hint) hint.textContent='请输入订单号'; return; }
+  const no=(el?el.value:'').trim().replace(/[\s-]/g,'');
+  if(!no){ if(hint) hint.textContent='请输入支付宝订单号'; return; }
+  if(!/^\d{16,28}$/.test(no)){
+    if(hint) hint.textContent='请填写支付宝账单里的订单号（2026 开头的数字）';
+    return;
+  }
   if(hint){ hint.textContent='验证中…'; hint.className='pay-hint'; }
   try{
     const j=await api('/api/status?no='+encodeURIComponent(no));
