@@ -1075,7 +1075,7 @@ function render(){
     <div class="row" data-id="${a.id}">
       <div class="icon"><img src="${a.iconImg}" alt="${a.name}"></div>
       <div class="info">
-        <div class="name"><span>${a.name}</span>${a.verified?okSvg:''}</div>
+        <div class="name"><span>${a.name}</span></div>
         <div class="meta">v${a.ver} · ${a.size} · ${a.ios}</div>
       </div>
       <button class="get${a.price?' price':''}" type="button" aria-label="查看 ${a.name} 详情">${a.price?'¥'+a.price:'获取'}</button>
