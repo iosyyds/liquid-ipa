@@ -668,6 +668,17 @@ details .body{
   word-break:break-all;
 }
 .pay-claim b{color:var(--ink);font-weight:600;letter-spacing:.3px}
+.diag-open{
+  display:block;margin:-6px auto 14px;padding:6px 12px;border:none;background:none;
+  color:var(--sub);font-size:12px;font-family:inherit;cursor:pointer;text-decoration:underline;
+  text-underline-offset:3px;
+}
+.diag-out{
+  margin:14px 0 12px;padding:12px;border-radius:12px;background:#f6f7f9;border:1px solid var(--glass-line);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.7;
+  color:#333a45;white-space:pre-wrap;word-break:break-all;max-height:260px;overflow:auto;
+  text-align:left;user-select:text;
+}
 </style>
 </head>
 <body>
@@ -738,6 +749,7 @@ details .body{
 
   <footer class="foot">
     <button class="claim-open" onclick="openClaim()">已购买过？用订单号提取下载</button>
+    <button class="diag-open" onclick="openDiag()">二维码出不来？点这里自检</button>
     <p>本站仅整理下载地址，资源版权归原开发者所有。</p>
     <p>请于下载后 24 小时内删除，勿用于商业用途。</p>
     <p>本站通过 Google AdSense 展示广告，Google 及第三方会使用 Cookie 依据你的访问记录投放广告。详见 <a href="privacy.html" style="color:var(--blue)">隐私政策</a>。</p>
@@ -1265,6 +1277,64 @@ function showPaid(){
     if(!url) return;
     try{ location.href=url; }catch(e){}
   },1200);
+}
+
+/* ================= 网络自检（排查「二维码出不来」） ================= */
+const BUILD='v16';
+async function openDiag(){
+  payEl.innerHTML=''
+    +'<div class="pay-card">'
+    +  '<div class="pay-top">'
+    +    '<div class="pay-info"><div class="pay-name">网络自检</div><div class="pay-sub">复制结果发给客服即可定位</div></div>'
+    +    '<button class="pay-x" aria-label="关闭" onclick="closePay()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6l-12 12"/></svg></button>'
+    +  '</div>'
+    +  '<pre class="diag-out" id="diagOut">检测中…</pre>'
+    +  '<button class="claim-go" onclick="copyDiag(this)">复制结果</button>'
+    +'</div>';
+  payEl.classList.add('on');
+  const out=document.getElementById('diagOut');
+  const lines=[];
+  const add=(k,v)=>lines.push(k+': '+v);
+  const paint=()=>{ if(out) out.textContent=lines.join('\n'); };
+  add('页面版本',BUILD);
+  add('在线状态',navigator.onLine?'在线':'离线');
+  if(navigator.connection&&navigator.connection.effectiveType) add('网络类型',navigator.connection.effectiveType);
+  add('浏览器',(navigator.userAgent||'').slice(0,90));
+  paint();
+  const bases=[API_BASE,API_ALT].filter(Boolean);
+  for(let i=0;i<bases.length;i++){
+    const b=bases[i];
+    const t0=Date.now();
+    let r='';
+    try{
+      const ctrl=new AbortController();
+      const tm=setTimeout(()=>ctrl.abort(),9000);
+      const res=await fetch(b+'/api/catalog?t='+Date.now(),{cache:'no-store',signal:ctrl.signal});
+      clearTimeout(tm);
+      const txt=await res.text();
+      r='HTTP '+res.status+' '+txt.slice(0,70);
+    }catch(e){
+      r=(e&&e.name?e.name+' ':'')+((e&&e.message)||'失败');
+    }
+    add(b.replace('https://','').split('/')[0], r+' · '+(Date.now()-t0)+'ms');
+    paint();
+  }
+  add('结论', '若两项都是超时/失败，说明当前网络到 Cloudflare 不通');
+  paint();
+}
+
+function copyDiag(btn){
+  const out=document.getElementById('diagOut');
+  const txt=out?out.textContent:'';
+  const ta=document.createElement('textarea');
+  ta.value=txt; ta.setAttribute('readonly','');
+  ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
+  document.body.appendChild(ta);
+  ta.focus(); ta.select(); ta.setSelectionRange(0,txt.length);
+  let ok=false;
+  try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+  document.body.removeChild(ta);
+  if(ok&&btn){ const t=btn.textContent; btn.textContent='已复制'; setTimeout(()=>{btn.textContent=t;},1600); }
 }
 
 /* 换设备 / 清了浏览器：用订单号把授权找回来 */
