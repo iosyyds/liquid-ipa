@@ -87,18 +87,22 @@ function parsePass(s) {
 }
 
 async function inspect(no) {
-  if (!/^IPA[A-Z0-9]{10,28}$/.test(no)) return { ok: false, why: '格式不对' };
-  const d = pick(await alipay('alipay.trade.query', { out_trade_no: no }), 'alipay.trade.query');
+  if (!no) return { ok: false, why: '缺少订单号' };
+  let biz;
+  if (/^IPA[A-Z0-9]{8,28}$/.test(no)) biz = { out_trade_no: no };
+  else if (/^\d{16,28}$/.test(no)) biz = { trade_no: no };
+  else return { ok: false, why: '格式不对' };
+  const d = pick(await alipay('alipay.trade.query', biz), 'alipay.trade.query');
   if (d.code !== '10000') return { ok: false, why: d.sub_code || d.code || '查单失败' };
   const st = d.trade_status;
   if (st !== 'TRADE_SUCCESS' && st !== 'TRADE_FINISHED') return { ok: false, why: '未付款' };
-  if (d.out_trade_no !== no) return { ok: false, why: '订单号不符' };
+  if (!d.out_trade_no) return { ok: false, why: '订单号缺失' };
   const pass = parsePass(d.passback_params);
   const app = pass && pass.k ? String(pass.k) : '';
   const item = CATALOG[app];
   if (!item) return { ok: false, why: '商品不符' };
   if (Math.abs(Number(d.total_amount) - item.price) > 0.011) return { ok: false, why: '金额不符' };
-  return { ok: true, app, item };
+  return { ok: true, app, item, outNo: d.out_trade_no, tradeNo: d.trade_no || '' };
 }
 
 function cors(origin) {
@@ -173,7 +177,10 @@ http.createServer(async (req, res) => {
     if (path === '/api/status') {
       const no = (u.searchParams.get('no') || '').toUpperCase();
       const r = await inspect(no);
-      return send(res, 200, { paid: !!r.ok, app: r.app || '', why: r.ok ? '' : (r.why || '') }, origin);
+      return send(res, 200, {
+        paid: !!r.ok, app: r.app || '', why: r.ok ? '' : (r.why || ''),
+        out: r.outNo || '', trade: r.tradeNo || ''
+      }, origin);
     }
 
     if (path === '/api/dl') {

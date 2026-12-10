@@ -89,18 +89,23 @@ function parsePass(s) {
 
 /* 订单是否真的付款了，并且是本目录里的商品、金额对得上 */
 async function inspect(no, env) {
-  if (!/^IPA[A-Z0-9]{10,28}$/.test(no)) return { ok: false, why: '格式不对' };
-  const d = pick(await alipay('alipay.trade.query', { out_trade_no: no }, env), 'alipay.trade.query');
+  if (!no) return { ok: false, why: '缺少订单号' };
+  /* 两种单号都认：本站 IPA 单号，或支付宝交易号（用户可在支付宝账单里直接看到） */
+  let biz;
+  if (/^IPA[A-Z0-9]{8,28}$/.test(no)) biz = { out_trade_no: no };
+  else if (/^\d{16,28}$/.test(no)) biz = { trade_no: no };
+  else return { ok: false, why: '格式不对' };
+  const d = pick(await alipay('alipay.trade.query', biz, env), 'alipay.trade.query');
   if (d.code !== '10000') return { ok: false, why: d.sub_code || d.code || '查单失败' };
   const st = d.trade_status;
   if (st !== 'TRADE_SUCCESS' && st !== 'TRADE_FINISHED') return { ok: false, why: '未付款' };
-  if (d.out_trade_no !== no) return { ok: false, why: '订单号不符' };
+  if (!d.out_trade_no) return { ok: false, why: '订单号缺失' };
   const pass = parsePass(d.passback_params);
   const app = pass && pass.k ? String(pass.k) : '';
   const item = CATALOG[app];
   if (!item) return { ok: false, why: '商品不符' };
   if (Math.abs(Number(d.total_amount) - item.price) > 0.011) return { ok: false, why: '金额不符' };
-  return { ok: true, app, item, payTime: d.send_pay_date || '' };
+  return { ok: true, app, item, outNo: d.out_trade_no, tradeNo: d.trade_no || '', payTime: d.send_pay_date || '' };
 }
 
 /* ---------- CORS ---------- */
@@ -169,7 +174,13 @@ export default {
       if (path === '/api/status') {
         const no = (u.searchParams.get('no') || '').toUpperCase();
         const r = await inspect(no, env);
-        return json({ paid: !!r.ok, app: r.app || '', why: r.ok ? '' : (r.why || '') }, 200, request);
+        return json({
+          paid: !!r.ok,
+          app: r.app || '',
+          why: r.ok ? '' : (r.why || ''),
+          out: r.outNo || '',
+          trade: r.tradeNo || ''
+        }, 200, request);
       }
 
       /* 发码：校验通过才 302 到真实下载地址 */
