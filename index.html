@@ -53,7 +53,11 @@ html{-webkit-text-size-adjust:100%;background:#fff}
 body::before{
   content:"";
   position:fixed;inset:0;z-index:-1;
-  background:#ffffff;
+  background:
+    radial-gradient(760px 540px at 6% -10%, rgba(96,152,255,.17), transparent 63%),
+    radial-gradient(640px 480px at 104% 0%, rgba(150,118,255,.13), transparent 65%),
+    radial-gradient(700px 520px at 50% 112%, rgba(72,206,190,.09), transparent 66%),
+    #ffffff;
 }
 @media (prefers-color-scheme: dark){
   body::before{
@@ -73,7 +77,6 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 /* ===== 液态流动光斑（纯渐变 + transform，走 GPU 合成） ===== */
-@media (prefers-color-scheme: light){ .blob{display:none} }
 .blob{position:fixed;pointer-events:none;z-index:-1;border-radius:50%;will-change:transform}
 .blob.b1{
   width:min(74vw,760px);height:min(74vw,760px);top:-15vh;left:-18vw;
@@ -89,6 +92,12 @@ body{
   width:min(64vw,640px);height:min(64vw,640px);bottom:-16vh;left:16vw;
   background:radial-gradient(circle at 50% 50%,rgba(86,214,198,.42) 0%,rgba(86,214,198,.18) 42%,transparent 70%);
   animation:drift-c 27s ease-in-out infinite alternate;
+}
+@media (prefers-color-scheme: light){
+  .blob{opacity:.9}
+  .blob.b1{background:radial-gradient(circle at 50% 50%,rgba(96,152,255,.26) 0%,rgba(96,152,255,.10) 42%,transparent 70%)}
+  .blob.b2{background:radial-gradient(circle at 50% 50%,rgba(158,120,255,.22) 0%,rgba(158,120,255,.08) 44%,transparent 72%)}
+  .blob.b3{background:radial-gradient(circle at 50% 50%,rgba(72,206,190,.18) 0%,rgba(72,206,190,.06) 44%,transparent 72%)}
 }
 @keyframes drift-a{from{transform:translate3d(0,0,0)}to{transform:translate3d(8vw,10vh,0)}}
 @keyframes drift-b{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-7vw,12vh,0) scale(1.12)}}
@@ -159,10 +168,16 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   font-size:10.5px;font-weight:600;letter-spacing:1.7px;
   color:var(--sub);text-transform:uppercase;margin-bottom:10px;
 }
-.eyebrow::before{content:"";width:14px;height:1px;background:currentColor;opacity:.38}
+.eyebrow::before{content:"";width:16px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--blue),rgba(122,86,255,.35))}
 .head h1{
   font-size:clamp(27px,7.5vw,33px);line-height:1.14;
   font-weight:650;letter-spacing:-.9px;
+  background:linear-gradient(172deg,#111318 4%,#3d4453 96%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+}
+@media (prefers-color-scheme: dark){
+  .head h1{background:linear-gradient(172deg,#ffffff 4%,#ccd5e3 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
 }
 .head p{font-size:13.5px;color:var(--sub);margin-top:9px;letter-spacing:.1px}
 .head-meta{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:11.5px;color:var(--sub);letter-spacing:.1px}
@@ -170,7 +185,12 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .head-badge{
   width:46px;height:46px;flex:none;border-radius:14px;margin-top:20px;
   display:flex;align-items:center;justify-content:center;
-  background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);
+  background:linear-gradient(158deg,rgba(255,255,255,.98),rgba(238,244,255,.92));
+  border:1px solid rgba(10,124,255,.16);
+  box-shadow:0 12px 26px -18px rgba(10,124,255,.6),0 1px 2px rgba(20,36,74,.05),inset 0 1px 0 #fff;
+}
+@media (prefers-color-scheme: dark){
+  .head-badge{background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow)}
 }
 .head-badge svg{width:26px;height:26px}
 
