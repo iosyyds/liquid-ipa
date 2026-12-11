@@ -715,6 +715,23 @@ details .body{
   word-break:break-all;
 }
 .pay-claim b{color:var(--ink);font-weight:600;letter-spacing:.3px}
+.pay-cfg{
+  display:flex;align-items:center;gap:9px;margin:16px 0 0;padding:10px 12px;
+  border-radius:13px;text-align:left;
+  background:linear-gradient(180deg,rgba(26,156,70,.10),rgba(26,156,70,.035));
+  border:1px solid rgba(26,156,70,.22);
+}
+.pay-cfg .k{
+  flex:none;font-size:11px;font-weight:650;line-height:1;color:#18913f;
+  background:rgba(26,156,70,.14);padding:5px 7px;border-radius:6px;
+}
+.pay-cfg .v{flex:1;min-width:0;font-size:12.6px;color:var(--text);line-height:1.4}
+.pay-cfg .v b{font-weight:650;color:#18913f}
+.pay-cfg button{
+  flex:none;border:0;background:none;padding:4px 2px;font-family:inherit;
+  font-size:12px;font-weight:600;color:#18913f;cursor:pointer;
+}
+.pay-cfg button.done{color:var(--sub)}
 .diag-open{
   display:block;margin:-6px auto 14px;padding:6px 12px;border:none;background:none;
   color:var(--sub);font-size:12px;font-family:inherit;cursor:pointer;text-decoration:underline;
@@ -998,7 +1015,7 @@ const APPS=[
   },
   {
     id:5,
-    name:'抖音液态玻璃最新版本',
+    name:'抖音（液态玻璃含配置文件）',
     iconImg:'assets/douyin-glass-icon.png',
     ver:'41.4.0',
     build:'414023',
@@ -1349,6 +1366,23 @@ function closePay(){
   setTimeout(()=>{ payEl.innerHTML=''; },220);
 }
 
+function copyCfg(btn){
+  var txt='nbioss';
+  function fb(m){ btn.textContent=m; btn.classList.add('done'); setTimeout(function(){ btn.textContent='复制'; btn.classList.remove('done'); },1600); }
+  function fallback(){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=txt; ta.setAttribute('readonly','');
+      ta.style.cssText='position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,txt.length);
+      var ok=document.execCommand('copy'); document.body.removeChild(ta);
+      fb(ok?'已复制':'长按复制');
+    }catch(e){ fb('长按复制'); }
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){ fb('已复制'); }).catch(fallback);
+  }else{ fallback(); }
+}
 function showPaid(){
   const a=currentApp;
   const url=dlLink(a);
@@ -1361,6 +1395,7 @@ function showPaid(){
     +  '<div class="pay-done-s">已解锁 '+a.name+'，正在开始下载…</div>'
     +  '<a class="pay-dl" href="'+url+'" target="_blank" rel="noopener">'+DL_SVG+'立即下载 IPA</a>'
     +  '<button class="pay-close2" onclick="closePay()">稍后下载</button>'
+    +  '<div class="pay-cfg"><span class="k">配置文件</span><span class="v">联系微信 <b>nbioss</b> 领取</span><button type="button" onclick="copyCfg(this)">复制</button></div>'
     +  '<div class="pay-claim">支付宝订单号 <b>'+((markTrade)||(curOrder&&curOrder.no)||'')+'</b>（支付宝账单里可查，换设备凭它提取）</div>'
     +'</div>';
   setTimeout(function(){
