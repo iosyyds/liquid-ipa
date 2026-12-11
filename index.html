@@ -1626,7 +1626,9 @@ function staggerRows(){
   listEl.querySelectorAll('.row').forEach((r,i)=>{ r.style.animationDelay=(70+i*50)+'ms'; });
 }
 </script>
-<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
-<script>LA.init({id:"LPRYKoPUSmvB9Kem",ck:"LPRYKoPUSmvB9Kem"})</script>
+<script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js" async></script>
+<script>
+(function(){var n=0;(function go(){ if(window.LA&&window.LA.init){try{LA.init({id:"LPRYKoPUSmvB9Kem",ck:"LPRYKoPUSmvB9Kem"})}catch(e){} return;} if(n++<40) setTimeout(go,250); })();})();
+</script>
 </body>
 </html>
