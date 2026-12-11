@@ -22,7 +22,22 @@ p{font-size:14px;color:var(--sub);margin-bottom:10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin-bottom:14px}
 .card h2{margin-top:0}
 li{font-size:14px;color:var(--sub);margin:0 0 6px 18px}
-.back{display:inline-block;margin-top:28px;font-size:14px}
+.back{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:30px;padding:11px 20px 11px 16px;
+  border-radius:999px;font-size:14px;font-weight:600;letter-spacing:-.1px;
+  color:var(--text);background:var(--card);
+  border:1px solid var(--line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 2px rgba(0,0,0,.05),0 10px 24px -14px rgba(0,0,0,.35);
+  transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s;
+  -webkit-tap-highlight-color:transparent;
+}
+.back:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 4px rgba(0,0,0,.06),0 14px 28px -14px rgba(0,0,0,.4)}
+.back:active{transform:scale(.97)}
+.back svg{width:15px;height:15px;flex:none;color:var(--blue)}
+@media (prefers-color-scheme:dark){
+  .back{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.4),0 10px 24px -14px rgba(0,0,0,.9)}
+}
 </style>
 </head>
 <body>
@@ -62,7 +77,7 @@ li{font-size:14px;color:var(--sub);margin:0 0 6px 18px}
     <p>本政策如有调整，将直接更新本页面并修改顶部日期，不另行通知。</p>
   </div>
 
-  <a class="back" href="./">← 返回首页</a>
+  <a class="back" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.6 5.6 8.2 12l6.4 6.4"/><path d="M8.6 12H20"/></svg><span>返回首页</span></a>
 </div>
 </body>
 </html>
