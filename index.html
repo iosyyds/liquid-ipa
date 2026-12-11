@@ -161,7 +161,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 }
 
 /* ===== 页头 ===== */
-.head{display:flex;align-items:flex-start;gap:14px;padding:6px 4px 22px}
+.head{display:flex;align-items:flex-start;gap:14px;padding:6px 4px 24px}
 .head-main{flex:1;min-width:0}
 .eyebrow{
   display:flex;align-items:center;gap:8px;
@@ -228,7 +228,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 /* ===== 公告条 ===== */
 .notice{
   display:flex;align-items:center;gap:8px;
-  margin:-6px 0 16px;padding:10px 12px;
+  margin:0 0 16px;padding:10px 12px;
   border-radius:14px;
   background:linear-gradient(180deg,rgba(10,124,255,.055),rgba(10,124,255,.018));
   border:1px solid rgba(10,124,255,.13);
@@ -844,11 +844,6 @@ html.wxmode .wrap,html.wxmode .blob{visibility:hidden}
       </svg>
     </div>
   </header>
-
-  <div class="search">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-    <input type="text" id="q" placeholder="搜索应用">
-  </div>
 
   <div class="notice">
     <span class="n-tag">公告</span>
@@ -1627,10 +1622,12 @@ function closeSheet(){
 maskEl.addEventListener('click',e=>{ if(e.target===maskEl) closeSheet(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
 
-qEl.addEventListener('input',()=>{
-  keyword=qEl.value.trim().toLowerCase();
-  render();
-});
+if(qEl){
+  qEl.addEventListener('input',()=>{
+    keyword=qEl.value.trim().toLowerCase();
+    render();
+  });
+}
 
 /* 公告：点击复制微信号（同步兜底，避免 iOS 手势上下文失效） */
 (function(){
