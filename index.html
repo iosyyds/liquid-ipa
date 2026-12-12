@@ -670,7 +670,7 @@ details .body{
 .sheet-head .name{font-size:19px;font-weight:700;letter-spacing:-.3px}
 .shots{
   display:flex;gap:12px;overflow-x:auto;
-  margin:0 -18px 20px;padding:2px 18px 10px;
+  margin:0 -18px 4px;padding:2px 18px 10px;
   scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
 }
 .shots::-webkit-scrollbar{display:none}
@@ -716,6 +716,7 @@ details .body{
   display:flex;align-items:center;gap:7px;
   font-size:14px;font-weight:700;margin:2px 0 10px;
 }
+#sShotsWrap{margin-bottom:12px}
 .up-h svg{width:16px;height:16px;color:var(--blue)}
 .up-list{list-style:none;margin:0 0 12px}
 .up-list li{
@@ -924,7 +925,10 @@ html.wxmode .wrap,html.wxmode .blob{visibility:hidden}
       <div class="cell"><div class="k">适用设备</div><div class="v" id="sDevice">iPhone / iPad</div></div>
       <div class="cell wide"><div class="k">包名</div><div class="v" id="sBundle"></div></div>
     </div>
-    <div class="shots" id="sShots"></div>
+    <div class="shots-wrap" id="sShotsWrap">
+      <div class="up-h" id="sShotsHead"></div>
+      <div class="shots" id="sShots"></div>
+    </div>
     <div id="sUpd"></div>
     <a class="dl" id="sDl" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
@@ -1596,8 +1600,15 @@ document.getElementById('sDl').addEventListener('click',e=>{
 
 function renderShots(a){
   const el=document.getElementById('sShots');
-  if(!el) return;
-  if(!a.shots||!a.shots.length){ el.style.display='none'; el.innerHTML=''; return; }
+  const wrap=document.getElementById('sShotsWrap');
+  const head=document.getElementById('sShotsHead');
+  if(!el||!wrap) return;
+  if(!a.shots||!a.shots.length){
+    wrap.style.display='none'; el.innerHTML='';
+    return;
+  }
+  wrap.style.display='block';
+  if(head) head.innerHTML=ICON.spark+'<span>效果预览</span>';
   el.style.display='flex';
   el.innerHTML=a.shots.map((u,i)=>'<img src="'+u+'" alt="'+a.name+' 预览 '+(i+1)+'" data-shot="'+i+'" loading="lazy">').join('');
   el.scrollLeft=0;
