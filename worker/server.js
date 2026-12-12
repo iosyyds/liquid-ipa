@@ -24,10 +24,10 @@ const ALLOW_ORIGINS = [
 
 /* 商品目录：价格与真实下载地址只存在服务端 */
 const CATALOG = {
-  '5': {
-    name: '抖音液态玻璃最新版本',
+  '7': {
+    name: '抖音（液体玻璃）',
     price: 1,
-    url: 'https://pan.puaaa.cn/d/%E4%B8%8D%E6%9B%B4/%E6%8A%96%E9%9F%B3-41.4.0%E6%8F%92%E4%BB%B6%E7%89%88.ipa'
+    url: 'https://pan.puaaa.cn/d/%E4%B8%8D%E6%9B%B4/%E6%8A%96%E9%9F%B3%E7%8E%BB%E7%92%83%E6%B6%B2%E6%80%81.ipa'
   }
 };
 
