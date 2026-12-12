@@ -674,7 +674,7 @@ details .body{
 }
 .shots::-webkit-scrollbar{display:none}
 .shots img{
-  flex:none;width:127px;border-radius:15px;scroll-snap-align:start;
+  flex:none;width:150px;border-radius:16px;scroll-snap-align:start;
   box-shadow:0 0 0 1px rgba(23,24,28,.07),0 14px 26px -18px rgba(12,22,44,.7);
   background:#0d0f13;cursor:zoom-in;
   transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s;
@@ -1612,8 +1612,8 @@ function renderShots(a){
   if(dots){
     dots.innerHTML=a.shots.map((u,i)=>'<i'+(i===0?' class="on"':'')+'></i>').join('');
     el.onscroll=function(){
-      const w=136; // 单张宽 + 间距
-      const k=Math.min(a.shots.length-1,Math.round(el.scrollLeft/w));
+      const max=el.scrollWidth-el.clientWidth;
+      const k=max>0?Math.round(el.scrollLeft/max*(a.shots.length-1)):0;
       [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===k));
     };
   }
