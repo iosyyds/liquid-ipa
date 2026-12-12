@@ -668,6 +668,29 @@ details .body{
 }
 .sheet-head .icon img{width:100%;height:100%;object-fit:cover}
 .sheet-head .name{font-size:19px;font-weight:700;letter-spacing:-.3px}
+.shots{display:flex;gap:9px;overflow-x:auto;margin:0 0 18px;padding:2px 2px 6px;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shots img{
+  flex:none;width:112px;border-radius:13px;scroll-snap-align:start;
+  border:1px solid rgba(23,24,28,.09);
+  box-shadow:0 8px 20px -14px rgba(20,36,74,.55);
+  background:#fff;cursor:zoom-in;
+}
+.shot-view{
+  position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;
+  padding:22px;background:rgba(8,10,14,.82);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+}
+.shot-view.on{display:flex;animation:shotin .22s ease}
+@keyframes shotin{from{opacity:0}to{opacity:1}}
+.shot-view img{
+  max-width:100%;max-height:88vh;border-radius:18px;
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.8);
+}
+@media (prefers-color-scheme: dark){
+  .shots img{border-color:rgba(255,255,255,.12)}
+}
 .sheet-head .meta{font-size:13px;color:var(--sub);margin-top:4px}
 
 .grid{
@@ -897,6 +920,7 @@ html.wxmode .wrap,html.wxmode .blob{visibility:hidden}
       <div class="cell"><div class="k">适用设备</div><div class="v" id="sDevice">iPhone / iPad</div></div>
       <div class="cell wide"><div class="k">包名</div><div class="v" id="sBundle"></div></div>
     </div>
+    <div class="shots" id="sShots"></div>
     <div id="sUpd"></div>
     <a class="dl" id="sDl" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
@@ -904,6 +928,8 @@ html.wxmode .wrap,html.wxmode .blob{visibility:hidden}
     </a>
   </div>
 </div>
+
+<div class="shot-view" id="shotView"><img id="shotViewImg" alt=""></div>
 
 <div class="pay" id="pay"></div>
 
@@ -913,41 +939,34 @@ const DL_BASE='https://pan.puaaa.cn/d/iOS%E8%B5%84%E6%BA%90(%E4%B8%8D%E5%AE%9A%E
 
 const APPS=[
   {
-    id:1,
-    name:'抖音',
-    iconImg:'assets/douyin-icon.png',
-    ver:'41.4.0',
-    build:'414023',
+    id:7,
+    name:'抖音（液体玻璃）',
+    iconImg:'assets/douyin-glass-icon.png',
+    ver:'41.5.0',
+    build:'415019',
     bundle:'com.ss.iphone.ugc.Aweme',
-    size:'676 MB',
-    date:'2026-12-04',
+    size:'706 MB',
+    date:'2026-12-12',
     ios:'iOS 15.0+',
     device:'iPhone / iPad',
-    verified:true,
-    keywords:'插件 DYkiller DY778 DYYY 录屏 防撤回 续火花 广告 语音 液态玻璃 更新',
+    verified:false,
+    keywords:'抖音 液体玻璃 液态玻璃 玻璃 透明 毛玻璃 美化 新版 41.5',
+    shots:[
+      'assets/dy-glass-1.jpg',
+      'assets/dy-glass-2.jpg',
+      'assets/dy-glass-3.jpg'
+    ],
     updates:{
       highlights:[
-        '更新修复自动连播失效（DY778 / DY 支持）',
-        '直播间虚拟送礼物，双指长按打开插件'
+        '抖音 41.5.0 液体玻璃版，全局换成玻璃质感界面',
+        '播放页、消息页、个人主页与底部导航全部玻璃化'
       ],
       notices:[
-        '全屏功能请使用 DYkiller 插件，其他插件有 bug',
-        'IPA 包注入多个插件，如果不需要请在安装时移除，或使用「三指长按禁用」'
-      ],
-      plugins:[
-        'DY 0.0.6 三指双击',
-        'DYKiller 0.7.4 液态玻璃',
-        'DYYY 2.3.0、录屏轨迹、120hz',
-        'DY778 1.1-4',
-        'xuu 抖音助手蓝字 2.3-3',
-        '请别暂停音乐 支持看抖音同时播放音乐',
-        'Yuki 防撤回 0.1-2',
-        '自动消息续火花 1.2-7',
-        'Netskao 跳小程序广告插件',
-        '评论语音替换 1.4'
+        '与官方抖音同一 Bundle ID，安装前请先卸载已装版本，否则会覆盖失败',
+        '网盘直链体积较大，建议在 Wi-Fi 下用 Safari 下载'
       ]
     },
-    downloadUrl:DL_BASE+'%E6%8A%96%E9%9F%B3_41.4.0.ipa'
+    downloadUrl:'https://pan.puaaa.cn/d/%E4%B8%8D%E6%9B%B4/%E6%8A%96%E9%9F%B3%E7%8E%BB%E7%92%83%E6%B6%B2%E6%80%81.ipa'
   },
   {
     id:2,
@@ -1052,32 +1071,6 @@ const APPS=[
     downloadUrl:DL_BASE+'%E7%8E%BB%E7%92%83%E5%8A%A9%E6%89%8B_1.5.2_iosdh.cn.ipa'
   },
   {
-    id:5,
-    name:'抖音（液态玻璃含配置文件）',
-    iconImg:'assets/douyin-glass-icon.png',
-    ver:'41.4.0',
-    build:'414023',
-    bundle:'com.ss.iphone.ugc.Aweme',
-    size:'655 MB',
-    date:'2026-12-09',
-    ios:'iOS 15.0+',
-    device:'iPhone / iPad',
-    price:1,
-    verified:false,
-    keywords:'抖音 液态玻璃 插件版 玻璃 特效 增强',
-    updates:{
-      highlights:[
-        '抖音 41.4.0 插件版，已内置液态玻璃相关插件与增强',
-        '包内显示名仍为「抖音」，Bundle ID 与官方版一致'
-      ],
-      notices:[
-        '需要 iOS 15.0 及以上，iPhone / iPad 通用',
-        '与官方版 Bundle ID 相同，安装前请先卸载已装的抖音，否则会覆盖失败'
-      ]
-    },
-    /* 真实下载地址只在服务端 Worker 里，页面不出现 */
-  },
-  {
     id:6,
     name:'小红书玻璃液态',
     iconImg:'assets/xhs-glass-icon.png',
@@ -1101,7 +1094,8 @@ const APPS=[
       ]
     },
     downloadUrl:'https://pan.puaaa.cn/d/%E4%B8%8D%E6%9B%B4/%E5%B0%8F%E7%BA%A2%E4%B9%A6%E6%B6%B2%E6%80%81RedGlassSwitch_1.1.4.ipa'
-  }
+  },
+
 ];
 
 const listEl=document.getElementById('list');
@@ -1595,6 +1589,25 @@ document.getElementById('sDl').addEventListener('click',e=>{
   showWxTip();
 });
 
+function renderShots(a){
+  const el=document.getElementById('sShots');
+  if(!el) return;
+  if(!a.shots||!a.shots.length){ el.style.display='none'; el.innerHTML=''; return; }
+  el.style.display='flex';
+  el.innerHTML=a.shots.map((u,i)=>'<img src="'+u+'" alt="'+a.name+' 预览 '+(i+1)+'" data-shot="'+i+'" loading="lazy">').join('');
+  el.scrollLeft=0;
+}
+function openShot(src){
+  const v=document.getElementById('shotView');
+  const im=document.getElementById('shotViewImg');
+  if(!v||!im) return;
+  im.src=src;
+  v.classList.add('on');
+}
+function closeShot(){
+  const v=document.getElementById('shotView');
+  if(v) v.classList.remove('on');
+}
 function openSheet(id){
   const a=APPS.find(x=>x.id===id);
   if(!a) return;
@@ -1607,6 +1620,7 @@ function openSheet(id){
   document.getElementById('sIos').textContent=a.ios;
   document.getElementById('sBundle').textContent=a.bundle;
   document.getElementById('sDevice').textContent=a.device||'iPhone / iPad';
+  renderShots(a);
   renderUpdates(a);
   currentApp=a;
   updateDl(a);
@@ -1620,6 +1634,11 @@ function closeSheet(){
 }
 
 maskEl.addEventListener('click',e=>{ if(e.target===maskEl) closeSheet(); });
+document.getElementById('sShots').addEventListener('click',e=>{
+  const img=e.target.closest('img[data-shot]');
+  if(img) openShot(img.getAttribute('src'));
+});
+document.getElementById('shotView').addEventListener('click',closeShot);
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
 
 if(qEl){
