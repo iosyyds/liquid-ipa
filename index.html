@@ -668,15 +668,24 @@ details .body{
 }
 .sheet-head .icon img{width:100%;height:100%;object-fit:cover}
 .sheet-head .name{font-size:19px;font-weight:700;letter-spacing:-.3px}
-.shots{display:flex;gap:9px;overflow-x:auto;margin:0 0 18px;padding:2px 2px 6px;
-  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.shots{
+  display:flex;gap:11px;overflow-x:auto;margin:0 -2px 8px;padding:3px 2px 8px;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
 .shots::-webkit-scrollbar{display:none}
 .shots img{
-  flex:none;width:112px;border-radius:13px;scroll-snap-align:start;
-  border:1px solid rgba(23,24,28,.09);
-  box-shadow:0 8px 20px -14px rgba(20,36,74,.55);
-  background:#fff;cursor:zoom-in;
+  flex:none;width:127px;border-radius:15px;scroll-snap-align:start;
+  box-shadow:0 0 0 1px rgba(23,24,28,.07),0 14px 26px -18px rgba(12,22,44,.7);
+  background:#0d0f13;cursor:zoom-in;
+  transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s;
 }
+.shots img:active{transform:scale(.975)}
+.shots-dots{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 18px}
+.shots-dots i{
+  width:5px;height:5px;border-radius:50%;background:rgba(23,24,28,.16);
+  transition:width .22s,background .22s;
+}
+.shots-dots i.on{width:16px;border-radius:3px;background:rgba(23,24,28,.42)}
 .shot-view{
   position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;
   padding:22px;background:rgba(8,10,14,.82);
@@ -689,7 +698,9 @@ details .body{
   box-shadow:0 30px 70px -30px rgba(0,0,0,.8);
 }
 @media (prefers-color-scheme: dark){
-  .shots img{border-color:rgba(255,255,255,.12)}
+  .shots img{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 14px 26px -18px rgba(0,0,0,.9)}
+  .shots-dots i{background:rgba(255,255,255,.18)}
+  .shots-dots i.on{background:rgba(255,255,255,.55)}
 }
 .sheet-head .meta{font-size:13px;color:var(--sub);margin-top:4px}
 
@@ -921,6 +932,7 @@ html.wxmode .wrap,html.wxmode .blob{visibility:hidden}
       <div class="cell wide"><div class="k">包名</div><div class="v" id="sBundle"></div></div>
     </div>
     <div class="shots" id="sShots"></div>
+    <div class="shots-dots" id="sDots"></div>
     <div id="sUpd"></div>
     <a class="dl" id="sDl" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
@@ -1596,6 +1608,15 @@ function renderShots(a){
   el.style.display='flex';
   el.innerHTML=a.shots.map((u,i)=>'<img src="'+u+'" alt="'+a.name+' 预览 '+(i+1)+'" data-shot="'+i+'" loading="lazy">').join('');
   el.scrollLeft=0;
+  const dots=document.getElementById('sDots');
+  if(dots){
+    dots.innerHTML=a.shots.map((u,i)=>'<i'+(i===0?' class="on"':'')+'></i>').join('');
+    el.onscroll=function(){
+      const w=136; // 单张宽 + 间距
+      const k=Math.min(a.shots.length-1,Math.round(el.scrollLeft/w));
+      [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===k));
+    };
+  }
 }
 function openShot(src){
   const v=document.getElementById('shotView');
