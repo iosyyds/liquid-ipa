@@ -1368,8 +1368,16 @@ async function startOrder(a){
     checkPaid(a);
   }catch(err){
     if(!document.getElementById('qrBox')) return;
+    const msg=(err&&err.message)||'';
+    const pending=/商品不存在|404/.test(msg);
+    if(pending){
+      box.innerHTML='<span style="color:#6b6f78;font-size:13px;text-align:center;padding:0 14px;line-height:1.6">支付通道正在更新<br>请稍后重试，或加微信 nbioss</span>';
+      hint.textContent='';
+      if(timer) timer.textContent='';
+      return;
+    }
     box.innerHTML='<span style="color:#e0362f;font-size:13px;text-align:center;padding:0 12px;line-height:1.5">二维码生成失败</span>';
-    hint.textContent=(err&&err.message)||'请稍后重试';
+    hint.textContent=msg||'请稍后重试';
     hint.className='pay-hint bad';
     if(timer) timer.textContent='';
   }
