@@ -829,6 +829,11 @@ html.wxmode,html.wxmode body{overflow:hidden!important;height:100%}
 html.wxmode .wx{display:flex!important}
 html.wxmode .wrap,html.wxmode .blob{visibility:hidden}
 /* AdSense 自动广告会往文字里插入链接节点，隐藏掉以免撑坏列表布局 */
+.qr-wait{color:#9aa0aa;font-size:13px;line-height:1.6;text-align:center;padding:0 16px}
+.qr-wait::after{content:'';display:inline-block;width:11px;height:11px;margin-left:7px;
+  border:1.6px solid rgba(154,160,170,.35);border-top-color:#9aa0aa;border-radius:50%;
+  vertical-align:-1px;animation:qrspin .8s linear infinite}
+@keyframes qrspin{to{transform:rotate(360deg)}}
 .qr-fail{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:0 14px}
 .qr-fail span{font-size:13px;color:#e0362f}
 .qr-fail button{
@@ -1236,9 +1241,9 @@ let PAID=[];
 
 async function apiOnce(base,path,opt){
   const init=Object.assign({method:'GET'},opt||{});
-  if(init.body) init.headers={'Content-Type':'application/json'};
+  /* 不设 Content-Type：走 CORS 简单请求，省掉一次 OPTIONS 预检往返（国内链路每次往返都可能重传） */
   const ctrl=typeof AbortController!=='undefined'?new AbortController():null;
-  const timer=ctrl?setTimeout(()=>ctrl.abort(),7000):null;
+  const timer=ctrl?setTimeout(()=>ctrl.abort(),25000):null;
   if(ctrl) init.signal=ctrl.signal;
   let res;
   try{
@@ -1370,9 +1375,9 @@ function openPay(a){
     +    '<button class="pay-x" aria-label="关闭" onclick="closePay()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6l-12 12"/></svg></button>'
     +  '</div>'
     +  '<div class="pay-amt"><i>¥</i>'+a.price+'</div>'
-    +  '<div class="pay-qrbox" id="qrBox"><span style="color:#9aa0aa;font-size:13px">下单中…</span></div>'
+    +  '<div class="pay-qrbox" id="qrBox"><span class="qr-wait">下单中…</span></div>'
     +  '<div class="pay-tip">打开支付宝「扫一扫」完成付款</div>'
-    +  '<div class="pay-hint" id="payHint">正在生成支付二维码</div>'
+    +  '<div class="pay-hint" id="payHint">正在生成支付二维码，约需 5–20 秒</div>'
     +  '<div class="pay-timer" id="payTimer"></div>'
     +'</div>';
   payEl.classList.add('on');
