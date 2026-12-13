@@ -11,7 +11,7 @@
 (function(){
   try{
     var last=localStorage.getItem('ipa_build')||'';
-    var cur='20261214-0108';
+    var cur='20261214-0112';
     if(last && last!==cur){
       var n=+(sessionStorage.getItem('ipa_ver_hops')||0);
       if(n<2){
@@ -1091,7 +1091,7 @@ const APPS=[
   {
     id:6,
     name:'小红书（液态玻璃）',
-    iconImg:'assets/xhs-glass-icon.png',
+    iconImg:'assets/xhs-icon.png',
     ver:'9.59',
     build:'9590838',
     bundle:'com.xingin.discover',
@@ -1748,7 +1748,7 @@ function staggerRows(){
 <script>
 /* 缓存治理：1) 页面自己走网络(Service Worker) 2) 版本不一样就自动带参重进，用户不用清缓存 */
 (function(){
-  var BUILD='20261214-0108';
+  var BUILD='20261214-0112';
 
   /* Service Worker 让 HTML 永远取最新的，绕开 GitHub Pages 的 10 分钟缓存 */
   if('serviceWorker' in navigator){
