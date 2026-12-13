@@ -307,7 +307,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   .tag-new{color:#ffb85c;background:linear-gradient(180deg,rgba(255,159,10,.22),rgba(255,149,0,.12));border-color:rgba(255,160,20,.32)}
 }
 .badge-line{display:flex;align-items:center;margin:5px 0 2px}
-.badge-line .tag-new{margin-left:0}
+.badge-line .tag-new{margin-left:0;font-size:9.4px;padding:2px 6px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#sName .tag-new{white-space:normal;text-align:left}
 .row .meta{
   font-size:12.6px;color:var(--sub);margin-top:3px;letter-spacing:-.05px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
@@ -991,7 +992,8 @@ const APPS=[
     device:'iPhone / iPad',
     price:1,
     verified:false,
-    badge:'不定时更新',
+    badge:'不定时更新 · 买过可用单号',
+    badgeLong:'不定时更新 · 购买过可在下方用订单号下载',
     keywords:'抖音 液态玻璃 主题化 玻璃 透明 毛玻璃 美化 新版 41.5',
     shots:[
       'assets/dy-glass-1.jpg',
@@ -1683,7 +1685,7 @@ function openSheet(id){
   if(!a) return;
   document.getElementById('sIcon').src=a.iconImg;
   document.getElementById('sIcon').alt=a.name;
-  document.getElementById('sName').innerHTML=a.name+(a.badge?'<span class="tag-new">'+a.badge+'</span>':'');
+  document.getElementById('sName').innerHTML=a.name+(a.badge?'<span class="tag-new">'+(a.badgeLong||a.badge)+'</span>':'');
   document.getElementById('sMeta').textContent='v'+a.ver+' · '+a.build;
   document.getElementById('sSize').textContent=a.size;
   document.getElementById('sDate').textContent=a.date;
