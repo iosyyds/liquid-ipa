@@ -1146,7 +1146,7 @@ function render(){
       <div class="info">
         <div class="name"><span>${a.name}</span></div>
         ${a.badge?`<div class="badge-line"><span class="tag-new">${a.badge}</span></div>`:''}
-      <div class="meta">v${a.ver} · ${a.size} · ${a.ios}</div>
+      <div class="meta">v${a.ver} · ${a.size} · ${(a.ios||'').replace('.0+','+')}</div>
       </div>
       <button class="get${a.price?' price':''}" type="button" aria-label="查看 ${a.name} 详情">${a.price?'¥'+a.price:'获取'}</button>
     </div>
