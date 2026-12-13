@@ -957,11 +957,7 @@ const APPS=[
     badge:'不定时更新 · 购买过在下方用订单号下载',
     badgeLong:'不定时更新 · 购买过可在下方用订单号下载',
     keywords:'抖音 液态玻璃 主题化 玻璃 透明 毛玻璃 美化 新版 41.5',
-    shots:[
-      'assets/dy-glass-1.jpg',
-      'assets/dy-glass-2.jpg',
-      'assets/dy-glass-3.jpg'
-    ],
+
     updates:{
       highlights:[
         '抖音 41.5.0 主题化版，全局换液态玻璃界面并支持主题化',
@@ -1711,7 +1707,7 @@ function staggerRows(){
 <script>
 /* 手机 / 微信经常抓着旧页面不放：发现线上版本比自己新，就带 ?v= 重新进一次 */
 (function(){
-  var BUILD='20261213-1922';
+  var BUILD='20261213-1924';
   try{ if(sessionStorage.getItem('ipa_ver_skip')===BUILD) return; }catch(e){}
   fetch('/version.json?t='+Date.now(),{cache:'no-store'})
     .then(function(r){ return r.json(); })
