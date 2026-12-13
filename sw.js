@@ -2,8 +2,8 @@
    静态资源（图标、脚本）仍交给浏览器正常缓存，不影响速度。 */
 const HTML_CACHE = 'ipa-html-v1';
 
-self.addEventListener('install', e => self.skipWaiting());
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+self.addEventListener('install', e => { e.waitUntil(self.skipWaiting()); });
+self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
 
 self.addEventListener('fetch', e => {
   const req = e.request;
