@@ -11,7 +11,7 @@
 (function(){
   try{
     var last=localStorage.getItem('ipa_build')||'';
-    var cur='20261214-0112';
+    var cur='20261214-0125';
     if(last && last!==cur){
       var n=+(sessionStorage.getItem('ipa_ver_hops')||0);
       if(n<2){
@@ -1138,6 +1138,82 @@ const APPS=[
     },
     downloadUrl:'https://pan.puaaa.cn/d/%E4%B8%8D%E6%9B%B4/%E6%87%82%E8%BD%A6%E5%B8%9D_8.8.9_%E7%BA%AF%E5%87%80%E5%8E%BB%E5%B9%BF%E5%91%8A.ipa'
   },
+  {
+    id:9,
+    name:'红果短剧',
+    iconImg:'assets/hg-icon.png',
+    ver:'7.4.9',
+    build:'7.4.9.32',
+    bundle:'com.phoenix.video',
+    size:'341 MB',
+    date:'2026-12-14',
+    ios:'iOS 10.0+',
+    device:'iPhone / iPad',
+    keywords:'红果短剧 短剧 免费 去广告 净化 VIP 解锁 追剧',
+    updates:{
+      highlights:[
+        '净化广告：开屏广告与剧集内广告已移除',
+        '解锁 VIP：会员剧集可直接观看',
+        '插件在「设置」里开启，开启后功能生效'
+      ],
+      notices:[
+        '包名与官方一致时安装会覆盖官方版，登录与数据一般保留，升级前建议先备份',
+        '装好后建议关掉 App Store 自动更新，否则可能被官方版覆盖'
+      ]
+    },
+    downloadUrl:'https://pan.puaaa.cn/d/%E4%B8%8D%E6%9B%B4/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7_7.4.9_.ipa'
+  },
+  {
+    id:10,
+    name:'快手',
+    iconImg:'assets/ks-icon.png',
+    ver:'14.11.20',
+    build:'10129',
+    bundle:'com.jiangjia.gif',
+    size:'294 MB',
+    date:'2026-12-14',
+    ios:'iOS 10.0+',
+    device:'iPhone / iPad',
+    keywords:'快手 多功能 插件 无水印 保存视频 复制文案 提取音乐',
+    updates:{
+      highlights:[
+        '双击视频即可保存无水印视频',
+        '复制文案、提取音乐等常用功能',
+        '长按空白区域打开菜单，开启插件功能'
+      ],
+      notices:[
+        '包名与官方不同（com.jiangjia.gif），可与官方快手共存，不用卸载原版',
+        '插件功能需先在长按菜单里开启，开启后重开页面生效',
+        '网盘直链体积较大，建议在 Wi-Fi 下用 Safari 下载'
+      ]
+    },
+    downloadUrl:'https://pan.puaaa.cn/d/%E4%B8%8D%E6%9B%B4/%E5%BF%AB%E6%89%8B_14.11.20_%E5%A4%9A%E5%8A%9F%E8%83%BD%E6%8F%92%E4%BB%B6.ipa'
+  },
+  {
+    id:11,
+    name:'美图秀秀',
+    iconImg:'assets/mt-icon.png',
+    ver:'12.25.0',
+    build:'118819',
+    bundle:'com.meitu.mtxx',
+    size:'398 MB',
+    date:'2026-12-14',
+    ios:'iOS 10.0+',
+    device:'iPhone / iPad',
+    keywords:'美图秀秀 修图 美颜 去广告 净化 VIP 解锁',
+    updates:{
+      highlights:[
+        '净化广告：开屏广告与页面广告已移除',
+        '解锁部分 VIP 权限，会员素材可直接使用'
+      ],
+      notices:[
+        '签名时点开「更多」，先移除描述文件再安装',
+        '包名与官方一致，安装会覆盖官方版，登录与数据一般保留，升级前建议先备份',
+        '装好后建议关掉 App Store 自动更新，否则可能被官方版覆盖'
+      ]
+    },
+    downloadUrl:'https://pan.puaaa.cn/d/%E4%B8%8D%E6%9B%B4/%E7%BE%8E%E5%9B%BE%E7%A7%80%E7%A7%80_12.25.0.ipa'
+  },
 
 ];
 
@@ -1748,7 +1824,7 @@ function staggerRows(){
 <script>
 /* 缓存治理：1) 页面自己走网络(Service Worker) 2) 版本不一样就自动带参重进，用户不用清缓存 */
 (function(){
-  var BUILD='20261214-0112';
+  var BUILD='20261214-0125';
 
   /* Service Worker 让 HTML 永远取最新的，绕开 GitHub Pages 的 10 分钟缓存 */
   if('serviceWorker' in navigator){
