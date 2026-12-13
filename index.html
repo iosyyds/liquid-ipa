@@ -11,7 +11,7 @@
 (function(){
   try{
     var last=localStorage.getItem('ipa_build')||'';
-    var cur='20261214-0206';
+    var cur='20261214-0215';
     if(last && last!==cur){
       var n=+(sessionStorage.getItem('ipa_ver_hops')||0);
       if(n<2){
@@ -30,8 +30,8 @@ if(/MicroMessenger/i.test(navigator.userAgent)){document.documentElement.classNa
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="甜甜 IPA资源库">
 <meta name="apple-mobile-web-app-title" content="甜甜IPA">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a0c11" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef2ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0e15" media="(prefers-color-scheme: dark)">
 <meta name="description" content="甜甜 IPA资源库，iPhone 与 iPad 的 IPA 安装包下载站。">
 <link rel="preconnect" href="https://api.xkbk.cn" crossorigin>
 <link rel="dns-prefetch" href="https://api.xkbk.cn">
@@ -63,8 +63,9 @@ if(/MicroMessenger/i.test(navigator.userAgent)){document.documentElement.classNa
   }
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%;background:#fff}
-@media (prefers-color-scheme: dark){html{background:#0a0c11}}
+/* 状态栏 / 工具栏 / 橡皮筋回弹区都铺同色底，避免上下露白 */
+html{-webkit-text-size-adjust:100%;background:#eef2ff}
+@media (prefers-color-scheme: dark){html{background:#0b0e15}}
 
 /* 液态底色：固定的柔和光晕，不做任何动画，滚动不重绘 */
 body::before{
@@ -1897,7 +1898,7 @@ function staggerRows(){
 <script>
 /* 缓存治理：1) 页面自己走网络(Service Worker) 2) 版本不一样就自动带参重进，用户不用清缓存 */
 (function(){
-  var BUILD='20261214-0206';
+  var BUILD='20261214-0215';
 
   /* Service Worker 让 HTML 永远取最新的，绕开 GitHub Pages 的 10 分钟缓存 */
   if('serviceWorker' in navigator){
