@@ -57,9 +57,15 @@ function resolveItem(app, links) {
   if (ov && typeof ov === 'object') {
     if (ov.url) item.url = String(ov.url);
     if (ov.name) item.name = String(ov.name);
-    if (typeof ov.price === 'number') item.price = ov.price;
   }
   return item;
+}
+
+/* 下单/目录用：全部取自代码，不依赖任何外部请求，保证秒回 */
+function quickItem(app) {
+  const base = CATALOG[app];
+  if (!base) return null;
+  return { name: base.name, price: base.price, url: base.url };
 }
 
 /* 老订单兼容：早期商品号 -> 当前商品号，付过款的老客户用旧单号也能下新包 */
@@ -206,7 +212,7 @@ export default {
         let body = {};
         try { body = await request.json(); } catch (e) {}
         const app = String(body.app || '');
-        const item = resolveItem(app, await liveLinks());
+        const item = quickItem(app);
         if (!item) return json({ error: '商品不存在' }, 404, request);
         const no = newNo();
         const d = pick(await alipay('alipay.trade.precreate', {
