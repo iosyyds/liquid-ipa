@@ -16,6 +16,8 @@ if(/MicroMessenger/i.test(navigator.userAgent)){document.documentElement.classNa
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0c11" media="(prefers-color-scheme: dark)">
 <meta name="description" content="甜甜IPA 资源库，iPhone 与 iPad 的 IPA 安装包下载站。">
+<link rel="preconnect" href="https://api.xkbk.cn" crossorigin>
+<link rel="dns-prefetch" href="https://api.xkbk.cn">
 <style>
 :root{
   --text:#17181c;
@@ -827,6 +829,18 @@ html.wxmode,html.wxmode body{overflow:hidden!important;height:100%}
 html.wxmode .wx{display:flex!important}
 html.wxmode .wrap,html.wxmode .blob{visibility:hidden}
 /* AdSense 自动广告会往文字里插入链接节点，隐藏掉以免撑坏列表布局 */
+.qr-fail{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:0 14px}
+.qr-fail span{font-size:13px;color:#e0362f}
+.qr-fail button{
+  border:1px solid rgba(10,124,255,.28);background:rgba(10,124,255,.08);
+  color:#0a7cff;font-family:inherit;font-size:12.5px;font-weight:600;
+  padding:7px 14px;border-radius:999px;cursor:pointer;
+}
+.qr-fail button:active{transform:scale(.97)}
+@media (prefers-color-scheme: dark){
+  .qr-fail span{color:#ff6b63}
+  .qr-fail button{border-color:rgba(10,132,255,.4);background:rgba(10,132,255,.14);color:#5aa9ff}
+}
 [class^="google-anno"],[class*=" google-anno"]{display:none!important}
 </style>
 </head>
@@ -1214,7 +1228,8 @@ const payEl=document.getElementById('pay');
 /* Worker 部署后把地址填在这里，形如 https://ipa-api.xxx.workers.dev */
 /* 主通道用自有域名，备用通道 workers.dev（个别网络下主域名不通时自动切换） */
 const API_BASE='https://api.xkbk.cn';
-const API_ALT='https://holy-term-206f.yellowjiba.workers.dev';
+/* 备用通道（workers.dev）在大陆网络基本不可达，留着只会让失败更慢，已停用 */
+const API_ALT='';
 
 const PAID_KEY='ipa_paid_v2';
 let PAID=[];
@@ -1223,7 +1238,7 @@ async function apiOnce(base,path,opt){
   const init=Object.assign({method:'GET'},opt||{});
   if(init.body) init.headers={'Content-Type':'application/json'};
   const ctrl=typeof AbortController!=='undefined'?new AbortController():null;
-  const timer=ctrl?setTimeout(()=>ctrl.abort(),9000):null;
+  const timer=ctrl?setTimeout(()=>ctrl.abort(),7000):null;
   if(ctrl) init.signal=ctrl.signal;
   let res;
   try{
@@ -1255,7 +1270,7 @@ async function api(path,opt){
       last=e;
     }
   }
-  throw new Error('网络不太稳定，请稍后重试');
+  throw new Error('网络连接不稳定，请重试一次');
 }
 
 function loadPaid(){
@@ -1364,6 +1379,14 @@ function openPay(a){
   startOrder(a);
 }
 
+function retryOrder(){
+  if(!currentApp) return;
+  const box=document.getElementById('qrBox');
+  const hint=document.getElementById('payHint');
+  if(box) box.innerHTML='<span class="qr-wait">正在生成支付二维码</span>';
+  if(hint){ hint.textContent='下单中…'; hint.className='pay-hint'; }
+  startOrder(currentApp);
+}
 async function startOrder(a){
   clearInterval(pollTimer);
   const box=document.getElementById('qrBox');
@@ -1391,7 +1414,10 @@ async function startOrder(a){
       if(timer) timer.textContent='';
       return;
     }
-    box.innerHTML='<span style="color:#e0362f;font-size:13px;text-align:center;padding:0 12px;line-height:1.5">二维码生成失败</span>';
+    box.innerHTML='<div class="qr-fail">'
+      + '<span>二维码没出来</span>'
+      + '<button type="button" onclick="retryOrder()">重新获取</button>'
+      + '</div>';
     hint.textContent=msg||'请稍后重试';
     hint.className='pay-hint bad';
     if(timer) timer.textContent='';
