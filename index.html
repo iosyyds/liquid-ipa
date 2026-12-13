@@ -11,7 +11,7 @@
 (function(){
   try{
     var last=localStorage.getItem('ipa_build')||'';
-    var cur='20261214-0158';
+    var cur='20261214-0206';
     if(last && last!==cur){
       var n=+(sessionStorage.getItem('ipa_ver_hops')||0);
       if(n<2){
@@ -256,10 +256,22 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   padding:5px 8px;border-radius:6px;
 }
 .n-tx{flex:1;min-width:0;font-size:12.8px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-user-select:text;user-select:text}
-/* 长公告允许折行，不截成省略号 */
-.n-tx.n-wrap{white-space:normal;overflow:visible;line-height:1.5;text-wrap:balance}
-.notice-top{align-items:flex-start;padding:11px 12px}
-.notice-top .n-tag{margin-top:1px}
+/* 公告轮播：多条公告在同一行内上下切换，高度固定不抖动 */
+.n-tx.n-roll{white-space:normal;overflow:hidden;position:relative;height:39px}
+.n-slide{
+  position:absolute;left:0;right:0;top:0;bottom:0;
+  display:flex;align-items:center;line-height:1.5;
+  opacity:0;transform:translateY(10px);pointer-events:none;
+  transition:opacity .42s ease,transform .5s cubic-bezier(.22,.8,.25,1);
+  text-wrap:balance;
+}
+.n-slide.on{opacity:1;transform:none;pointer-events:auto}
+.n-slide b{font-weight:600}
+@media (prefers-reduced-motion: reduce){
+  .n-slide{transition:none;transform:none}
+}
+.n-copy{transition:opacity .3s ease,transform .15s ease}
+.n-copy.hide{opacity:0;pointer-events:none;visibility:hidden}
 .n-tx b{font-weight:600}
 .n-tx span{color:var(--sub)}
 .n-copy{
@@ -912,15 +924,13 @@ html.wxmode .wrap,html.wxmode .blob{visibility:hidden}
     </div>
   </header>
 
-  <div class="notice notice-top">
+  <div class="notice" id="noticeBar">
     <span class="n-tag">公告</span>
-    <div class="n-tx n-wrap">本站不定时更新有用的 IPA、比较火的插件与安装包</div>
-  </div>
-
-  <div class="notice">
-    <span class="n-tag">公告</span>
-    <div class="n-tx"><b>疑难解答</b><span> · 微信 nbioss</span></div>
-    <button class="n-copy" id="nCopy" type="button">复制</button>
+    <div class="n-tx n-roll" id="nTx">
+      <div class="n-slide on">本站不定时更新有用的 IPA、比较火的插件与安装包</div>
+      <div class="n-slide"><b>疑难解答</b><span> · 微信 nbioss</span></div>
+    </div>
+    <button class="n-copy hide" id="nCopy" type="button">复制</button>
   </div>
 
   <div class="list" id="list"></div>
@@ -1775,6 +1785,39 @@ if(qEl){
   });
 }
 
+/* 公告轮播：多条公告每 4.5 秒切换；复制按钮只在「疑难解答」那条出现 */
+(function(){
+  const wrap=document.getElementById('nTx');
+  if(!wrap) return;
+  const slides=[...wrap.querySelectorAll('.n-slide')];
+  if(slides.length<2) return;
+  const copy=document.getElementById('nCopy');
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i=0, t=null;
+
+  function go(n){
+    slides[i].classList.remove('on');
+    i=(n+slides.length)%slides.length;
+    slides[i].classList.add('on');
+    if(copy) copy.classList.toggle('hide', i!==1);
+  }
+  if(copy) copy.classList.toggle('hide', i!==1);
+
+  function start(){
+    if(reduce||t) return;
+    t=setInterval(function(){
+      if(document.hidden) return;
+      go(i+1);
+    }, 4500);
+  }
+  function stop(){ clearInterval(t); t=null; }
+
+  start();
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden) stop(); else start();
+  });
+})();
+
 /* 公告：点击复制微信号（同步兜底，避免 iOS 手势上下文失效） */
 (function(){
   const btn=document.getElementById('nCopy');
@@ -1854,7 +1897,7 @@ function staggerRows(){
 <script>
 /* 缓存治理：1) 页面自己走网络(Service Worker) 2) 版本不一样就自动带参重进，用户不用清缓存 */
 (function(){
-  var BUILD='20261214-0158';
+  var BUILD='20261214-0206';
 
   /* Service Worker 让 HTML 永远取最新的，绕开 GitHub Pages 的 10 分钟缓存 */
   if('serviceWorker' in navigator){
