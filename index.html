@@ -11,7 +11,7 @@
 (function(){
   try{
     var last=localStorage.getItem('ipa_build')||'';
-    var cur='20261214-0125';
+    var cur='20261214-0148';
     if(last && last!==cur){
       var n=+(sessionStorage.getItem('ipa_ver_hops')||0);
       if(n<2){
@@ -642,6 +642,24 @@ details .body{
   box-shadow:0 8px 16px -10px rgba(0,0,40,.6);
 }
 .ad-tag{font-size:10px;letter-spacing:.8px;color:var(--sub);opacity:.55;margin:0 0 6px 8px}
+/* 列表内插播广告位 */
+.adslot{padding:12px 14px 14px;border-bottom:1px solid var(--line)}
+.adslot:last-child{border-bottom:none}
+.adslot .ad-tag{margin:0 0 7px 2px}
+.adslot .promo{padding:13px 14px;gap:12px;border-radius:16px}
+.adslot .promo-ic{width:38px;height:38px;border-radius:12px}
+.adslot .promo-ic svg{width:21px;height:21px}
+.adslot .promo-t{font-size:14.5px}
+.adslot .promo-s{font-size:11.5px;white-space:normal;line-height:1.38;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-wrap:balance}
+@media (max-width:344px){
+  .adslot{padding:11px 12px 12px}
+  .adslot .promo{padding:12px;gap:10px;border-radius:15px}
+  .adslot .promo-ic{width:34px;height:34px;border-radius:11px}
+  .adslot .promo-ic svg{width:19px;height:19px}
+  .adslot .promo-t{font-size:13.4px}
+  .adslot .promo-s{font-size:11px}
+  .adslot .promo-cta{padding:6px 10px;font-size:11.5px;border-radius:9px}
+}
 .ad .ad-label{
   font-size:11px;color:var(--sub);
   letter-spacing:.4px;text-transform:uppercase;
@@ -897,23 +915,6 @@ html.wxmode .wrap,html.wxmode .blob{visibility:hidden}
   </div>
 
   <div class="list" id="list"></div>
-
-  <div class="adbox">
-    <div class="ad-tag">广告</div>
-    <a class="promo" href="https://qqqi.top" target="_blank" rel="noopener">
-      <div class="promo-ic" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="12" r="8.3" stroke="#fff" stroke-width="1.5" opacity=".5"/>
-          <path d="M8.5 12.3l2.5 2.5 4.6-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <div class="promo-tx">
-        <div class="promo-t">苹果个人证书（满权限）</div>
-        <div class="promo-s">定制客户端、应用多开，即签即用</div>
-      </div>
-      <span class="promo-cta">前往</span>
-    </a>
-  </div>
 
   <footer class="foot">
     <button class="claim-open" onclick="openClaim()">已购买过？用支付宝订单号提取</button>
@@ -1217,8 +1218,26 @@ const APPS=[
 
 ];
 
-const listEl=document.getElementById('list');
-const qEl=document.getElementById('q');
+/* 列表内插播的推广位（不用滑到页面最底部也能看到） */
+const AD_SLOT=`
+  <div class="adslot">
+    <div class="ad-tag">广告</div>
+    <a class="promo" href="https://qqqi.top" target="_blank" rel="noopener">
+      <div class="promo-ic" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.3" stroke="#fff" stroke-width="1.5" opacity=".5"/>
+          <path d="M8.5 12.3l2.5 2.5 4.6-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="promo-tx">
+        <div class="promo-t">苹果个人证书（满权限）</div>
+        <div class="promo-s">定制客户端、应用多开，即签即用</div>
+      </div>
+      <span class="promo-cta">前往</span>
+    </a>
+  </div>`;
+
+const listEl=document.getElementById('list');const qEl=document.getElementById('q');
 const maskEl=document.getElementById('mask');
 const okSvg='<svg class="ok" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.4-4-4 1.7-1.7 2.3 2.3 4.7-4.7 1.7 1.7-6.4 6.4z"/></svg>';
 
@@ -1236,7 +1255,9 @@ function render(){
     return;
   }
 
-  listEl.innerHTML=list.map(a=>`
+  /* 广告位插在列表第 3 条之后：滚动一屏内就能看到，不用滑到最底部 */
+  const slotAt=Math.min(2,list.length-1);
+  listEl.innerHTML=list.map((a,i)=>`
     <div class="row" data-id="${a.id}">
       <div class="icon"><img src="${a.iconImg}" alt="${a.name}"></div>
       <div class="info">
@@ -1246,7 +1267,7 @@ function render(){
       </div>
       <button class="get${a.price?' price':''}" type="button" aria-label="查看 ${a.name} 详情">${a.price?'¥'+a.price:'获取'}</button>
     </div>
-  `).join('');
+  `+(i===slotAt?AD_SLOT:'')).join('');
 
   listEl.querySelectorAll('.row').forEach(r=>{
     r.addEventListener('click',()=>openSheet(+r.dataset.id));
@@ -1824,7 +1845,7 @@ function staggerRows(){
 <script>
 /* 缓存治理：1) 页面自己走网络(Service Worker) 2) 版本不一样就自动带参重进，用户不用清缓存 */
 (function(){
-  var BUILD='20261214-0125';
+  var BUILD='20261214-0148';
 
   /* Service Worker 让 HTML 永远取最新的，绕开 GitHub Pages 的 10 分钟缓存 */
   if('serviceWorker' in navigator){
