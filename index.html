@@ -828,6 +828,8 @@ details .body{
 html.wxmode,html.wxmode body{overflow:hidden!important;height:100%}
 html.wxmode .wx{display:flex!important}
 html.wxmode .wrap,html.wxmode .blob{visibility:hidden}
+/* AdSense 自动广告会往文字里插入链接节点，隐藏掉以免撑坏列表布局 */
+[class^="google-anno"],[class*=" google-anno"]{display:none!important}
 </style>
 </head>
 <body>
