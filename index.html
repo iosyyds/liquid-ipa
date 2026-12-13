@@ -693,33 +693,6 @@ details .body{
 }
 .sheet-head .icon img{width:100%;height:100%;object-fit:cover}
 .sheet-head .name{font-size:19px;font-weight:700;letter-spacing:-.3px}
-.shots{
-  display:flex;gap:12px;overflow-x:auto;
-  margin:0 0 6px;padding:2px 0 6px;
-  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
-}
-.shots::-webkit-scrollbar{display:none}
-.shots img{
-  flex:none;height:min(64vh,560px);width:auto;max-width:76%;border-radius:22px;scroll-snap-align:start;
-  box-shadow:0 0 0 1px rgba(23,24,28,.07),0 18px 40px -24px rgba(12,22,44,.7);
-  background:#0d0f13;cursor:zoom-in;
-  transition:transform .22s cubic-bezier(.22,1,.36,1);
-}
-.shots img:active{transform:scale(.985)}
-.shot-view{
-  position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;
-  padding:22px;background:rgba(8,10,14,.82);
-  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
-}
-.shot-view.on{display:flex;animation:shotin .22s ease}
-@keyframes shotin{from{opacity:0}to{opacity:1}}
-.shot-view img{
-  max-width:100%;max-height:88vh;border-radius:18px;
-  box-shadow:0 30px 70px -30px rgba(0,0,0,.8);
-}
-@media (prefers-color-scheme: dark){
-  .shots img{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 18px 40px -24px rgba(0,0,0,.95)}
-}
 .sheet-head .meta{font-size:13px;color:var(--sub);margin-top:4px}
 
 .grid{
@@ -741,7 +714,6 @@ details .body{
   display:flex;align-items:center;gap:7px;
   font-size:14px;font-weight:700;margin:2px 0 10px;
 }
-#sShotsWrap{margin-bottom:12px}
 .up-h svg{width:16px;height:16px;color:var(--blue)}
 .up-list{list-style:none;margin:0 0 12px}
 .up-list li{
@@ -953,10 +925,6 @@ html.wxmode .wrap,html.wxmode .blob{visibility:hidden}
       <div class="cell"><div class="k">适用设备</div><div class="v" id="sDevice">iPhone / iPad</div></div>
       <div class="cell wide"><div class="k">包名</div><div class="v" id="sBundle"></div></div>
     </div>
-    <div class="shots-wrap" id="sShotsWrap">
-      <div class="up-h" id="sShotsHead"></div>
-      <div class="shots" id="sShots"></div>
-    </div>
     <div id="sUpd"></div>
     <a class="dl" id="sDl" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
@@ -965,7 +933,6 @@ html.wxmode .wrap,html.wxmode .blob{visibility:hidden}
   </div>
 </div>
 
-<div class="shot-view" id="shotView"><img id="shotViewImg" alt=""></div>
 
 <div class="pay" id="pay"></div>
 
@@ -1631,32 +1598,6 @@ document.getElementById('sDl').addEventListener('click',e=>{
   showWxTip();
 });
 
-function renderShots(a){
-  const el=document.getElementById('sShots');
-  const wrap=document.getElementById('sShotsWrap');
-  const head=document.getElementById('sShotsHead');
-  if(!el||!wrap) return;
-  if(!a.shots||!a.shots.length){
-    wrap.style.display='none'; el.innerHTML='';
-    return;
-  }
-  wrap.style.display='block';
-  if(head) head.innerHTML=ICON.spark+'<span>效果预览</span>';
-  el.style.display='flex';
-  el.innerHTML=a.shots.map((u,i)=>'<img src="'+u+'" alt="'+a.name+' 预览 '+(i+1)+'" data-shot="'+i+'" loading="lazy">').join('');
-  el.scrollLeft=0;
-}
-function openShot(src){
-  const v=document.getElementById('shotView');
-  const im=document.getElementById('shotViewImg');
-  if(!v||!im) return;
-  im.src=src;
-  v.classList.add('on');
-}
-function closeShot(){
-  const v=document.getElementById('shotView');
-  if(v) v.classList.remove('on');
-}
 function openSheet(id){
   const a=APPS.find(x=>x.id===id);
   if(!a) return;
@@ -1669,7 +1610,6 @@ function openSheet(id){
   document.getElementById('sIos').textContent=a.ios;
   document.getElementById('sBundle').textContent=a.bundle;
   document.getElementById('sDevice').textContent=a.device||'iPhone / iPad';
-  renderShots(a);
   renderUpdates(a);
   currentApp=a;
   updateDl(a);
@@ -1683,11 +1623,6 @@ function closeSheet(){
 }
 
 maskEl.addEventListener('click',e=>{ if(e.target===maskEl) closeSheet(); });
-document.getElementById('sShots').addEventListener('click',e=>{
-  const img=e.target.closest('img[data-shot]');
-  if(img) openShot(img.getAttribute('src'));
-});
-document.getElementById('shotView').addEventListener('click',closeShot);
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
 
 if(qEl){
@@ -1776,7 +1711,7 @@ function staggerRows(){
 <script>
 /* 手机 / 微信经常抓着旧页面不放：发现线上版本比自己新，就带 ?v= 重新进一次 */
 (function(){
-  var BUILD='20261213-1920';
+  var BUILD='20261213-1922';
   try{ if(sessionStorage.getItem('ipa_ver_skip')===BUILD) return; }catch(e){}
   fetch('/version.json?t='+Date.now(),{cache:'no-store'})
     .then(function(r){ return r.json(); })
