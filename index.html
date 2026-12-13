@@ -11,7 +11,7 @@
 (function(){
   try{
     var last=localStorage.getItem('ipa_build')||'';
-    var cur='20261213-2310';
+    var cur='20261214-0102';
     if(last && last!==cur){
       var n=+(sessionStorage.getItem('ipa_ver_hops')||0);
       if(n<2){
@@ -1090,28 +1090,28 @@ const APPS=[
   },
   {
     id:6,
-    name:'小红书玻璃液态',
+    name:'小红书（液态玻璃）',
     iconImg:'assets/xhs-glass-icon.png',
-    ver:'1.1.4',
-    build:'20',
-    bundle:'dev.redglass.switch',
-    size:'1.9 MB',
-    date:'2026-12-11',
-    ios:'iOS 27.1 – 27.3',
-    device:'iPhone',
+    ver:'9.59',
+    build:'9590838',
+    bundle:'com.xingin.discover',
+    size:'210 MB',
+    date:'2026-12-14',
+    ios:'iOS 15.0+',
+    device:'iPhone / iPad',
     verified:true,
-    keywords:'小红书 液态玻璃 RedGlass 玻璃 开关 插件 红书',
+    keywords:'小红书 液态玻璃 红薯液态 9.59 主题 玻璃 小红书液态',
     updates:{
       highlights:[
-        '小红书液态玻璃开关 1.1.4',
-        '安装后可切换小红书界面为液态玻璃质感'
+        '小红书 9.59 · 红薯液态 1.8 主题版',
+        '界面按液态玻璃风格重绘，导航与卡片全局玻璃质感'
       ],
       notices:[
-        '仅支持 iOS 27.1 – 27.3 beta 1，其他版本请勿安装',
-        '受小红书自身限制，iOS 27.0.1 不支持，建议升级后再装'
+        '包名与官方一致，安装会覆盖官方版，登录与数据一般保留，升级前建议先备份',
+        '装好后建议关掉 App Store 自动更新，否则可能被官方版覆盖'
       ]
     },
-    downloadUrl:'https://pan.puaaa.cn/d/%E4%B8%8D%E6%9B%B4/%E5%B0%8F%E7%BA%A2%E4%B9%A6%E6%B6%B2%E6%80%81RedGlassSwitch_1.1.4.ipa'
+    downloadUrl:'https://pan.puaaa.cn/d/%E4%B8%8D%E6%9B%B4/%E5%B0%8F%E7%BA%A2%E4%B9%A6_9.59_%E7%BA%A2%E8%96%AF%E6%B6%B2%E6%80%811.8.ipa'
   },
 
 ];
@@ -1723,7 +1723,7 @@ function staggerRows(){
 <script>
 /* 缓存治理：1) 页面自己走网络(Service Worker) 2) 版本不一样就自动带参重进，用户不用清缓存 */
 (function(){
-  var BUILD='20261213-2310';
+  var BUILD='20261214-0102';
 
   /* Service Worker 让 HTML 永远取最新的，绕开 GitHub Pages 的 10 分钟缓存 */
   if('serviceWorker' in navigator){
