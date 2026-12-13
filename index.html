@@ -275,11 +275,22 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   overflow:hidden;
 }
 .row{
-  display:flex;align-items:center;gap:14px;
+  display:grid;
+  grid-template-columns:56px minmax(0,1fr) auto;
+  grid-template-areas:
+    "icon name buy"
+    "icon badge badge"
+    "icon meta meta";
+  column-gap:14px;align-items:center;
   padding:14px 16px;
   border-bottom:1px solid var(--line);
   transition:background .15s ease, transform .12s ease;
 }
+.row .icon{grid-area:icon}
+.row .name{grid-area:name}
+.row .badge-line{grid-area:badge}
+.row .meta{grid-area:meta}
+.row .get{grid-area:buy}
 .row:last-child{border-bottom:none}
 .row:active{background:var(--glass-soft);transform:scale(.99)}
 .row .icon{
@@ -288,7 +299,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   box-shadow:inset 0 0 0 1px var(--glass-line);
 }
 .row .icon img{width:100%;height:100%;object-fit:cover}
-.row .info{flex:1;min-width:0}
+.row .info{display:contents}
 .row .name{
   display:flex;align-items:center;gap:5px;
   font-size:16px;font-weight:600;letter-spacing:-.2px;
@@ -306,8 +317,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 @media (prefers-color-scheme: dark){
   .tag-new{color:#ffb85c;background:linear-gradient(180deg,rgba(255,159,10,.22),rgba(255,149,0,.12));border-color:rgba(255,160,20,.32)}
 }
-.badge-line{display:flex;align-items:center;margin:5px 0 2px}
-.badge-line .tag-new{margin-left:0;font-size:9.4px;padding:2px 6px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.badge-line{display:flex;align-items:center;justify-self:start;margin:5px 0 2px}
+.badge-line .tag-new{margin-left:0;font-size:10.5px;padding:2px 7px;white-space:nowrap}
 #sName .tag-new{white-space:normal;text-align:left}
 .row .meta{
   font-size:12.6px;color:var(--sub);margin-top:3px;letter-spacing:-.05px;
@@ -774,6 +785,7 @@ details .body{
 @media (max-width:380px){
   .head h1{font-size:26px}
   .wrap{padding-left:14px;padding-right:14px}
+  .row{grid-template-columns:50px minmax(0,1fr) auto}
   .row .icon{width:50px;height:50px}
 }
 .claim-open{
@@ -992,7 +1004,7 @@ const APPS=[
     device:'iPhone / iPad',
     price:1,
     verified:false,
-    badge:'不定时更新 · 买过可用单号',
+    badge:'不定时更新 · 购买过在下方用订单号下载',
     badgeLong:'不定时更新 · 购买过可在下方用订单号下载',
     keywords:'抖音 液态玻璃 主题化 玻璃 透明 毛玻璃 美化 新版 41.5',
     shots:[
