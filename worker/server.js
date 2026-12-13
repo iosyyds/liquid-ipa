@@ -27,7 +27,7 @@ const CATALOG = {
   '7': {
     name: '抖音（液态玻璃）',
     price: 1,
-    url: 'https://pan.puaaa.cn/d/%E4%B8%8D%E6%9B%B4/%E6%8A%96%E9%9F%B341.5.0%20%E7%89%88%E6%9C%AC%E4%B8%BB%E9%A2%98%E5%8C%96.ipa'
+    url: 'https://pan.puaaa.cn/d/%E4%B8%8D%E6%9B%B4/%E6%8A%96%E9%9F%B341.5.0.ipa'
   }
 };
 
