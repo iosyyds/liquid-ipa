@@ -1808,5 +1808,22 @@ function staggerRows(){
 <script>
 (function(){var n=0;(function go(){ if(window.LA&&window.LA.init){try{LA.init({id:"LPRYKoPUSmvB9Kem",ck:"LPRYKoPUSmvB9Kem"})}catch(e){} return;} if(n++<40) setTimeout(go,250); })();})();
 </script>
+<script>
+/* 手机 / 微信经常抓着旧页面不放：发现线上版本比自己新，就带 ?v= 重新进一次 */
+(function(){
+  var BUILD='20261213-1912';
+  try{ if(sessionStorage.getItem('ipa_ver_skip')===BUILD) return; }catch(e){}
+  fetch('/version.json?t='+Date.now(),{cache:'no-store'})
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if(!j||!j.build||j.build===BUILD) return;
+      try{ sessionStorage.setItem('ipa_ver_skip',j.build); }catch(e){}
+      var u=new URL(location.href);
+      u.searchParams.set('v',j.build);
+      location.replace(u.toString());
+    })
+    .catch(function(){});
+})();
+</script>
 </body>
 </html>
