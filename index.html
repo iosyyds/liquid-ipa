@@ -11,7 +11,7 @@
 (function(){
   try{
     var last=localStorage.getItem('ipa_build')||'';
-    var cur='20261214-0148';
+    var cur='20261214-0158';
     if(last && last!==cur){
       var n=+(sessionStorage.getItem('ipa_ver_hops')||0);
       if(n<2){
@@ -256,6 +256,10 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   padding:5px 8px;border-radius:6px;
 }
 .n-tx{flex:1;min-width:0;font-size:12.8px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-user-select:text;user-select:text}
+/* 长公告允许折行，不截成省略号 */
+.n-tx.n-wrap{white-space:normal;overflow:visible;line-height:1.5;text-wrap:balance}
+.notice-top{align-items:flex-start;padding:11px 12px}
+.notice-top .n-tag{margin-top:1px}
 .n-tx b{font-weight:600}
 .n-tx span{color:var(--sub)}
 .n-copy{
@@ -907,6 +911,11 @@ html.wxmode .wrap,html.wxmode .blob{visibility:hidden}
       </svg>
     </div>
   </header>
+
+  <div class="notice notice-top">
+    <span class="n-tag">公告</span>
+    <div class="n-tx n-wrap">本站不定时更新有用的 IPA、比较火的插件与安装包</div>
+  </div>
 
   <div class="notice">
     <span class="n-tag">公告</span>
@@ -1845,7 +1854,7 @@ function staggerRows(){
 <script>
 /* 缓存治理：1) 页面自己走网络(Service Worker) 2) 版本不一样就自动带参重进，用户不用清缓存 */
 (function(){
-  var BUILD='20261214-0148';
+  var BUILD='20261214-0158';
 
   /* Service Worker 让 HTML 永远取最新的，绕开 GitHub Pages 的 10 分钟缓存 */
   if('serviceWorker' in navigator){
