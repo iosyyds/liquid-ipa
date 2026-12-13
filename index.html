@@ -1243,14 +1243,14 @@ function loadPaid(){
     const j=JSON.parse(localStorage.getItem(PAID_KEY)||'[]');
     PAID=Array.isArray(j)?j.filter(x=>x&&x.id&&x.no):[];
   }catch(e){ PAID=[]; }
-  PAID.forEach(x=>PURCHASED.add(x.id));
+  PAID.forEach(x=>PURCHASED.add(String(x.id)));
 }
 function savePaid(){
   try{ localStorage.setItem(PAID_KEY,JSON.stringify(PAID)); }catch(e){}
 }
 function markPaid(id,no,tn){
   if(!no && !tn) return;
-  PURCHASED.add(id);
+  PURCHASED.add(String(id));
   const exist=PAID.find(x=>x.id===id&&(x.no===no||(tn&&x.tn===tn)));
   if(exist){ if(tn&&!exist.tn) exist.tn=tn; }
   else PAID.push({id:id,no:no||'',tn:tn||''});
@@ -1290,12 +1290,12 @@ async function verifyPaid(){
   for(const p of snapshot){
     let st=null;
     try{ st=await queryStatus(paidKey(p)); }catch(e){ continue; }
-    if(st && st.paid){ PURCHASED.add(p.id); continue; }
+    if(st && st.paid){ PURCHASED.add(String(p.id)); continue; }
     PAID=PAID.filter(x=>x.no!==p.no);
-    PURCHASED.delete(p.id);
+    PURCHASED.delete(String(p.id));
     changed=true;
   }
-  APPS.forEach(a=>{ if(a.price && !PAID.some(x=>x.id===a.id)) PURCHASED.delete(a.id); });
+  APPS.forEach(a=>{ if(a.price && !PAID.some(x=>String(x.id)===String(a.id))) PURCHASED.delete(String(a.id)); });
   if(changed) savePaid();
   if(currentApp) updateDl(currentApp);
 }
@@ -1306,7 +1306,7 @@ const LOCK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 function updateDl(a){
   const dl=document.getElementById('sDl');
   if(!dl || !a) return;
-  const need=!!(a.price && !PURCHASED.has(a.id));
+  const need=!!(a.price && !PURCHASED.has(String(a.id)));
   dl.dataset.mode=need?'buy':'dl';
   if(need){
     dl.href='#';
@@ -1707,7 +1707,7 @@ function staggerRows(){
 <script>
 /* 手机 / 微信经常抓着旧页面不放：发现线上版本比自己新，就带 ?v= 重新进一次 */
 (function(){
-  var BUILD='20261213-1924';
+  var BUILD='20261213-2232';
   try{ if(sessionStorage.getItem('ipa_ver_skip')===BUILD) return; }catch(e){}
   fetch('/version.json?t='+Date.now(),{cache:'no-store'})
     .then(function(r){ return r.json(); })

@@ -6,3 +6,4 @@
 .tmp-tool-results/
 _api_test.html
 .cf_token
+.cf/

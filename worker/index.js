@@ -62,6 +62,9 @@ function resolveItem(app, links) {
   return item;
 }
 
+/* 老订单兼容：早期商品号 -> 当前商品号，付过款的老客户用旧单号也能下新包 */
+const ALIAS = { '5': '7' };
+
 const GW = 'https://openapi.alipay.com/gateway.do';
 const ALLOW_ORIGINS = [
   'https://ipa.xkbk.cn',
@@ -149,7 +152,8 @@ async function inspect(no, env) {
   if (st !== 'TRADE_SUCCESS' && st !== 'TRADE_FINISHED') return { ok: false, why: '未付款' };
   if (!d.out_trade_no) return { ok: false, why: '订单号缺失' };
   const pass = parsePass(d.passback_params);
-  const app = pass && pass.k ? String(pass.k) : '';
+  const rawApp = pass && pass.k ? String(pass.k) : '';
+  const app = ALIAS[rawApp] || rawApp;
   const item = resolveItem(app, await liveLinks());
   if (!item) return { ok: false, why: '商品不符' };
   if (Math.abs(Number(d.total_amount) - item.price) > 0.011) return { ok: false, why: '金额不符' };
