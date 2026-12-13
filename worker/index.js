@@ -14,6 +14,43 @@ const CATALOG = {
   }
 };
 
+/* ---------- 远程链接清单：换包只改仓库里的 links.json，不用动这里 ---------- */
+const LINKS_URLS = [
+  'https://raw.githubusercontent.com/iosyyds/liquid-ipa/main/links.json',
+  'https://cdn.jsdelivr.net/gh/iosyyds/liquid-ipa@main/links.json'
+];
+let linksCache = null, linksAt = 0;
+
+async function liveLinks() {
+  if (linksCache && Date.now() - linksAt < 60000) return linksCache;
+  for (const u of LINKS_URLS) {
+    try {
+      const r = await fetch(u + (u.indexOf('?') >= 0 ? '&' : '?') + 't=' + Math.floor(Date.now() / 60000), { cf: { cacheTtl: 60 } });
+      if (!r.ok) continue;
+      const j = await r.json();
+      if (j && typeof j === 'object' && !Array.isArray(j)) {
+        linksCache = j; linksAt = Date.now();
+        return j;
+      }
+    } catch (e) {}
+  }
+  return linksCache || {};
+}
+
+/* 商品信息 = 代码里的底价 + links.json 的覆盖值（链接、名称、价格都能远程改） */
+function resolveItem(app, links) {
+  const base = CATALOG[app];
+  if (!base) return null;
+  const item = { name: base.name, price: base.price, url: base.url };
+  const ov = links && links[app];
+  if (ov && typeof ov === 'object') {
+    if (ov.url) item.url = String(ov.url);
+    if (ov.name) item.name = String(ov.name);
+    if (typeof ov.price === 'number') item.price = ov.price;
+  }
+  return item;
+}
+
 const GW = 'https://openapi.alipay.com/gateway.do';
 const ALLOW_ORIGINS = [
   'https://ipa.xkbk.cn',
@@ -102,7 +139,7 @@ async function inspect(no, env) {
   if (!d.out_trade_no) return { ok: false, why: '订单号缺失' };
   const pass = parsePass(d.passback_params);
   const app = pass && pass.k ? String(pass.k) : '';
-  const item = CATALOG[app];
+  const item = resolveItem(app, await liveLinks());
   if (!item) return { ok: false, why: '商品不符' };
   if (Math.abs(Number(d.total_amount) - item.price) > 0.011) return { ok: false, why: '金额不符' };
   return { ok: true, app, item, outNo: d.out_trade_no, tradeNo: d.trade_no || '', payTime: d.send_pay_date || '' };
@@ -154,7 +191,7 @@ export default {
         let body = {};
         try { body = await request.json(); } catch (e) {}
         const app = String(body.app || '');
-        const item = CATALOG[app];
+        const item = resolveItem(app, await liveLinks());
         if (!item) return json({ error: '商品不存在' }, 404, request);
         const no = newNo();
         const d = pick(await alipay('alipay.trade.precreate', {
@@ -200,7 +237,8 @@ export default {
       }
 
       if (path === '/api/catalog') {
-        const list = Object.keys(CATALOG).map(k => ({ id: k, name: CATALOG[k].name, price: CATALOG[k].price }));
+        const links = await liveLinks();
+        const list = Object.keys(CATALOG).map(k => { const it = resolveItem(k, links); return { id: k, name: it.name, price: it.price }; });
         return json({ list }, 200, request);
       }
 
