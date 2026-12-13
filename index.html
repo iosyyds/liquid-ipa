@@ -295,6 +295,19 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 }
 .row .name span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .name .ok{width:15px;height:15px;flex:none;color:var(--blue)}
+.tag-new{
+  display:inline-flex;align-items:center;vertical-align:1px;
+  margin-left:6px;padding:2px 6px;border-radius:5px;
+  font-size:10px;font-weight:650;letter-spacing:.1px;line-height:1.3;
+  color:#a95c0d;
+  background:linear-gradient(180deg,rgba(255,159,10,.20),rgba(255,149,0,.10));
+  border:1px solid rgba(255,150,10,.30);
+}
+@media (prefers-color-scheme: dark){
+  .tag-new{color:#ffb85c;background:linear-gradient(180deg,rgba(255,159,10,.22),rgba(255,149,0,.12));border-color:rgba(255,160,20,.32)}
+}
+.badge-line{display:flex;align-items:center;margin:5px 0 2px}
+.badge-line .tag-new{margin-left:0}
 .row .meta{
   font-size:13px;color:var(--sub);margin-top:3px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
@@ -952,14 +965,15 @@ const APPS=[
     iconImg:'assets/douyin-glass-icon.png',
     ver:'41.5.0',
     build:'415019',
-    bundle:'com.ss.iphone.ugc.Aweme',
-    size:'706 MB',
-    date:'2026-12-12',
+    bundle:'com.ss.iphone.ugc.Aweme666',
+    size:'709 MB',
+    date:'2026-12-13',
     ios:'iOS 15.0+',
     device:'iPhone / iPad',
     price:1,
     verified:false,
-    keywords:'抖音 液态玻璃 液态玻璃 玻璃 透明 毛玻璃 美化 新版 41.5',
+    badge:'不定时更新',
+    keywords:'抖音 液态玻璃 主题化 玻璃 透明 毛玻璃 美化 新版 41.5',
     shots:[
       'assets/dy-glass-1.jpg',
       'assets/dy-glass-2.jpg',
@@ -967,11 +981,11 @@ const APPS=[
     ],
     updates:{
       highlights:[
-        '抖音 41.5.0 液态玻璃版，全局换成玻璃质感界面',
+        '抖音 41.5.0 主题化版，全局换液态玻璃界面并支持主题化',
         '播放页、消息页、个人主页与底部导航全部玻璃化'
       ],
       notices:[
-        '包名与官方版不同（末尾带特殊字符），可与官方抖音共存，无需卸载',
+        '包名与官方版不同（末尾带数字后缀），可与官方抖音共存，无需卸载',
         '网盘直链体积较大，建议在 Wi-Fi 下用 Safari 下载'
       ]
     },
@@ -1131,7 +1145,8 @@ function render(){
       <div class="icon"><img src="${a.iconImg}" alt="${a.name}"></div>
       <div class="info">
         <div class="name"><span>${a.name}</span></div>
-        <div class="meta">v${a.ver} · ${a.size} · ${a.ios}</div>
+        ${a.badge?`<div class="badge-line"><span class="tag-new">${a.badge}</span></div>`:''}
+      <div class="meta">v${a.ver} · ${a.size} · ${a.ios}</div>
       </div>
       <button class="get${a.price?' price':''}" type="button" aria-label="查看 ${a.name} 详情">${a.price?'¥'+a.price:'获取'}</button>
     </div>
@@ -1637,7 +1652,7 @@ function openSheet(id){
   if(!a) return;
   document.getElementById('sIcon').src=a.iconImg;
   document.getElementById('sIcon').alt=a.name;
-  document.getElementById('sName').textContent=a.name;
+  document.getElementById('sName').innerHTML=a.name+(a.badge?'<span class="tag-new">'+a.badge+'</span>':'');
   document.getElementById('sMeta').textContent='v'+a.ver+' · '+a.build;
   document.getElementById('sSize').textContent=a.size;
   document.getElementById('sDate').textContent=a.date;
