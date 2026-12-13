@@ -19,21 +19,32 @@ const LINKS_URLS = [
   'https://raw.githubusercontent.com/iosyyds/liquid-ipa/main/links.json',
   'https://cdn.jsdelivr.net/gh/iosyyds/liquid-ipa@main/links.json'
 ];
-let linksCache = null, linksAt = 0;
+let linksCache = null, linksAt = 0, linksFailAt = 0;
 
+/* 读远程清单，最多等 2.5 秒；读不到就用代码里的兜底值，绝不让下单卡住 */
 async function liveLinks() {
   if (linksCache && Date.now() - linksAt < 60000) return linksCache;
+  if (linksFailAt && Date.now() - linksFailAt < 30000) return linksCache || {};
   for (const u of LINKS_URLS) {
+    let timer = null;
     try {
-      const r = await fetch(u + (u.indexOf('?') >= 0 ? '&' : '?') + 't=' + Math.floor(Date.now() / 60000), { cf: { cacheTtl: 60 } });
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      if (ctrl) timer = setTimeout(() => ctrl.abort(), 2500);
+      const r = await fetch(u + (u.indexOf('?') >= 0 ? '&' : '?') + 't=' + Math.floor(Date.now() / 60000), {
+        cf: { cacheTtl: 60 }, signal: ctrl ? ctrl.signal : undefined
+      });
       if (!r.ok) continue;
       const j = await r.json();
       if (j && typeof j === 'object' && !Array.isArray(j)) {
-        linksCache = j; linksAt = Date.now();
+        linksCache = j; linksAt = Date.now(); linksFailAt = 0;
         return j;
       }
-    } catch (e) {}
+    } catch (e) {
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
   }
+  linksFailAt = Date.now();
   return linksCache || {};
 }
 
