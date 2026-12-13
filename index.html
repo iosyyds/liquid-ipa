@@ -11,7 +11,7 @@
 (function(){
   try{
     var last=localStorage.getItem('ipa_build')||'';
-    var cur='20261214-0102';
+    var cur='20261214-0108';
     if(last && last!==cur){
       var n=+(sessionStorage.getItem('ipa_ver_hops')||0);
       if(n<2){
@@ -1113,6 +1113,31 @@ const APPS=[
     },
     downloadUrl:'https://pan.puaaa.cn/d/%E4%B8%8D%E6%9B%B4/%E5%B0%8F%E7%BA%A2%E4%B9%A6_9.59_%E7%BA%A2%E8%96%AF%E6%B6%B2%E6%80%811.8.ipa'
   },
+  {
+    id:8,
+    name:'懂车帝（纯净版）',
+    iconImg:'assets/dcd-icon.png',
+    ver:'8.8.9',
+    build:'8.8.9.05',
+    bundle:'com.ss.ios.auto',
+    size:'195 MB',
+    date:'2026-12-14',
+    ios:'iOS 10.0+',
+    device:'iPhone / iPad',
+    keywords:'懂车帝 纯净 去广告 去开屏 净化 看车 买车 二手车 汽车',
+    updates:{
+      highlights:[
+        '去广告、去开屏：启动广告与信息流广告一并移除',
+        '净化首页、我的、搜索等页面，隐藏推广与冗余入口'
+      ],
+      notices:[
+        '热心群友投稿，希望对看车、玩车的朋友有帮助',
+        '包名与官方一致，安装会覆盖官方版，登录与数据一般保留，升级前建议先备份',
+        '装好后建议关掉 App Store 自动更新，否则可能被官方版覆盖'
+      ]
+    },
+    downloadUrl:'https://pan.puaaa.cn/d/%E4%B8%8D%E6%9B%B4/%E6%87%82%E8%BD%A6%E5%B8%9D_8.8.9_%E7%BA%AF%E5%87%80%E5%8E%BB%E5%B9%BF%E5%91%8A.ipa'
+  },
 
 ];
 
@@ -1723,7 +1748,7 @@ function staggerRows(){
 <script>
 /* 缓存治理：1) 页面自己走网络(Service Worker) 2) 版本不一样就自动带参重进，用户不用清缓存 */
 (function(){
-  var BUILD='20261214-0102';
+  var BUILD='20261214-0108';
 
   /* Service Worker 让 HTML 永远取最新的，绕开 GitHub Pages 的 10 分钟缓存 */
   if('serviceWorker' in navigator){
