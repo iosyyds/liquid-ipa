@@ -967,8 +967,7 @@ const APPS=[
         '包名与官方版不同（末尾带数字后缀），可与官方抖音共存，无需卸载',
         '网盘直链体积较大，建议在 Wi-Fi 下用 Safari 下载'
       ]
-    },
-    downloadUrl:'https://pan.puaaa.cn/d/%E4%B8%8D%E6%9B%B4/%E6%8A%96%E9%9F%B3%E7%8E%BB%E7%92%83%E6%B6%B2%E6%80%81.ipa'
+    }
   },
   {
     id:2,
@@ -1263,7 +1262,7 @@ function paidKey(p){ return p.tn || p.no; }
 function dlLink(a){
   if(!a) return '';
   if(a.downloadUrl) return a.downloadUrl;
-  const p=PAID.find(x=>x.id===a.id);
+  const p=PAID.find(x=>String(x.id)===String(a.id));
   const k=p?paidKey(p):'';
   if(k && API_BASE) return API_BASE+'/api/dl?no='+encodeURIComponent(k);
   return '';
@@ -1707,7 +1706,7 @@ function staggerRows(){
 <script>
 /* 手机 / 微信经常抓着旧页面不放：发现线上版本比自己新，就带 ?v= 重新进一次 */
 (function(){
-  var BUILD='20261213-2232';
+  var BUILD='20261213-2236';
   try{ if(sessionStorage.getItem('ipa_ver_skip')===BUILD) return; }catch(e){}
   fetch('/version.json?t='+Date.now(),{cache:'no-store'})
     .then(function(r){ return r.json(); })
