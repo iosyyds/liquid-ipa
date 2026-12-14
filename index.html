@@ -11,7 +11,7 @@
 (function(){
   try{
     var last=localStorage.getItem('ipa_build')||'';
-    var cur='20261214-0230';
+    var cur='20261214-0238';
     if(last && last!==cur){
       var n=+(sessionStorage.getItem('ipa_ver_hops')||0);
       if(n<2){
@@ -1006,8 +1006,8 @@ const APPS=[
     ver:'41.5.0',
     build:'415019',
     bundle:'com.ss.iphone.ugc.Aweme666',
-    size:'702 MB',
-    date:'2026-12-13',
+    size:'704 MB',
+    date:'2026-12-14',
     ios:'iOS 15.0+',
     device:'iPhone / iPad',
     price:1,
@@ -1019,7 +1019,8 @@ const APPS=[
     updates:{
       highlights:[
         '抖音 41.5.0 主题化版，全局换液态玻璃界面并支持主题化',
-        '播放页、消息页、个人主页与底部导航全部玻璃化'
+        '播放页、消息页、个人主页与底部导航全部玻璃化',
+        '安装包已更新为最新构建，皮肤插件升级到 DySkin 1.8.3'
       ],
       notices:[
         '包名与官方版不同（末尾带数字后缀），可与官方抖音共存，无需卸载',
@@ -1918,7 +1919,7 @@ function staggerRows(){
 <script>
 /* 缓存治理：1) 页面自己走网络(Service Worker) 2) 版本不一样就自动带参重进，用户不用清缓存 */
 (function(){
-  var BUILD='20261214-0230';
+  var BUILD='20261214-0238';
 
   /* Service Worker 让 HTML 永远取最新的，绕开 GitHub Pages 的 10 分钟缓存 */
   if('serviceWorker' in navigator){
