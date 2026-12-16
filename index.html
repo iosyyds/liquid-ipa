@@ -11,7 +11,7 @@
 (function(){
   try{
     var last=localStorage.getItem('ipa_build')||'';
-    var cur='20261214-0238';
+    var cur='20261216-1932';
     if(last && last!==cur){
       var n=+(sessionStorage.getItem('ipa_ver_hops')||0);
       if(n<2){
@@ -53,8 +53,6 @@ if(/MicroMessenger/i.test(navigator.userAgent)){document.documentElement.classNa
 <meta name="theme-color" content="#e3e9ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0e15" media="(prefers-color-scheme: dark)">
 <meta name="description" content="甜甜 IPA资源库，iPhone 与 iPad 的 IPA 安装包下载站。">
-<link rel="preconnect" href="https://api.xkbk.cn" crossorigin>
-<link rel="dns-prefetch" href="https://api.xkbk.cn">
 <style>
 :root{
   --text:#17181c;
@@ -390,112 +388,6 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 }
 .row .get:active{background:linear-gradient(180deg,#2f8cf0 0%,#0060cf 100%)}
 
-/* ===== 付费购买（演示） ===== */
-.pay{
-  position:fixed;inset:0;z-index:320;display:none;
-  align-items:center;justify-content:center;padding:22px;
-  background:rgba(8,12,22,.5);
-  -webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);
-}
-.pay.on{display:flex}
-.pay-card{
-  width:100%;max-width:352px;
-  background:rgba(255,255,255,.93);
-  -webkit-backdrop-filter:blur(30px) saturate(185%);
-  backdrop-filter:blur(30px) saturate(185%);
-  border:1px solid var(--glass-line);
-  border-radius:22px;padding:20px;
-  box-shadow:0 30px 70px -30px rgba(10,20,50,.55), inset 0 1px 0 #fff;
-  animation:rise .4s cubic-bezier(.22,.8,.25,1) both;
-}
-@media (prefers-color-scheme: dark){
-  .pay-card{background:rgba(28,31,39,.93);box-shadow:0 30px 70px -30px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.14)}
-}
-.pay-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.pay-ic{width:46px;height:46px;border-radius:12px;flex:none;object-fit:cover;box-shadow:inset 0 0 0 1px var(--glass-line)}
-.pay-info{flex:1;min-width:0}
-.pay-name{font-size:15px;font-weight:600;letter-spacing:-.2px}
-.pay-sub{font-size:12px;color:var(--sub);margin-top:2px}
-.pay-x{
-  width:30px;height:30px;flex:none;border-radius:50%;border:none;
-  display:flex;align-items:center;justify-content:center;
-  background:var(--glass-soft);color:var(--sub);cursor:pointer;
-}
-.pay-x svg{width:14px;height:14px}
-.pay-amt{
-  text-align:center;font-size:30px;font-weight:700;letter-spacing:-1px;
-  margin-bottom:14px;color:var(--text);
-}
-.pay-amt i{font-style:normal;font-size:17px;font-weight:600;margin-right:2px}
-.pay-qrbox{
-  width:214px;height:214px;margin:0 auto;
-  background:#fff;border-radius:14px;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 8px 24px -12px rgba(10,20,50,.35);
-  border:1px solid rgba(0,0,0,.06);
-}
-.pay-qrbox svg{width:184px;height:184px}
-.pay-qrbox img,.pay-qrbox canvas{width:196px!important;height:196px!important;display:block;border-radius:6px}
-.pay-hint.bad{color:#e0362f}
-.pay-hint{transition:color .2s}
-.pay-qr{width:184px;height:184px;display:block;border-radius:10px}
-.pay-qrbox.noqr{display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:13px;letter-spacing:.2px}
-.pay-qrbox.noqr::after{content:'收款码待配置'}
-.pay-hint{text-align:center;font-size:12px;color:var(--sub);margin-top:8px;line-height:1.65}
-.code-row{display:flex;gap:8px;margin-top:18px}
-.code-input{flex:1;min-width:0;height:44px;border-radius:12px;border:1px solid var(--line);
-  background:rgba(255,255,255,.55);padding:0 14px;font-size:15px;color:var(--text);
-  font-family:inherit;letter-spacing:.6px;-webkit-appearance:none}
-@media (prefers-color-scheme:dark){ .code-input{background:rgba(255,255,255,.06)} }
-.code-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(10,124,255,.13)}
-.code-btn{flex:none;height:44px;padding:0 18px;border:none;border-radius:12px;background:var(--blue);
-  color:#fff;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer;transition:opacity .2s,transform .15s}
-.code-btn:active{transform:scale(.97)}
-.code-btn:disabled{opacity:.5}
-.code-msg{text-align:center;font-size:12.5px;margin-top:10px;min-height:17px;color:var(--sub)}
-.code-msg.bad{color:#e0362f}
-.code-msg.good{color:#0a9d4e}
-.pay-tip{text-align:center;font-size:13px;color:var(--sub);margin-top:14px}
-.pay-timer{text-align:center;font-size:12px;color:var(--sub);margin-top:6px;font-variant-numeric:tabular-nums}
-.pay-demo{
-  display:flex;align-items:center;justify-content:center;gap:6px;
-  margin:14px auto 0;padding:7px 12px;width:fit-content;
-  font-size:11.5px;color:var(--sub);
-  border:1px dashed var(--glass-line);border-radius:9px;
-}
-.pay-demo svg{width:12px;height:12px;flex:none}
-.pay-mock{
-  width:100%;height:46px;margin-top:14px;border-radius:14px;
-  border:1px solid var(--glass-line);
-  background:var(--glass-soft);color:var(--text);
-  font-size:14px;font-weight:600;cursor:pointer;
-}
-.pay-done{text-align:center}
-.pay-check{
-  width:64px;height:64px;margin:6px auto 16px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  background:rgba(46,194,126,.13);color:#2ec27e;
-  animation:pop .42s cubic-bezier(.2,1.2,.4,1) both;
-}
-@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
-.pay-check svg{width:30px;height:30px}
-.pay-done-t{font-size:18px;font-weight:700;letter-spacing:-.3px}
-.pay-done-s{font-size:13px;color:var(--sub);margin-top:6px;margin-bottom:18px}
-.pay-dl{
-  display:flex;align-items:center;justify-content:center;gap:8px;
-  width:100%;height:50px;border-radius:15px;color:#fff;
-  background:linear-gradient(180deg,#3f9dff 0%,#0a72e8 100%);
-  font-size:16px;font-weight:600;
-  box-shadow:0 10px 26px -8px rgba(10,124,255,.66), inset 0 1px 0 rgba(255,255,255,.5);
-}
-.pay-dl svg{width:18px;height:18px}
-.pay-close2{
-  width:100%;height:44px;margin-top:10px;border:none;border-radius:13px;
-  background:transparent;color:var(--sub);font-size:14px;cursor:pointer;
-}
-.row .get.price{background:linear-gradient(180deg,#ffb648 0%,#f08a1d 100%);box-shadow:0 6px 16px -6px rgba(240,138,29,.6), inset 0 1px 0 rgba(255,255,255,.45)}
-.row .get.price::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent)}
-
 /* ===== 微信内提示：跳转浏览器打开（液态玻璃） ===== */
 .wx{
   position:fixed;inset:0;z-index:300;display:none;
@@ -825,6 +717,8 @@ details .body{
 }
 .dl:active{background:linear-gradient(180deg,#2f8cf0 0%,#0060cf 100%)}
 .dl svg{width:18px;height:18px}
+.dl-tip{margin-top:10px;text-align:center;font-size:12px;color:var(--sub);letter-spacing:.2px}
+.dl-tip b{color:var(--text);font-weight:600;letter-spacing:.6px}
 
 @media (max-width:380px){
   .head h1{font-size:26px}
@@ -832,60 +726,10 @@ details .body{
   .row{grid-template-columns:50px minmax(0,1fr) auto}
   .row .icon{width:50px;height:50px}
 }
-.claim-open{
-  display:block;margin:2px auto 14px;padding:9px 16px;border:1px solid var(--glass-line);
-  background:#fff;color:var(--blue);border-radius:999px;font-size:12.5px;font-weight:600;
-  font-family:inherit;cursor:pointer;transition:border-color .2s,background .2s;
-}
-.claim-open:hover{border-color:rgba(10,124,255,.4);background:#f7fbff}
-.claim-in{
-  width:100%;box-sizing:border-box;margin:18px 0 12px;padding:13px 15px;border-radius:12px;
-  border:1px solid var(--glass-line);background:#fff;font-family:inherit;font-size:15px;
-  letter-spacing:.4px;text-align:center;color:var(--ink);outline:none;
-}
-.claim-in:focus{border-color:rgba(10,124,255,.55)}
-.claim-go{
-  width:100%;padding:13px;border:none;border-radius:12px;background:var(--blue);color:#fff;
-  font-family:inherit;font-size:15px;font-weight:650;cursor:pointer;
-}
-.claim-go:active{transform:scale(.99)}
-.pay-claim{
-  margin-top:14px;font-size:11.5px;color:var(--sub);text-align:center;line-height:1.6;
-  word-break:break-all;
-}
-.pay-claim b{color:var(--ink);font-weight:600;letter-spacing:.3px}
-.diag-open{
-  display:block;margin:-6px auto 14px;padding:6px 12px;border:none;background:none;
-  color:var(--sub);font-size:12px;font-family:inherit;cursor:pointer;text-decoration:underline;
-  text-underline-offset:3px;
-}
-.diag-out{
-  margin:14px 0 12px;padding:12px;border-radius:12px;background:#f6f7f9;border:1px solid var(--glass-line);
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.7;
-  color:#333a45;white-space:pre-wrap;word-break:break-all;max-height:260px;overflow:auto;
-  text-align:left;user-select:text;
-}
 html.wxmode,html.wxmode body{overflow:hidden!important;height:100%}
 html.wxmode .wx{display:flex!important}
 html.wxmode .wrap,html.wxmode .blob{visibility:hidden}
 /* AdSense 自动广告会往文字里插入链接节点，隐藏掉以免撑坏列表布局 */
-.qr-wait{color:#9aa0aa;font-size:13px;line-height:1.6;text-align:center;padding:0 16px}
-.qr-wait::after{content:'';display:inline-block;width:11px;height:11px;margin-left:7px;
-  border:1.6px solid rgba(154,160,170,.35);border-top-color:#9aa0aa;border-radius:50%;
-  vertical-align:-1px;animation:qrspin .8s linear infinite}
-@keyframes qrspin{to{transform:rotate(360deg)}}
-.qr-fail{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:0 14px}
-.qr-fail span{font-size:13px;color:#e0362f}
-.qr-fail button{
-  border:1px solid rgba(10,124,255,.28);background:rgba(10,124,255,.08);
-  color:#0a7cff;font-family:inherit;font-size:12.5px;font-weight:600;
-  padding:7px 14px;border-radius:999px;cursor:pointer;
-}
-.qr-fail button:active{transform:scale(.97)}
-@media (prefers-color-scheme: dark){
-  .qr-fail span{color:#ff6b63}
-  .qr-fail button{border-color:rgba(10,132,255,.4);background:rgba(10,132,255,.14);color:#5aa9ff}
-}
 [class^="google-anno"],[class*=" google-anno"]{display:none!important}
 </style>
 </head>
@@ -957,8 +801,6 @@ html.wxmode .wrap,html.wxmode .blob{visibility:hidden}
   <div class="list" id="list"></div>
 
   <footer class="foot">
-    <button class="claim-open" onclick="openClaim()">已购买过？用支付宝订单号提取</button>
-    <button class="diag-open" onclick="openDiag()">二维码出不来？点这里自检</button>
     <p>本站仅整理下载地址，资源版权归原开发者所有。</p>
     <p>请于下载后 24 小时内删除，勿用于商业用途。</p>
     <p>本站通过 Google AdSense 展示广告，Google 及第三方会使用 Cookie 依据你的访问记录投放广告。详见 <a href="privacy.html" style="color:var(--blue)">隐私政策</a>。</p>
@@ -988,15 +830,15 @@ html.wxmode .wrap,html.wxmode .blob{visibility:hidden}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
       下载 IPA
     </a>
+    <div class="dl-tip">百度网盘分享 · 提取码 <b>6666</b></div>
   </div>
 </div>
 
 
-<div class="pay" id="pay"></div>
-
-<script src="assets/qrcode.min.js"></script>
 <script>
-const DL_BASE='https://pan.puaaa.cn/d/iOS%E8%B5%84%E6%BA%90(%E4%B8%8D%E5%AE%9A%E6%97%B6%E6%9B%B4%E6%96%B0)/iPA%E8%B5%84%E6%BA%90%E7%AB%99%E4%B8%8B%E8%BD%BD%EF%BC%88%E6%9C%80%E6%96%B0%EF%BC%89/';
+/* 所有应用统一下载地址：百度网盘分享（链接自带提取码） */
+const PAN_URL='https://pan.baidu.com/s/1_l9LsYBbFrbb9zktOMXJUg?pwd=6666';
+const PAN_CODE='6666';
 
 const APPS=[
   {
@@ -1010,10 +852,8 @@ const APPS=[
     date:'2026-12-14',
     ios:'iOS 15.0+',
     device:'iPhone / iPad',
-    price:1,
     verified:false,
-    badge:'不定时更新 · 购买过在下方用订单号下载',
-    badgeLong:'不定时更新 · 购买过可在下方用订单号下载',
+    badge:'不定时更新',
     keywords:'抖音 液态玻璃 主题化 玻璃 透明 毛玻璃 美化 新版 41.5',
 
     updates:{
@@ -1024,9 +864,10 @@ const APPS=[
       ],
       notices:[
         '包名与官方版不同（末尾带数字后缀），可与官方抖音共存，无需卸载',
-        '网盘直链体积较大，建议在 Wi-Fi 下用 Safari 下载'
+        '网盘分享体积较大，建议在 Wi-Fi 下下载'
       ]
-    }
+    },
+    downloadUrl:PAN_URL
   },
   {
     id:2,
@@ -1051,7 +892,7 @@ const APPS=[
         '同 Bundle ID 的旧版本请先卸载再安装，否则会覆盖失败'
       ]
     },
-    downloadUrl:DL_BASE+'%E5%BE%AE%E4%BF%A1%E7%8E%BB%E7%92%83%E5%BC%80%E5%85%B3.ipa'
+    downloadUrl:PAN_URL
   },
   {
     id:3,
@@ -1097,7 +938,7 @@ const APPS=[
         '群成员进群方式可见'
       ]
     },
-    downloadUrl:DL_BASE+'WCLab_1.0.4.ipa'
+    downloadUrl:PAN_URL
   },
   {
     id:4,
@@ -1128,7 +969,7 @@ const APPS=[
         '原生图标适配（QQ / 微信 / 京东 / 微博）'
       ]
     },
-    downloadUrl:DL_BASE+'%E7%8E%BB%E7%92%83%E5%8A%A9%E6%89%8B_1.5.2_iosdh.cn.ipa'
+    downloadUrl:PAN_URL
   },
   {
     id:6,
@@ -1153,7 +994,7 @@ const APPS=[
         '装好后建议关掉 App Store 自动更新，否则可能被官方版覆盖'
       ]
     },
-    downloadUrl:'https://pan.puaaa.cn/d/%E4%B8%8D%E6%9B%B4/%E5%B0%8F%E7%BA%A2%E4%B9%A6_9.59_%E7%BA%A2%E8%96%AF%E6%B6%B2%E6%80%811.8.ipa'
+    downloadUrl:PAN_URL
   },
   {
     id:8,
@@ -1178,7 +1019,7 @@ const APPS=[
         '装好后建议关掉 App Store 自动更新，否则可能被官方版覆盖'
       ]
     },
-    downloadUrl:'https://pan.puaaa.cn/d/%E4%B8%8D%E6%9B%B4/%E6%87%82%E8%BD%A6%E5%B8%9D_8.8.9_%E7%BA%AF%E5%87%80%E5%8E%BB%E5%B9%BF%E5%91%8A.ipa'
+    downloadUrl:PAN_URL
   },
   {
     id:9,
@@ -1203,7 +1044,7 @@ const APPS=[
         '装好后建议关掉 App Store 自动更新，否则可能被官方版覆盖'
       ]
     },
-    downloadUrl:'https://pan.puaaa.cn/d/%E4%B8%8D%E6%9B%B4/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7_7.4.9_.ipa'
+    downloadUrl:PAN_URL
   },
   {
     id:10,
@@ -1229,7 +1070,7 @@ const APPS=[
         '网盘直链体积较大，建议在 Wi-Fi 下用 Safari 下载'
       ]
     },
-    downloadUrl:'https://pan.puaaa.cn/d/%E4%B8%8D%E6%9B%B4/%E5%BF%AB%E6%89%8B_14.11.20_%E5%A4%9A%E5%8A%9F%E8%83%BD%E6%8F%92%E4%BB%B6.ipa'
+    downloadUrl:PAN_URL
   },
   {
     id:11,
@@ -1254,7 +1095,7 @@ const APPS=[
         '装好后建议关掉 App Store 自动更新，否则可能被官方版覆盖'
       ]
     },
-    downloadUrl:'https://pan.puaaa.cn/d/%E4%B8%8D%E6%9B%B4/%E7%BE%8E%E5%9B%BE%E7%A7%80%E7%A7%80_12.25.0.ipa'
+    downloadUrl:PAN_URL
   },
 
 ];
@@ -1306,7 +1147,7 @@ function render(){
         ${a.badge?`<div class="badge-line"><span class="tag-new">${a.badge}</span></div>`:''}
       <div class="meta">v${a.ver} · ${a.size} · ${(a.ios||'').replace('.0+','+')}</div>
       </div>
-      <button class="get${a.price?' price':''}" type="button" aria-label="查看 ${a.name} 详情">${a.price?'¥'+a.price:'获取'}</button>
+      <button class="get" type="button" aria-label="查看 ${a.name} 详情">获取</button>
     </div>
   `+(i===slotAt?AD_SLOT:'')).join('');
 
@@ -1364,375 +1205,19 @@ function renderUpdates(a){
 }
 
 
-/* ================= 支付（服务端 Worker 收款 · 页面不含私钥与下载地址） ================= */
+/* ================= 下载（全部免费，统一走百度网盘分享） ================= */
 let currentApp=null;
-const PURCHASED=new Set();
-const payEl=document.getElementById('pay');
 
-/* Worker 部署后把地址填在这里，形如 https://ipa-api.xxx.workers.dev */
-/* 主通道用自有域名，备用通道 workers.dev（个别网络下主域名不通时自动切换） */
-const API_BASE='https://api.xkbk.cn';
-/* 备用通道（workers.dev）在大陆网络基本不可达，留着只会让失败更慢，已停用 */
-const API_ALT='';
-
-const PAID_KEY='ipa_paid_v2';
-let PAID=[];
-
-async function apiOnce(base,path,opt){
-  const init=Object.assign({method:'GET'},opt||{});
-  /* 不设 Content-Type：走 CORS 简单请求，省掉一次 OPTIONS 预检往返（国内链路每次往返都可能重传） */
-  const ctrl=typeof AbortController!=='undefined'?new AbortController():null;
-  const timer=ctrl?setTimeout(()=>ctrl.abort(),25000):null;
-  if(ctrl) init.signal=ctrl.signal;
-  let res;
-  try{
-    res=await fetch(base+path,init);
-  }catch(e){
-    if(timer) clearTimeout(timer);
-    const err=new Error('net');
-    err.net=true;
-    throw err;
-  }finally{
-    if(timer) clearTimeout(timer);
-  }
-  let j=null;
-  try{ j=await res.json(); }catch(e){ throw new Error('支付服务异常（'+res.status+'）'); }
-  if(!res.ok && !(j && typeof j.paid==='boolean')){
-    throw new Error((j&&(j.error||j.why))||('支付服务异常（'+res.status+'）'));
-  }
-  return j;
-}
-
-async function api(path,opt){
-  const bases=[API_BASE,API_ALT].filter(Boolean);
-  if(!bases.length) throw new Error('支付服务还没配置好');
-  let last=null;
-  for(let i=0;i<bases.length;i++){
-    try{ return await apiOnce(bases[i],path,opt); }
-    catch(e){
-      if(!e.net) throw e;          /* 业务错误（没付款、商品不对等）直接抛，不重试 */
-      last=e;
-    }
-  }
-  throw new Error('网络连接不稳定，请重试一次');
-}
-
-function loadPaid(){
-  try{
-    const j=JSON.parse(localStorage.getItem(PAID_KEY)||'[]');
-    PAID=Array.isArray(j)?j.filter(x=>x&&x.id&&x.no):[];
-  }catch(e){ PAID=[]; }
-  PAID.forEach(x=>PURCHASED.add(String(x.id)));
-}
-function savePaid(){
-  try{ localStorage.setItem(PAID_KEY,JSON.stringify(PAID)); }catch(e){}
-}
-function markPaid(id,no,tn){
-  if(!no && !tn) return;
-  PURCHASED.add(String(id));
-  const exist=PAID.find(x=>x.id===id&&(x.no===no||(tn&&x.tn===tn)));
-  if(exist){ if(tn&&!exist.tn) exist.tn=tn; }
-  else PAID.push({id:id,no:no||'',tn:tn||''});
-  savePaid();
-}
-/* 提取入口只收支付宝订单号（用户可在账单里直接看到） */
-function paidKey(p){ return p.tn || p.no; }
-
-/* 免费包用页面自带链接；付费包每次都由 Worker 校验订单后再发，页面里没有 */
-function dlLink(a){
-  if(!a) return '';
-  if(a.downloadUrl) return a.downloadUrl;
-  const p=PAID.find(x=>String(x.id)===String(a.id));
-  const k=p?paidKey(p):'';
-  if(k && API_BASE) return API_BASE+'/api/dl?no='+encodeURIComponent(k);
-  return '';
-}
-
-async function createOrder(a){
-  const j=await api('/api/order',{method:'POST',body:JSON.stringify({app:String(a.id)})});
-  if(!j.no||!j.qr) throw new Error(j.error||'下单失败');
-  return {no:j.no,qr:j.qr};
-}
-
-/* 只回「是否付款」，链接不经过前端 */
-async function queryStatus(no){
-  const j=await api('/api/status?no='+encodeURIComponent(no));
-  if(!j) return {paid:false};
-  return {paid:!!j.paid,out:j.out||'',trade:j.trade||''};
-}
-
-/* 打开页面复核每一笔授权：伪造订单号、已退款订单都会在这里被收回 */
-async function verifyPaid(){
-  if(!PAID.length) return;
-  const snapshot=PAID.slice();
-  let changed=false;
-  for(const p of snapshot){
-    let st=null;
-    try{ st=await queryStatus(paidKey(p)); }catch(e){ continue; }
-    if(st && st.paid){ PURCHASED.add(String(p.id)); continue; }
-    PAID=PAID.filter(x=>x.no!==p.no);
-    PURCHASED.delete(String(p.id));
-    changed=true;
-  }
-  APPS.forEach(a=>{ if(a.price && !PAID.some(x=>String(x.id)===String(a.id))) PURCHASED.delete(String(a.id)); });
-  if(changed) savePaid();
-  if(currentApp) updateDl(currentApp);
-}
+function dlLink(a){ return (a && a.downloadUrl) || PAN_URL; }
 
 const DL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>';
-const LOCK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.6" width="15" height="10.4" rx="2.6"/><path d="M8 10.6V7.2a4 4 0 0 1 8 0v3.4"/></svg>';
 
 function updateDl(a){
   const dl=document.getElementById('sDl');
   if(!dl || !a) return;
-  const need=!!(a.price && !PURCHASED.has(String(a.id)));
-  dl.dataset.mode=need?'buy':'dl';
-  if(need){
-    dl.href='#';
-    dl.innerHTML=LOCK_SVG+'¥'+a.price+' 购买';
-  }else{
-    dl.href=dlLink(a)||'#';
-    dl.innerHTML=DL_SVG+'下载 IPA';
-  }
+  dl.href=dlLink(a);
+  dl.innerHTML=DL_SVG+'下载 IPA';
 }
-
-let pollTimer=null, pollStart=0, curOrder=null;
-
-function openPay(a){
-  if(!a||!a.price) return;
-  if(isWeChat){ showWxTip(); return; }   /* 微信内支付会被拦，直接引导浏览器 */
-  if(!API_BASE){
-    alert('支付服务还没配置好，请稍后再试');
-    return;
-  }
-  currentApp=a;
-  payEl.innerHTML=''
-    +'<div class="pay-card">'
-    +  '<div class="pay-top">'
-    +    '<img class="pay-ic" src="'+a.iconImg+'" alt="">'
-    +    '<div class="pay-info"><div class="pay-name">'+a.name+'</div><div class="pay-sub">支付宝扫码 · 一次付费永久下载</div></div>'
-    +    '<button class="pay-x" aria-label="关闭" onclick="closePay()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6l-12 12"/></svg></button>'
-    +  '</div>'
-    +  '<div class="pay-amt"><i>¥</i>'+a.price+'</div>'
-    +  '<div class="pay-qrbox" id="qrBox"><span class="qr-wait">下单中…</span></div>'
-    +  '<div class="pay-tip">打开支付宝「扫一扫」完成付款</div>'
-    +  '<div class="pay-hint" id="payHint">正在生成支付二维码，约需 5–20 秒</div>'
-    +  '<div class="pay-timer" id="payTimer"></div>'
-    +'</div>';
-  payEl.classList.add('on');
-  startOrder(a);
-}
-
-function retryOrder(){
-  if(!currentApp) return;
-  const box=document.getElementById('qrBox');
-  const hint=document.getElementById('payHint');
-  if(box) box.innerHTML='<span class="qr-wait">正在生成支付二维码</span>';
-  if(hint){ hint.textContent='下单中…'; hint.className='pay-hint'; }
-  startOrder(currentApp);
-}
-async function startOrder(a){
-  clearInterval(pollTimer);
-  const box=document.getElementById('qrBox');
-  const hint=document.getElementById('payHint');
-  const timer=document.getElementById('payTimer');
-  if(!box) return;
-  try{
-    const o=await createOrder(a);
-    curOrder=o;
-    if(!document.getElementById('qrBox')) return;
-    box.innerHTML='';
-    new QRCode(box,{text:o.qr,width:196,height:196,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
-    hint.textContent='付款成功后自动解锁，无需人工确认';
-    hint.className='pay-hint';
-    pollStart=Date.now();
-    pollTimer=setInterval(()=>checkPaid(a),3500);
-    checkPaid(a);
-  }catch(err){
-    if(!document.getElementById('qrBox')) return;
-    const msg=(err&&err.message)||'';
-    const pending=/商品不存在|404/.test(msg);
-    if(pending){
-      box.innerHTML='<span style="color:#6b6f78;font-size:13px;text-align:center;padding:0 14px;line-height:1.6">支付通道正在更新<br>请稍后重试，或加微信 nbioss</span>';
-      hint.textContent='';
-      if(timer) timer.textContent='';
-      return;
-    }
-    box.innerHTML='<div class="qr-fail">'
-      + '<span>二维码没出来</span>'
-      + '<button type="button" onclick="retryOrder()">重新获取</button>'
-      + '</div>';
-    hint.textContent=msg||'请稍后重试';
-    hint.className='pay-hint bad';
-    if(timer) timer.textContent='';
-  }
-}
-
-async function checkPaid(a){
-  const timer=document.getElementById('payTimer');
-  const hint=document.getElementById('payHint');
-  if(!timer){ clearInterval(pollTimer); return; }
-  const left=300-Math.floor((Date.now()-pollStart)/1000);
-  if(left<=0){
-    clearInterval(pollTimer);
-    timer.textContent='二维码已过期 · 关闭后重新点击购买';
-    return;
-  }
-  const mm=String(Math.floor(left/60)).padStart(2,'0');
-  const ss=String(left%60).padStart(2,'0');
-  timer.textContent='等待支付 · '+mm+':'+ss;
-  try{
-    const st=await queryStatus(curOrder.no);
-    if(st && st.paid){
-      clearInterval(pollTimer);
-      markPaid(a.id,st.out||curOrder.no,st.trade);
-      updateDl(a);
-      showPaid();
-    }
-  }catch(e){
-    if(hint){ hint.textContent='网络波动，正在自动重试'; hint.className='pay-hint bad'; }
-  }
-}
-
-function closePay(){
-  clearInterval(pollTimer);
-  payEl.classList.remove('on');
-  setTimeout(()=>{ payEl.innerHTML=''; },220);
-}
-
-function showPaid(){
-  const a=currentApp;
-  const url=dlLink(a);
-  const rec=PAID.find(x=>a&&x.id===a.id);
-  const markTrade=rec?(rec.tn||''):'';
-  payEl.innerHTML=''
-    +'<div class="pay-card pay-done">'
-    +  '<div class="pay-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6l4.4 4.4L19 7.4"/></svg></div>'
-    +  '<div class="pay-done-t">支付成功</div>'
-    +  '<div class="pay-done-s">已解锁 '+a.name+'，正在开始下载…</div>'
-    +  '<a class="pay-dl" href="'+url+'" target="_blank" rel="noopener">'+DL_SVG+'立即下载 IPA</a>'
-    +  '<button class="pay-close2" onclick="closePay()">稍后下载</button>'
-    +  '<div class="pay-claim">支付宝订单号 <b>'+((markTrade)||(curOrder&&curOrder.no)||'')+'</b>（支付宝账单里可查，换设备凭它提取）</div>'
-    +'</div>';
-  setTimeout(function(){
-    if(!payEl.classList.contains('on')) return;
-    if(!url) return;
-    try{ location.href=url; }catch(e){}
-  },1200);
-}
-
-/* ================= 网络自检（排查「二维码出不来」） ================= */
-const BUILD='v22';
-async function openDiag(){
-  payEl.innerHTML=''
-    +'<div class="pay-card">'
-    +  '<div class="pay-top">'
-    +    '<div class="pay-info"><div class="pay-name">网络自检</div><div class="pay-sub">复制结果发给客服即可定位</div></div>'
-    +    '<button class="pay-x" aria-label="关闭" onclick="closePay()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6l-12 12"/></svg></button>'
-    +  '</div>'
-    +  '<pre class="diag-out" id="diagOut">检测中…</pre>'
-    +  '<button class="claim-go" onclick="copyDiag(this)">复制结果</button>'
-    +'</div>';
-  payEl.classList.add('on');
-  const out=document.getElementById('diagOut');
-  const lines=[];
-  const add=(k,v)=>lines.push(k+': '+v);
-  const paint=()=>{ if(out) out.textContent=lines.join('\n'); };
-  add('页面版本',BUILD);
-  add('在线状态',navigator.onLine?'在线':'离线');
-  if(navigator.connection&&navigator.connection.effectiveType) add('网络类型',navigator.connection.effectiveType);
-  add('浏览器',(navigator.userAgent||'').slice(0,90));
-  paint();
-  const bases=[API_BASE,API_ALT].filter(Boolean);
-  for(let i=0;i<bases.length;i++){
-    const b=bases[i];
-    const t0=Date.now();
-    let r='';
-    try{
-      const ctrl=new AbortController();
-      const tm=setTimeout(()=>ctrl.abort(),9000);
-      const res=await fetch(b+'/api/catalog?t='+Date.now(),{cache:'no-store',signal:ctrl.signal});
-      clearTimeout(tm);
-      const txt=await res.text();
-      r='HTTP '+res.status+' '+txt.slice(0,70);
-    }catch(e){
-      r=(e&&e.name?e.name+' ':'')+((e&&e.message)||'失败');
-    }
-    add(b.replace('https://','').split('/')[0], r+' · '+(Date.now()-t0)+'ms');
-    paint();
-  }
-  add('结论', '若两项都是超时/失败，说明当前网络到 Cloudflare 不通');
-  paint();
-}
-
-function copyDiag(btn){
-  const out=document.getElementById('diagOut');
-  const txt=out?out.textContent:'';
-  const ta=document.createElement('textarea');
-  ta.value=txt; ta.setAttribute('readonly','');
-  ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
-  document.body.appendChild(ta);
-  ta.focus(); ta.select(); ta.setSelectionRange(0,txt.length);
-  let ok=false;
-  try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
-  document.body.removeChild(ta);
-  if(ok&&btn){ const t=btn.textContent; btn.textContent='已复制'; setTimeout(()=>{btn.textContent=t;},1600); }
-}
-
-/* 换设备 / 清了浏览器：用订单号把授权找回来 */
-function openClaim(){
-  if(!API_BASE){ alert('支付服务还没配置好，请稍后再试'); return; }
-  payEl.innerHTML=''
-    +'<div class="pay-card">'
-    +  '<div class="pay-top">'
-    +    '<div class="pay-info"><div class="pay-name">用支付宝订单号提取</div><div class="pay-sub">支付宝账单里 2026 开头的数字，换手机也能下载</div></div>'
-    +    '<button class="pay-x" aria-label="关闭" onclick="closePay()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6l-12 12"/></svg></button>'
-    +  '</div>'
-    +  '<input class="claim-in" id="claimNo" placeholder="支付宝订单号" inputmode="numeric" autocomplete="off">'
-    +  '<button class="claim-go" onclick="submitClaim()">验证并下载</button>'
-    +  '<div class="pay-hint" id="claimHint"></div>'
-    +'</div>';
-  payEl.classList.add('on');
-  setTimeout(()=>{ const i=document.getElementById('claimNo'); if(i) i.focus(); },260);
-}
-
-async function submitClaim(){
-  const el=document.getElementById('claimNo');
-  const hint=document.getElementById('claimHint');
-  const no=(el?el.value:'').trim().replace(/[\s-]/g,'');
-  if(!no){ if(hint) hint.textContent='请输入支付宝订单号'; return; }
-  if(!/^\d{16,28}$/.test(no)){
-    if(hint) hint.textContent='请填写支付宝账单里的订单号（2026 开头的数字）';
-    return;
-  }
-  if(hint){ hint.textContent='验证中…'; hint.className='pay-hint'; }
-  try{
-    const j=await api('/api/status?no='+encodeURIComponent(no));
-    if(!j.paid){ if(hint) hint.textContent='这笔订单还没完成付款，或号码有误'; return; }
-    const id=Number(j.app);
-    const a=APPS.find(x=>x.id===id);
-    markPaid(id,j.out||no,j.trade||(/^\d+$/.test(no)?no:''));
-    if(a) updateDl(a);
-    if(hint) hint.textContent='验证通过，开始下载…';
-    setTimeout(()=>{ location.href=API_BASE+'/api/dl?no='+encodeURIComponent(j.trade||no); },800);
-  }catch(e){
-    if(hint) hint.textContent=(e&&e.message)||'验证失败，请稍后重试';
-  }
-}
-
-loadPaid();
-setTimeout(verifyPaid,900);
-
-/* 下载按钮点击分流：未付费走购买面板 */
-document.getElementById('sDl').addEventListener('click',e=>{
-  if(isWeChat) return;
-  const dl=e.currentTarget;
-  if(dl.dataset.mode==='buy'){
-    e.preventDefault();
-    openPay(currentApp);
-  }
-});
-payEl.addEventListener('click',e=>{ if(e.target===payEl) closePay(); });
 
 /* ===== 微信内提示跳转浏览器 ===== */
 const isWeChat=/MicroMessenger/i.test(navigator.userAgent);
@@ -1919,7 +1404,7 @@ function staggerRows(){
 <script>
 /* 缓存治理：1) 页面自己走网络(Service Worker) 2) 版本不一样就自动带参重进，用户不用清缓存 */
 (function(){
-  var BUILD='20261214-0238';
+  var BUILD='20261216-1932';
 
   /* Service Worker 让 HTML 永远取最新的，绕开 GitHub Pages 的 10 分钟缓存 */
   if('serviceWorker' in navigator){
